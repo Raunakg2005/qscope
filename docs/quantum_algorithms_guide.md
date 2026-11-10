@@ -1608,3 +1608,190 @@ r["fidelity"]     # ~1.0
 ill-conditioned and the required degree grows with the condition number — the same
 `1/kappa` cost that appears in HHL. Together with `hamiltonian_simulation_qsvt`, this
 shows the two canonical quantum algorithms falling out of the single QSVT primitive.
+
+## Readout Error Mitigation
+
+Real measurements flip bits; readout mitigation characterizes the flips and inverts
+them:
+
+```python
+import numpy as np
+from quantum_debugger.algorithms import apply_readout_noise, mitigate_readout
+
+true = np.zeros(8); true[0] = true[7] = 0.5           # GHZ populations
+measured = apply_readout_noise(true, p01=0.05, p10=0.08)   # what a noisy device reports
+
+mitigate_readout(measured, 0.05, 0.08)                # recovers [0.5, 0, ..., 0, 0.5] exactly
+```
+
+The assignment matrix `A[measured, true]` is the tensor product of the single-qubit
+flip matrices; solving `A p_true = p_measured` (then clipping and renormalizing)
+undoes the readout noise. `mitigate_expectation` applies the same correction to a
+diagonal observable — the standard first line of defense on NISQ hardware.
+
+## Virtual Distillation
+
+Error mitigation without error correction: raise the noisy state to a power and its
+dominant (intended) component takes over.
+
+```python
+import numpy as np
+from quantum_debugger.algorithms import distillation_report
+from quantum_debugger.density_matrix import DensityMatrix, depolarizing
+
+psi = np.array([1, 0, 0, 1]) / np.sqrt(2)          # ideal Bell state
+dm = DensityMatrix(state_vector=psi)
+for q in (0, 1):
+    dm.apply_channel(depolarizing(0.2), [q])        # noisy
+
+Z = np.diag([1, -1]); ZZ = np.kron(Z, Z)
+r = distillation_report(dm.rho, ZZ, ideal_state=psi, m=2)
+r["raw"]              # 0.64  (noisy <ZZ>)
+r["distilled"]        # 0.94  (m=2)  -- much closer to the ideal 1.0
+r["distilled_error"]  # < r["raw_error"]
+```
+
+`<O>_m = Tr(O rho^m) / Tr(rho^m)` suppresses the error components because
+`rho^m/Tr(rho^m)` converges to the projector onto `rho`'s largest eigenvector — the
+intended pure state. Higher `m` mitigates more (at the cost of more copies on
+hardware); here it is computed exactly on the density-matrix engine.
+
+## Symmetry Verification
+
+If the ideal state respects a symmetry (parity, particle number, a stabilizer), throw
+away the runs where an error broke it:
+
+```python
+import numpy as np
+from quantum_debugger.algorithms import symmetry_verified_expectation
+from quantum_debugger.density_matrix import DensityMatrix, bit_flip
+
+psi = np.array([1, 0, 0, 1]) / np.sqrt(2)          # |Phi+>, in the ZZ = +1 sector
+dm = DensityMatrix(state_vector=psi)
+for q in (0, 1):
+    dm.apply_channel(bit_flip(0.15), [q])           # single flips break ZZ parity
+
+ZZ = np.kron(np.diag([1, -1]), np.diag([1, -1]))
+fidelity = np.outer(psi, psi.conj())
+r = symmetry_verified_expectation(dm.rho, ZZ, fidelity, sector=1, ideal_state=psi)
+r["raw"]          # 0.745
+r["verified"]     # 1.0   -- single-flip errors discarded
+r["acceptance"]   # 0.745 -- fraction of runs kept
+```
+
+Projecting `rho -> P rho P / Tr(P rho)` with `P = (I + ZZ)/2` removes every error that
+left the `+1` eigenspace, for free — at the cost of the rejected fraction. It is the
+cheapest error-mitigation technique when a natural symmetry exists (and the reason
+error *detecting* codes like `[[4,2,2]]` are so useful).
+
+## Probabilistic Error Cancellation (PEC)
+
+A noise channel's inverse isn't physical — but it's a *signed* combination of physical
+operations, which PEC samples:
+
+```python
+import numpy as np
+from quantum_debugger.algorithms import (
+    depolarizing_coeffs, invert_pauli_channel, apply_pauli_channel, pec_mitigate,
+)
+
+a = depolarizing_coeffs(0.2)                 # the noise, as Pauli coefficients
+inv = invert_pauli_channel(a)
+inv["quasi_probabilities"]                   # [1.19, -0.06, -0.06, -0.06], sums to 1
+inv["overhead"]                              # gamma = 1.375 -- the sampling cost
+
+# Applying the inverse cancels the noise exactly:
+psi = np.array([0.6, 0.8j]); rho = np.outer(psi, psi.conj())
+noisy = apply_pauli_channel(rho, a)
+Z = np.array([[1, 0], [0, -1]])
+pec_mitigate(noisy, a, Z, ideal_state=psi)["mitigated_error"]   # ~0
+```
+
+`N^{-1} = sum_i b_i P_i . P_i` with `sum b_i = 1` and some `b_i < 0`. On hardware you
+sample operation `P_i` with probability `|b_i|/gamma` and weight by `sign(b_i)*gamma`,
+giving an unbiased noise-free estimate at the cost of a `gamma^2` variance blow-up —
+which is why the overhead, growing with the noise, is the quantity that limits PEC.
+
+## Zero-Noise Extrapolation (ZNE)
+
+You can't lower a device's noise, but you can raise it — run at several noise levels
+and extrapolate the trend back to zero:
+
+```python
+import numpy as np
+from quantum_debugger.algorithms import zero_noise_extrapolation
+from quantum_debugger.density_matrix import DensityMatrix, depolarizing
+
+psi = np.array([1, 0, 0, 1]) / np.sqrt(2)
+factory = lambda: DensityMatrix(state_vector=psi)
+def noise_layer(dm):
+    for q in (0, 1):
+        dm.apply_channel(depolarizing(0.1), [q])
+
+Z = np.diag([1, -1]); ZZ = np.kron(Z, Z)
+r = zero_noise_extrapolation(factory, noise_layer, ZZ, scales=(1, 2, 3),
+                             method="exponential", ideal_state=psi)
+r["values"]            # [0.81, 0.656, 0.531] -- <ZZ> at noise scales 1, 2, 3
+r["raw"]               # 0.81  (scale 1)
+r["mitigated"]         # 1.0   -- extrapolated to zero noise (exact for geometric decay)
+```
+
+Noise is amplified by *folding* (applying the noise layer `c` times); the observable
+is measured at each scale and fit in `c`. Depolarizing noise decays geometrically, so
+the exponential fit is exact here; on real data a linear (Richardson) fit already
+removes the leading-order error. This is the density-matrix companion to the
+circuit-level ZNE in the mitigation package.
+
+## Pauli Twirling
+
+Coherent errors are the worst kind — they accumulate quadratically. Twirling converts
+them into benign stochastic Pauli noise:
+
+```python
+import numpy as np
+from quantum_debugger.algorithms import pauli_twirl, coherent_error_kraus
+
+# A coherent over-rotation Rx(0.3):
+r = pauli_twirl(coherent_error_kraus(0.3, "X"))
+r["is_pauli_channel"]        # True -- now a stochastic Pauli channel
+r["pauli_probabilities"]     # {'I': 0.978, 'X': 0.022, 'Y': 0, 'Z': 0}
+                             # == cos^2(0.15) I + sin^2(0.15) X
+r["average_fidelity"]        # unchanged from the coherent error
+```
+
+`N_twirled(rho) = (1/4^n) sum_P P† N(P rho P†) P`. The result is always diagonal in the
+Pauli basis, with the *same* average gate fidelity — twirling doesn't reduce the error,
+it *reshapes* coherent noise into the stochastic form that error correction and the
+other mitigation methods (ZNE, PEC) assume. It is why randomized compiling is standard
+on today's devices.
+
+## Clifford Data Regression (CDR)
+
+Learn the noise correction from data instead of modeling it — the trick is that
+near-Clifford circuits are classically simulable, so their exact values are free
+training labels:
+
+```python
+import numpy as np
+from quantum_debugger.algorithms import cdr_mitigate
+from quantum_debugger.density_matrix import DensityMatrix, depolarizing
+
+Z = np.diag([1, -1]); ZZ = np.kron(Z, Z)
+def noisy(psi):
+    dm = DensityMatrix(state_vector=psi)
+    for q in (0, 1):
+        dm.apply_channel(depolarizing(0.15), [q])
+    return np.real(np.trace(ZZ @ dm.rho))
+ideal = lambda psi: np.real(psi.conj() @ ZZ @ psi)
+
+training = [...]                                  # near-Clifford training states
+target = np.array([1, 0, 0, 1]) / np.sqrt(2)      # the real (Bell) circuit
+r = cdr_mitigate(noisy, ideal, training, target)
+r["model"]        # {'slope': 1.38, 'intercept': 0.0, 'r_squared': 1.0}
+r["mitigated"]    # 1.0 -- corrected from raw 0.72
+```
+
+Fit `ideal = slope*noisy + intercept` on the training pairs, then apply it to the
+target's noisy value. For global depolarizing the map is a pure rescaling and CDR is
+exact; for structured noise the linear fit removes the dominant error — all without
+ever characterizing the noise channel.

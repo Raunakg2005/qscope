@@ -16,8 +16,8 @@
 
 ## Project Information
 
-- **Project:** Quantum Debugger: Interactive Circuit Debugging, Multi-Engine Simulation, Tensor Networks, QSVT, and Quantum Machine Learning
-- **Version:** 1.1.0
+- **Project:** Quantum Debugger: Interactive Circuit Debugging, Multi-Engine Simulation, Tensor Networks, QSVT, Error Mitigation, and Quantum Machine Learning
+- **Version:** 1.2.0
 - **Started:** 2025
 - **Status:** Production Ready
 

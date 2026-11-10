@@ -2,6 +2,8 @@
 
 Advanced error mitigation techniques for production quantum machine learning on real noisy quantum hardware.
 
+> **New in v1.2.0:** a density-matrix error-mitigation toolkit in `quantum_debugger.algorithms` (ZNE extrapolation models and unitary folding, PEC via the Pauli transfer matrix, CDR, virtual distillation, symmetry verification, readout unfolding, Pauli twirling and dynamical decoupling), each verified against the exact noise-free value. See [Error mitigation II](error_mitigation_advanced_guide).
+
 ---
 
 ## Table of Contents

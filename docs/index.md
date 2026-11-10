@@ -1,8 +1,24 @@
 # Quantum Debugger Documentation
 
-**Version 1.1.0** - Interactive quantum circuit debugger with Quantum Singular Value Transformation (QSVT), Tensor Networks, and Quantum Machine Learning
+**Version 1.2.0** - Interactive quantum circuit debugger with Error Mitigation, Quantum Singular Value Transformation (QSVT), Tensor Networks, and Quantum Machine Learning
 
 Welcome to the documentation for Quantum Debugger, a Python library for quantum circuit debugging, performance analysis, quantum machine learning, tensor-network simulation, and modern quantum algorithms.
+
+## What's New in v1.2.0
+
+Theme: **Hardware Realism & Error Mitigation** — the NISQ capstone that completes the v0.8 → v1.2 roadmap. The full toolbox for getting signal out of noisy hardware, with each technique verified to recover the noise-free expectation on the density-matrix engine:
+
+- **Zero-Noise Extrapolation (ZNE)** (`zero_noise_extrapolation`, `richardson_extrapolate`, `polynomial_extrapolate`, `exponential_extrapolate`, `adaptive_extrapolate`) — amplify the noise, measure at several scales and extrapolate back to zero, with Richardson, least-squares polynomial, exponential and automatic model selection.
+- **Unitary Folding** (`fold_global`, `fold_gate_sequence`, `noise_scale_factor`, `folded_channel_expectation`) — global and local gate folding (`U → U (U†U)^k`) to scale noise by any factor.
+- **Readout Error Mitigation** (`assignment_matrix`, `mitigate_readout`, `mitigate_expectation`, `tensored_assignment_matrix`, `iterative_bayesian_unfolding`, `constrained_readout_mitigate`, `calibrate_assignment_matrix`) — undo measurement bit-flips by assignment-matrix inversion, Bayesian unfolding or constrained least squares, with calibration from data.
+- **Probabilistic Error Cancellation (PEC)** (`invert_pauli_channel`, `pec_mitigate`, `pec_sampling_overhead`, `channel_ptm`, `invert_channel_ptm`, `pec_mitigate_ptm`) — cancel a noise channel with a quasi-probability inverse, including its sampling cost `γ` and a general Pauli-transfer-matrix route.
+- **Virtual Distillation** (`virtual_distillation`, `distillation_report`) — purification by `Tr(O ρ^m)/Tr(ρ^m)`, converging to the intended pure state without error correction.
+- **Symmetry Verification** (`symmetry_project`, `symmetry_verified_expectation`) — post-select onto the correct symmetry sector (parity, stabilizers) to discard errors for free.
+- **Pauli Twirling** (`pauli_twirl`, `coherent_error_kraus`) — turn coherent over-rotations into stochastic Pauli noise with the same average fidelity.
+- **Clifford Data Regression (CDR)** (`cdr_mitigate`, `fit_cdr_model`) — learn the noise correction from classically simulable near-Clifford training circuits.
+- **Dynamical Decoupling** (`cpmg_sequence`, `xy4_sequence`, `udd_sequence`, `switching_function_moments`, `dd_coherence`) — CPMG, XY4 and Uhrig pulse sequences with a filter-function coherence model.
+
+See [Error mitigation II](error_mitigation_advanced_guide), the [Quantum Algorithms Guide](quantum_algorithms_guide), and the [CHANGELOG](https://github.com/Raunakg2005/quantum-debugger/blob/main/CHANGELOG.md).
 
 ## What's New in v1.1.0
 
@@ -183,6 +199,7 @@ transfer_learning_guide
 
 error_mitigation_guide
 zne_guide
+error_mitigation_advanced_guide
 hardware_profiles
 ```
 
@@ -200,6 +217,7 @@ circuit_optimization_guide
 :caption: API Reference
 
 modules
+algorithms_api
 api
 api_reference
 qml_api

@@ -1,6 +1,6 @@
 # Examples and Tutorials
 
-This page provides practical examples demonstrating the capabilities of QuantumDebugger v1.1.0, from interactive circuit debugging, Quantum Singular Value Transformation (QSVT), and Matrix Product States (MPS) to quantum chemistry with VQE, noise simulation, and framework integrations.
+This page provides practical examples demonstrating the capabilities of QuantumDebugger v1.2.0, from interactive circuit debugging, error mitigation, Quantum Singular Value Transformation (QSVT), and Matrix Product States (MPS) to quantum chemistry with VQE, noise simulation, and framework integrations.
 
 ---
 
@@ -288,9 +288,53 @@ print("State fidelity to exact classical solve:", res["fidelity"])
 
 ---
 
+## 10. Error Mitigation for Noisy Hardware (v1.2.0)
+
+Recover noise-free expectation values from noisy runs: readout error mitigation, zero-noise extrapolation (ZNE), and virtual distillation, all on the density-matrix engine:
+
+```python
+import numpy as np
+from quantum_debugger.algorithms import (
+    apply_readout_noise,
+    mitigate_readout,
+    zero_noise_extrapolation,
+    distillation_report,
+)
+from quantum_debugger.density_matrix import DensityMatrix, depolarizing
+
+psi = np.array([1, 0, 0, 1]) / np.sqrt(2)  # ideal Bell state
+Z = np.diag([1, -1])
+ZZ = np.kron(Z, Z)
+
+# 1. Readout error mitigation: undo measurement bit-flips on a GHZ histogram
+true = np.zeros(8)
+true[0] = true[7] = 0.5
+measured = apply_readout_noise(true, p01=0.05, p10=0.08)
+print("Mitigated GHZ populations:", mitigate_readout(measured, 0.05, 0.08))  # [0.5, 0, ..., 0, 0.5]
+
+# 2. Zero-noise extrapolation: run at noise scales 1, 2, 3 and extrapolate to zero
+def noise_layer(dm):
+    for q in (0, 1):
+        dm.apply_channel(depolarizing(0.1), [q])
+
+zne = zero_noise_extrapolation(
+    lambda: DensityMatrix(state_vector=psi), noise_layer, ZZ,
+    scales=(1, 2, 3), method="exponential", ideal_state=psi,
+)
+print("Raw <ZZ>:", zne["raw"], "-> ZNE mitigated:", zne["mitigated"])  # 0.81 -> 1.0
+
+# 3. Virtual distillation: purify the noisy state with Tr(O rho^2) / Tr(rho^2)
+dm = DensityMatrix(state_vector=psi)
+noise_layer(dm)
+vd = distillation_report(dm.rho, ZZ, ideal_state=psi, m=2)
+print("Raw <ZZ>:", vd["raw"], "-> distilled (m=2):", vd["distilled"])  # 0.81 -> 0.988
+```
+
+---
+
 ## More Resources & Community
 
 - Explore the comprehensive [QSVT & Modern Primitives Guide](qsvt_guide.md)
-- Explore the [Quantum Algorithms Guide](quantum_algorithms_guide.md)
+- Explore the [Quantum Algorithms Guide](quantum_algorithms_guide.md), including every error-mitigation technique added in v1.2.0
 - Learn about [Matrix Product States](mps_guide.md)
 - Check out example notebooks on [GitHub](https://github.com/Raunakg2005/quantum-debugger/tree/main/examples)

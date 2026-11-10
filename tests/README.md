@@ -4,8 +4,9 @@ This directory contains all tests for the quantum-debugger library.
 
 ## Test Statistics
 
-**v1.1.0: 2,468 comprehensive tests** (100% passing)
+**v1.2.0: 2,517 comprehensive tests** (100% passing)
 
+- Error Mitigation (v1.2.0): 70 tests (ZNE & folding, readout mitigation & unfolding, PEC & PTM, virtual distillation, symmetry verification, Pauli twirling, CDR, dynamical decoupling)
 - QSVT & Modern Primitives (v1.1.0): 84 tests (QSP, LCU, block encoding, matrix functions, linear systems, spectral moments)
 - Matrix Product States & Tensor Networks (v1.0.0): 75+ tests (MPS, MPO, TEBD, bond dynamics, GHZ)
 - Algorithms & Many-Body Physics (v0.9.0): 250+ tests (Jordan-Wigner, Kitaev chain, Hubbard, Krylov, shadows, metrology)
@@ -318,6 +319,6 @@ For detailed test information, see:
 
 ---
 
-**Last Updated:** October 2026  
-**Version:** v1.1.0  
-**Total Tests:** 2,468 passing (100%)
+**Last Updated:** November 2026  
+**Version:** v1.2.0  
+**Total Tests:** 2,517 passing (100%)

@@ -2,6 +2,8 @@
 
 ## Overview
 
+> **New in v1.2.0:** Richardson, polynomial, exponential and adaptive extrapolation plus global/local unitary folding, part of a density-matrix error-mitigation toolkit in `quantum_debugger.algorithms` (ZNE extrapolation models and unitary folding, PEC via the Pauli transfer matrix, CDR, virtual distillation, symmetry verification, readout unfolding, Pauli twirling and dynamical decoupling), each verified against the exact noise-free value. See [Error mitigation II](error_mitigation_advanced_guide).
+
 Zero-Noise Extrapolation (ZNE) is a quantum error mitigation technique that estimates the noise-free expectation value by running circuits at different noise levels and extrapolating to zero noise. This module provides a complete ZNE implementation for mitigating errors in quantum computations.
 
 ## Key Concepts

@@ -17,7 +17,7 @@ ripple-carry adders), teleportation / superdense coding / entanglement swapping,
 Bell–CHSH & GHZ–Mermin nonlocality, GHZ metrology, BB84 QKD, and state tomography —
 alongside the existing QML/QRL suite.
 
-## 0.8.0 — arithmetic, stabilizer completeness & primitives
+## 0.8.0 — arithmetic, stabilizer completeness & primitives — released
 - Quantum multiplier and ripple-carry subtractor ✅
 - Stabilizer simulator: Pauli expectation values, S-dagger, state-vector bridge,
   copy/sample ✅
@@ -25,7 +25,7 @@ alongside the existing QML/QRL suite.
 - Controlled arithmetic building blocks; more state preparation
 - Random Clifford circuit generation
 
-## 0.9.0 — open quantum systems & noise
+## 0.9.0 — open quantum systems & noise — released
 - Unified density-matrix simulator: apply unitaries and Kraus channels, partial
   trace, purity, fidelity, expectation values
 - Noise-channel library (depolarizing, amplitude/phase damping, Pauli, bit/phase
@@ -33,7 +33,7 @@ alongside the existing QML/QRL suite.
 - Lindblad / master-equation evolution; noisy QEC logical-error curves; process
   tomography
 
-## 1.0.0 — fault tolerance & advanced QEC (stable-API milestone)
+## 1.0.0 — fault tolerance & advanced QEC (stable-API milestone) — released
 - CSS codes (Steane [[7,1,3]], the 5-qubit perfect code) and surface / toric codes
   at distance 3+
 - Syndrome decoders (lookup / minimum-weight matching), logical gates, magic-state
@@ -41,7 +41,7 @@ alongside the existing QML/QRL suite.
 - Verified: logical error rate below threshold; arbitrary single-qubit error
   correction on the larger codes
 
-## 1.1.0 — advanced algorithms & applications
+## 1.1.0 — advanced algorithms & applications — released
 - Quantum chemistry: molecular Hamiltonians, a UCCSD-style ansatz, VQE dissociation
   curves checked against exact diagonalization
 - Quantum linear algebra: block encoding and quantum singular value transformation
@@ -49,8 +49,18 @@ alongside the existing QML/QRL suite.
 - QML advances (quantum kernels / QSVM, quantum Boltzmann machines) and more
   optimization applications (QAOA warm-start, graph coloring, portfolio)
 
-## 1.2.0 — scale, performance & ecosystem
-- Tensor-network (MPS) simulator for larger low-entanglement circuits
+## 1.2.0 — hardware realism & error mitigation — released
+- Zero-noise extrapolation (Richardson, polynomial, exponential, adaptive) and
+  global/local unitary folding ✅
+- Readout error mitigation: assignment-matrix inversion, tensored calibration,
+  iterative Bayesian unfolding, constrained least squares ✅
+- Probabilistic error cancellation (Pauli-channel inverse and Pauli transfer matrix)
+  with sampling overhead ✅
+- Virtual distillation, symmetry verification, Clifford Data Regression ✅
+- Pauli twirling and dynamical decoupling (CPMG, XY4, UDD) ✅
+
+## Next — scale, performance & ecosystem
+- Tensor-network (MPS) simulator for larger low-entanglement circuits ✅ (shipped in 1.0.0)
 - Circuit optimization / transpilation passes; OpenQASM 3 import/export
 - Performance work (sparse operations, GPU and coverage improvements) and
   benchmarking

@@ -188,6 +188,6 @@ After completing notebooks:
 
 ---
 
-**Version:** v1.1.0  
-**Last Updated:** October 2026  
+**Version:** v1.2.0  
+**Last Updated:** November 2026  
 **Difficulty:** Beginner to Advanced

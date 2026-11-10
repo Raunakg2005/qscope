@@ -22,11 +22,11 @@ setup(
     version=_read_version(),
     author="Raunak Kumar Gupta",
     author_email="raunak.gupta@somaiya.edu",
-    description="A quantum simulation and debugging toolkit: state-vector, Clifford/stabilizer, and density-matrix (open-systems) engines, with a broad algorithm library, error correction under noise, quantum machine learning, GPU acceleration, and multi-framework support (Qiskit, PennyLane, Cirq, TensorFlow, PyTorch).",
+    description="A quantum simulation and debugging toolkit: state-vector, Clifford/stabilizer, and density-matrix (open-systems) engines plus Matrix Product States, with a broad algorithm library, QSVT, error mitigation (ZNE, PEC, CDR, readout), error correction under noise, quantum machine learning, GPU acceleration, and multi-framework support (Qiskit, PennyLane, Cirq, TensorFlow, PyTorch).",
     long_description=long_description,
     long_description_content_type="text/markdown",
     url="https://github.com/Raunakg2005/quantum-debugger",
-    packages=find_packages(),
+    packages=find_packages(exclude=["tests", "tests.*"]),
     classifiers=[
         "Development Status :: 4 - Beta",
         "Intended Audience :: Science/Research",
@@ -81,7 +81,7 @@ setup(
             "mypy>=0.990",
         ],
     },
-    keywords="quantum computing debugging profiling quantum-circuit visualization qml vqe qaoa machine-learning",
+    keywords="quantum computing debugging profiling quantum-circuit visualization qml vqe qaoa machine-learning error-mitigation zne qsvt tensor-networks",
     project_urls={
         "Bug Reports": "https://github.com/Raunakg2005/quantum-debugger/issues",
         "Source": "https://github.com/Raunakg2005/quantum-debugger",

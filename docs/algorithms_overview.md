@@ -101,6 +101,24 @@ from quantum_debugger.algorithms import grover_search, shor_factor, trotter_evol
 
 See the [QSVT Guide](qsvt_guide) for detailed theory and examples.
 
+## Error Mitigation (v1.2.0)
+
+| Function | What it does |
+| --- | --- |
+| `zero_noise_extrapolation`, `richardson_extrapolate`, `polynomial_extrapolate`, `exponential_extrapolate`, `adaptive_extrapolate` | Zero-noise extrapolation with linear, polynomial, exponential and auto-selected models |
+| `fold_global`, `fold_gate_sequence`, `noise_scale_factor`, `folded_channel_expectation` | Global and local unitary folding to amplify noise by `2k+1` |
+| `assignment_matrix`, `mitigate_readout`, `mitigate_expectation`, `apply_readout_noise` | Readout error mitigation by assignment-matrix inversion |
+| `tensored_assignment_matrix`, `calibrate_assignment_matrix`, `iterative_bayesian_unfolding`, `constrained_readout_mitigate` | Readout calibration from data, Bayesian unfolding and constrained least squares |
+| `depolarizing_coeffs`, `invert_pauli_channel`, `apply_pauli_channel`, `pec_mitigate` | Probabilistic error cancellation (quasi-probability channel inverse) |
+| `channel_ptm`, `invert_channel_ptm`, `pec_sampling_overhead`, `pec_mitigate_ptm` | PEC through the Pauli transfer matrix, with sampling overhead |
+| `virtual_distillation`, `distillation_report` | Purification estimator `Tr(O rho^m) / Tr(rho^m)` |
+| `symmetry_project`, `symmetry_verified_expectation` | Post-selection onto a symmetry sector |
+| `pauli_twirl`, `coherent_error_kraus` | Pauli twirling of coherent errors into stochastic Pauli noise |
+| `fit_cdr_model`, `cdr_mitigate` | Clifford Data Regression (learned linear correction) |
+| `cpmg_sequence`, `xy4_sequence`, `udd_sequence`, `switching_function_moments`, `dd_coherence` | Dynamical decoupling sequences and filter-function coherence model |
+
+See [Error mitigation II](error_mitigation_advanced_guide) and the mitigation sections of the [Algorithms guide](quantum_algorithms_guide).
+
 ## Related modules
 
 - `quantum_debugger.mps.MPS` — Matrix Product State simulator (hundreds of qubits).
