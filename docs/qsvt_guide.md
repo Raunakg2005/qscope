@@ -2,7 +2,7 @@
 
 The Quantum Singular Value Transformation (QSVT) is widely recognized as the "Grand Unification" of quantum algorithms. It provides a single, mathematically rigorous framework from which Hamiltonian simulation, quantum linear system solvers (HHL), amplitude amplification (Grover), quantum phase estimation, and matrix functions all naturally emerge.
 
-`quantum_debugger.algorithms` implements the complete QSVT stack bottom-up, verified against exact diagonalization and analytic theorems to machine precision.
+`qscope.algorithms` implements the complete QSVT stack bottom-up, verified against exact diagonalization and analytic theorems to machine precision.
 
 ---
 
@@ -35,7 +35,7 @@ The top-left matrix element $\langle 0 | U_\Phi(x) | 0 \rangle$ evaluates to a p
 
 ```python
 import numpy as np
-from quantum_debugger.algorithms import (
+from qscope.algorithms import (
     qsp_unitary,
     qsp_response,
     chebyshev_via_qsp,
@@ -81,7 +81,7 @@ $$\langle 0 | W^d | 0 \rangle = T_d(A)$$
 
 ```python
 import numpy as np
-from quantum_debugger.algorithms import (
+from qscope.algorithms import (
     block_encode,
     is_block_encoding,
     chebyshev_of_matrix,
@@ -125,7 +125,7 @@ $$\langle 0 | U | 0 \rangle = \frac{H}{\lambda}$$
 
 ```python
 import numpy as np
-from quantum_debugger.algorithms import lcu_block_encoding, lcu_matrix
+from qscope.algorithms import lcu_block_encoding, lcu_matrix
 
 # Define Pauli matrices
 X = np.array([[0, 1], [1, 0]], dtype=complex)
@@ -157,7 +157,7 @@ $$P(A) = \sum_j P(\lambda_j) |v_j\rangle\langle v_j|$$
 
 ```python
 import numpy as np
-from quantum_debugger.algorithms import qsvt_transform, qsvt_scalar_response
+from qscope.algorithms import qsvt_transform, qsvt_scalar_response
 
 A = np.diag([0.25, -0.6, 0.8]).astype(complex)
 phases = [0.3, -0.5, 0.2, 0.1]
@@ -179,7 +179,7 @@ The Quantum Linear Systems Problem solves $A x = b$ for Hermitian positive-defin
 
 ```python
 import numpy as np
-from quantum_debugger.algorithms import solve_linear_system_qsvt, matrix_inverse_qsvt
+from qscope.algorithms import solve_linear_system_qsvt, matrix_inverse_qsvt
 
 # Construct a well-conditioned Hermitian matrix
 A = np.array([
@@ -214,7 +214,7 @@ For Hamiltonian simulation, setting $f(x) = e^{-i x t}$ yields the time-evolutio
 
 ```python
 import numpy as np
-from quantum_debugger.algorithms import (
+from qscope.algorithms import (
     matrix_function_chebyshev,
     hamiltonian_simulation_qsvt,
 )
@@ -251,7 +251,7 @@ QSVT enables projecting onto specific eigenspaces without measuring or collapsin
 
 ```python
 import numpy as np
-from quantum_debugger.algorithms import (
+from qscope.algorithms import (
     matrix_sign_qsvt,
     spectral_projector_qsvt,
     ground_state_projector_qsvt,
@@ -277,7 +277,7 @@ The Kernel Polynomial Method estimates spectral densities and eigenvalue counts 
 
 ```python
 import numpy as np
-from quantum_debugger.algorithms import (
+from qscope.algorithms import (
     spectral_moments,
     density_of_states_kpm,
     eigenvalue_count_in_interval,
@@ -306,7 +306,7 @@ print("Total integrated states:", np.trapezoid(dos, energies) if hasattr(np, 'tr
 Grover's amplitude amplification is a special case of QSVT where the polynomial is an odd Chebyshev polynomial $T_{2k+1}(x)$ acting on the scalar projection $\langle \psi | \text{target} \rangle$:
 
 ```python
-from quantum_debugger.algorithms import amplitude_amplification_qsvt
+from qscope.algorithms import amplitude_amplification_qsvt
 
 # Initial success amplitude (e.g. searching 1 item in 100)
 initial_amp = 0.1

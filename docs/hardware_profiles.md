@@ -149,8 +149,8 @@ Hardware profiles provide realistic noise characteristics from actual quantum co
 ### Basic Usage
 
 ```python
-from quantum_debugger import QuantumCircuit
-from quantum_debugger.noise import IONQ_HARMONY_AWS
+from qscope import QuantumCircuit
+from qscope.noise import IONQ_HARMONY_AWS
 
 # Create circuit with IonQ Harmony noise
 circuit = QuantumCircuit(3, noise_model=IONQ_HARMONY_AWS.noise_model)
@@ -165,7 +165,7 @@ print(f"Fidelity: {result['fidelity']:.4f}")
 ### Profile Information
 
 ```python
-from quantum_debugger.noise import QUANTINUUM_H1_AZURE
+from qscope.noise import QUANTINUUM_H1_AZURE
 
 # Print detailed specs
 print(QUANTINUUM_H1_AZURE.info())
@@ -174,7 +174,7 @@ print(QUANTINUUM_H1_AZURE.info())
 ### Compare Providers
 
 ```python
-from quantum_debugger.noise import (
+from qscope.noise import (
     IONQ_HARMONY_AWS,
     IBM_HERON_2025,
     GOOGLE_WILLOW_2025
@@ -196,7 +196,7 @@ for name, profile in profiles:
 ### Get Profile by Name
 
 ```python
-from quantum_debugger.noise import get_hardware_profile
+from qscope.noise import get_hardware_profile
 
 # Retrieve profiles
 quantinuum = get_hardware_profile('quantinuum_h1')
@@ -207,7 +207,7 @@ willow = get_hardware_profile('google_willow')
 ### List All Profiles
 
 ```python
-from quantum_debugger.noise import list_hardware_profiles
+from qscope.noise import list_hardware_profiles
 
 profiles = list_hardware_profiles()
 for profile_name in profiles:

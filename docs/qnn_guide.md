@@ -20,7 +20,7 @@ The Quantum Neural Networks (QNN) module provides a layer-based architecture for
 ### Basic QNN Example
 
 ```python
-from quantum_debugger.qml.qnn import (
+from qscope.qml.qnn import (
     QuantumNeuralNetwork,
     EncodingLayer,
     VariationalLayer
@@ -61,7 +61,7 @@ predictions = qnn.predict(X_test)
 Transforms classical data into quantum states.
 
 ```python
-from quantum_debugger.qml.qnn import EncodingLayer
+from qscope.qml.qnn import EncodingLayer
 
 # ZZ Feature Map
 layer = EncodingLayer(n_qubits=4, feature_map='zz', reps=2)
@@ -84,7 +84,7 @@ layer = EncodingLayer(n_qubits=4, feature_map='pauli', paulis=['Z', 'ZZ'])
 Trainable quantum layer with parameterized gates.
 
 ```python
-from quantum_debugger.qml.qnn import VariationalLayer
+from qscope.qml.qnn import VariationalLayer
 
 # Real Amplitudes ansatz
 layer = VariationalLayer(n_qubits=4, ansatz='real_amplitudes', reps=3)
@@ -214,7 +214,7 @@ print(f"Test R²: {r2:.4f}")
 
 ```python
 import numpy as np
-from quantum_debugger.qml.qnn import (
+from qscope.qml.qnn import (
     QuantumNeuralNetwork,
     EncodingLayer,
     VariationalLayer
@@ -260,7 +260,7 @@ print(f"Final validation loss: {history['val_loss'][-1]:.4f}")
 ### Custom Loss Function
 
 ```python
-from quantum_debugger.qml.qnn.losses import get_loss_function
+from qscope.qml.qnn.losses import get_loss_function
 
 # Use built-in
 loss_fn = get_loss_function('binary_crossentropy')

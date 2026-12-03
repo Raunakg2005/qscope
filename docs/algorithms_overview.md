@@ -1,13 +1,13 @@
 # Algorithms Library Overview
 
-`quantum_debugger.algorithms` is a library of genuine, gate-based quantum
+`qscope.algorithms` is a library of genuine, gate-based quantum
 algorithms on the state-vector simulator. Every routine is verified against its
 known outcome (exact amplitudes, exact factoring, exact eigenvalues, or a matching
 analytic curve). This page indexes the whole library; each entry links to a worked
 example in the [Algorithms guide](quantum_algorithms_guide).
 
 ```python
-from quantum_debugger.algorithms import grover_search, shor_factor, trotter_evolve
+from qscope.algorithms import grover_search, shor_factor, trotter_evolve
 ```
 
 ## Search & oracle algorithms
@@ -121,9 +121,9 @@ See [Error mitigation II](error_mitigation_advanced_guide) and the mitigation se
 
 ## Related modules
 
-- `quantum_debugger.mps.MPS` — Matrix Product State simulator (hundreds of qubits).
-- `quantum_debugger.stabilizer.StabilizerSimulator` — Clifford tableau simulator (hundreds of qubits).
-- `quantum_debugger.density_matrix.DensityMatrix` — Open quantum systems and Lindblad dynamics.
-- `quantum_debugger.tomography.state_tomography` — reconstruct a density matrix.
-- `quantum_debugger.qml` — variational QML/QRL (QNN, VQE, QAOA, autoencoder, QCNN,
+- `qscope.mps.MPS` — Matrix Product State simulator (hundreds of qubits).
+- `qscope.stabilizer.StabilizerSimulator` — Clifford tableau simulator (hundreds of qubits).
+- `qscope.density_matrix.DensityMatrix` — Open quantum systems and Lindblad dynamics.
+- `qscope.tomography.state_tomography` — reconstruct a density matrix.
+- `qscope.qml` — variational QML/QRL (QNN, VQE, QAOA, autoencoder, QCNN,
   policy gradient, DQN, actor-critic, and more).

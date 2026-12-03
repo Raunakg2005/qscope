@@ -6,7 +6,7 @@ transfer matrix, Clifford data regression, virtual distillation, symmetry verifi
 classical shadows, readout unfolding, Pauli twirling, and dynamical decoupling. Each method is
 checked against an exactly-computed noiseless expectation or an analytic overhead.
 
-All functions live under `quantum_debugger.algorithms.<module>`.
+All functions live under `qscope.algorithms.<module>`.
 
 ## Zero-noise extrapolation & unitary folding
 
@@ -17,8 +17,8 @@ All functions live under `quantum_debugger.algorithms.<module>`.
   noiseless limit), `noise_scale_factor(num_folds)` (`2k+1`), `fold_gate_sequence(...)`.
 
 ```python
-from quantum_debugger.algorithms.zne_extrapolation import richardson_extrapolate
-from quantum_debugger.algorithms.unitary_folding import noise_scale_factor
+from qscope.algorithms.zne_extrapolation import richardson_extrapolate
+from qscope.algorithms.unitary_folding import noise_scale_factor
 richardson_extrapolate([1, 2, 3], [0.80, 0.66, 0.54])   # -> 0.96  (zero-noise value)
 noise_scale_factor(2)                                    # -> 5     (odd amplification 2k+1)
 ```
@@ -45,7 +45,7 @@ makes this exact for Pauli/depolarizing channels.
   `shadow_estimates(...)` — many observables from one measurement set.
 
 ```python
-from quantum_debugger.algorithms.classical_shadows import shadow_estimates
+from qscope.algorithms.classical_shadows import shadow_estimates
 est = shadow_estimates([0.5**0.5, 0.5**0.5], {"Z": [1.0, -1.0]}, shots=4000, seed=0)
 # estimates <Z> ~ 0 for |+>, from randomized single-shot snapshots
 ```

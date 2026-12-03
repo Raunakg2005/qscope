@@ -7,14 +7,14 @@ import sys
 sys.path.insert(0, os.path.abspath('..'))
 
 # -- Project information -----------------------------------------------------
-project = 'QuantumDebugger'
+project = 'QScope'
 copyright = '2025-2026, Raunak Kumar Gupta, Supervised by Dr. Vaibhav Prakash Vasani - K.J. Somaiya School of Engineering'
 author = 'Raunak Kumar Gupta'
 
 # Single source of truth: read the version from the installed package (Read the
 # Docs pip-installs the package, so this stays in sync automatically).
 try:
-    from quantum_debugger import __version__ as release
+    from qscope import __version__ as release
 except Exception:
     release = '1.2.0'
 version = release

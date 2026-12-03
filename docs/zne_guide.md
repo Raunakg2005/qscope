@@ -2,7 +2,7 @@
 
 ## Overview
 
-> **New in v1.2.0:** Richardson, polynomial, exponential and adaptive extrapolation plus global/local unitary folding, part of a density-matrix error-mitigation toolkit in `quantum_debugger.algorithms` (ZNE extrapolation models and unitary folding, PEC via the Pauli transfer matrix, CDR, virtual distillation, symmetry verification, readout unfolding, Pauli twirling and dynamical decoupling), each verified against the exact noise-free value. See [Error mitigation II](error_mitigation_advanced_guide).
+> **New in v1.2.0:** Richardson, polynomial, exponential and adaptive extrapolation plus global/local unitary folding, part of a density-matrix error-mitigation toolkit in `qscope.algorithms` (ZNE extrapolation models and unitary folding, PEC via the Pauli transfer matrix, CDR, virtual distillation, symmetry verification, readout unfolding, Pauli twirling and dynamical decoupling), each verified against the exact noise-free value. See [Error mitigation II](error_mitigation_advanced_guide).
 
 Zero-Noise Extrapolation (ZNE) is a quantum error mitigation technique that estimates the noise-free expectation value by running circuits at different noise levels and extrapolating to zero noise. This module provides a complete ZNE implementation for mitigating errors in quantum computations.
 
@@ -19,7 +19,7 @@ Zero-Noise Extrapolation (ZNE) is a quantum error mitigation technique that esti
 ### Basic ZNE Example
 
 ```python
-from quantum_debugger.qml.error_mitigation import ZeroNoiseExtrapolation
+from qscope.qml.error_mitigation import ZeroNoiseExtrapolation
 
 # Create ZNE instance
 zne = ZeroNoiseExtrapolation(
@@ -165,8 +165,8 @@ Returns: E(0) = a + b
 ## Integration with VQE
 
 ```python
-from quantum_debugger.qml import VQE, h2_hamiltonian
-from quantum_debugger.qml.error_mitigation import ZeroNoiseExtrapolation
+from qscope.qml import VQE, h2_hamiltonian
+from qscope.qml.error_mitigation import ZeroNoiseExtrapolation
 
 # Setup VQE
 H = h2_hamiltonian()
@@ -195,7 +195,7 @@ def mitigated_cost_function(params):
 Advanced extrapolation technique:
 
 ```python
-from quantum_debugger.qml.error_mitigation import richardson_extrapolation
+from qscope.qml.error_mitigation import richardson_extrapolation
 
 # Collect data at different noise levels
 scale_factors = [1.0, 2.0, 3.0, 4.0]
@@ -214,9 +214,9 @@ result = richardson_extrapolation(scale_factors, values, order=2)
 
 ```python
 import numpy as np
-from quantum_debugger.qml.error_mitigation import ZeroNoiseExtrapolation
-from quantum_debugger.qml import VQE, h2_hamiltonian
-from quantum_debugger.qml.ansatz import hardware_efficient_ansatz
+from qscope.qml.error_mitigation import ZeroNoiseExtrapolation
+from qscope.qml import VQE, h2_hamiltonian
+from qscope.qml.ansatz import hardware_efficient_ansatz
 
 # Setup problem
 H = h2_hamiltonian()

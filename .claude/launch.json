@@ -1,0 +1,43 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "qday-dashboard",
+      "runtimeExecutable": "powershell",
+      "runtimeArgs": [
+        "-NoProfile",
+        "-Command",
+        "Set-Location 'D:/E/qc application/fall fest 2026'; python serve.py --port 8501"
+      ],
+      "port": 8501
+    },
+    {
+      "name": "qday-landing",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8600",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "D:/E/qc application/fall fest 2026/landing"
+      ],
+      "port": 8600
+    },
+    {
+      "name": "qday-docs",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8700",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "D:/E/qc application/fall fest 2026/site"
+      ],
+      "port": 8700
+    }
+  ]
+}

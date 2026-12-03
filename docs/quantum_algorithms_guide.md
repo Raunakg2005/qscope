@@ -1,11 +1,11 @@
 # Quantum Algorithms Library
 
-`quantum_debugger.algorithms` provides textbook quantum algorithms as
+`qscope.algorithms` provides textbook quantum algorithms as
 first-class, tested functions built on the state-vector simulator. Every
 algorithm is genuinely gate-based and verified against its known outcome.
 
 ```python
-from quantum_debugger.algorithms import (
+from qscope.algorithms import (
     qft, grover_search, estimate_phase,
     bernstein_vazirani, deutsch_jozsa,
     quantum_walk, quantum_counting, amplitude_estimation,
@@ -18,7 +18,7 @@ from quantum_debugger.algorithms import (
 matches the analytic discrete Fourier transform matrix.
 
 ```python
-from quantum_debugger.algorithms import qft, qft_matrix
+from qscope.algorithms import qft, qft_matrix
 
 circuit = qft(3)                 # QFT on 3 qubits
 inverse = qft(3, inverse=True)   # inverse QFT
@@ -60,7 +60,7 @@ classical diagonalization.
 
 ```python
 import numpy as np
-from quantum_debugger.algorithms import unitary_eigenphase, hermitian_eigenvalue
+from qscope.algorithms import unitary_eigenphase, hermitian_eigenvalue
 
 # Eigenphase of a unitary (|1> is the eigenstate of P(2*pi*0.375)).
 P = np.array([[1, 0], [0, np.exp(2j * np.pi * 0.375)]], dtype=complex)
@@ -75,7 +75,7 @@ hermitian_eigenvalue(H, evecs[:, 0], n_counting=10)["eigenvalue"]   # ~0.793
 ## Deutsch, Bernstein-Vazirani & Deutsch-Jozsa
 
 ```python
-from quantum_debugger.algorithms import deutsch
+from qscope.algorithms import deutsch
 
 # Deutsch's algorithm (1985): constant vs balanced 1-bit function in ONE query.
 deutsch(lambda x: 0)        # -> "constant"
@@ -83,7 +83,7 @@ deutsch(lambda x: x)        # -> "balanced"
 
 bernstein_vazirani("1011")           # -> [1, 1, 0, 1]  (recovered in one query)
 
-from quantum_debugger.algorithms import constant_oracle, balanced_oracle
+from qscope.algorithms import constant_oracle, balanced_oracle
 deutsch_jozsa(constant_oracle(1), n=3)   # -> "constant"
 deutsch_jozsa(balanced_oracle(3), n=3)   # -> "balanced"
 ```
@@ -116,8 +116,8 @@ amplitude_estimation(4, marked=[1, 5, 9])["estimated_count"]  # ~3.0
 Grover generalized to any state preparation `A` (Grover is the case `A = H^n`).
 
 ```python
-from quantum_debugger.algorithms import amplitude_amplification
-from quantum_debugger.core.circuit import QuantumCircuit
+from qscope.algorithms import amplitude_amplification
+from qscope.core.circuit import QuantumCircuit
 
 A = QuantumCircuit(3)
 for q in range(3):
@@ -132,7 +132,7 @@ result["success_probability"]   # ~1.0
 Single-ancilla, bit-by-bit phase estimation (only 2 qubits total).
 
 ```python
-from quantum_debugger.algorithms import iterative_phase_estimation
+from qscope.algorithms import iterative_phase_estimation
 import numpy as np
 
 iterative_phase_estimation(2 * np.pi * 0.375, n_bits=4)["phase"]   # 0.375
@@ -144,7 +144,7 @@ Estimate the squared overlap `|<psi|phi>|^2` between two states with one ancilla
 and controlled-SWAP gates.
 
 ```python
-from quantum_debugger.algorithms import swap_test
+from qscope.algorithms import swap_test
 
 swap_test(psi, phi)["overlap"]   # |<psi|phi>|^2
 ```
@@ -156,7 +156,7 @@ Solve `A x = b` for a Hermitian `A`. The solution register ends up in the state
 
 ```python
 import numpy as np
-from quantum_debugger.algorithms import hhl
+from qscope.algorithms import hhl
 
 A = np.array([[1.5, 0.5], [0.5, 1.5]])   # eigenvalues 1 and 2
 result = hhl(A, b=[1, 0], n_clock=3)
@@ -171,7 +171,7 @@ pair and two classical bits (the X/Z feedforward corrections).
 
 ```python
 import numpy as np
-from quantum_debugger.algorithms import teleport
+from qscope.algorithms import teleport
 
 psi = np.array([0.6, 0.8], dtype=complex)
 result = teleport(psi)
@@ -187,7 +187,7 @@ measurement on the inner qubits (1, 2) plus X/Z feedforward leaves the outer
 qubits (0, 3) in the Bell state `|Phi+>`.
 
 ```python
-from quantum_debugger.algorithms import entanglement_swap
+from qscope.algorithms import entanglement_swap
 
 entanglement_swap()["fidelity"]   # 1.0  -- qubits 0 and 3 are now maximally entangled
 ```
@@ -198,7 +198,7 @@ The dual of teleportation: send two classical bits by transmitting a single
 qubit (half of a pre-shared Bell pair).
 
 ```python
-from quantum_debugger.algorithms import superdense_coding
+from qscope.algorithms import superdense_coding
 
 superdense_coding((1, 0))["decoded"]   # (1, 0) -- both bits recovered
 ```
@@ -210,7 +210,7 @@ into one better pair using only local operations and classical communication —
 the primitive behind quantum repeaters:
 
 ```python
-from quantum_debugger.algorithms import bbpssw_distill, distillation_rounds
+from qscope.algorithms import bbpssw_distill, distillation_rounds
 
 r = bbpssw_distill(0.7)        # two Werner pairs of fidelity 0.7
 r["fidelity"]                  # 0.7353 -- the kept pair is better
@@ -234,7 +234,7 @@ Bell-diagonal state — converging faster because it never throws the noise
 asymmetry away:
 
 ```python
-from quantum_debugger.algorithms import dejmps_distill, dejmps_rounds
+from qscope.algorithms import dejmps_distill, dejmps_rounds
 
 # All the noise concentrated in one Bell component (fidelity still 0.7):
 r = dejmps_distill((0.7, 0.3, 0.0, 0.0))
@@ -255,7 +255,7 @@ performs a Bell measurement, splicing them into one long-distance pair between
 parties that never interacted:
 
 ```python
-from quantum_debugger.algorithms import entanglement_swap_noisy, repeater_chain
+from qscope.algorithms import entanglement_swap_noisy, repeater_chain
 
 entanglement_swap_noisy(0.9, 0.9)["fidelity"]   # 0.8133 = F1*F2 + (1-F1)(1-F2)/3
 entanglement_swap_noisy(0.7, 0.6)["fidelity"]   # 0.46 -- SEPARABLE! (< 1/2)
@@ -279,7 +279,7 @@ continued-fraction expansion of the measured phase. With `r`, classical
 post-processing (`gcd(a^{r/2} +/- 1, N)`) yields a nontrivial factor of `N`.
 
 ```python
-from quantum_debugger.algorithms import period_finding, shor_factor
+from qscope.algorithms import period_finding, shor_factor
 
 period_finding(7, 15)["period"]        # 4   (7^4 = 1 mod 15)
 shor_factor(15, a=7)["factors"]        # (3, 5)
@@ -294,7 +294,7 @@ Find the input minimizing a cost function using Grover search as a subroutine
 threshold down to the global minimum with O(sqrt(N)) expected queries.
 
 ```python
-from quantum_debugger.algorithms import grover_minimize
+from qscope.algorithms import grover_minimize
 
 r = grover_minimize(lambda x: (x - 11) ** 2, n_qubits=4)
 r["argmin"]          # 11
@@ -312,8 +312,8 @@ Decompose Toffoli (CCX) and general n-controlled-X gates into the elementary
 `n_controls - 1` clean ancillas (returned to `|0>`).
 
 ```python
-from quantum_debugger.algorithms import toffoli_gates, mcx_gates, apply_gates
-from quantum_debugger.core.quantum_state import QuantumState
+from qscope.algorithms import toffoli_gates, mcx_gates, apply_gates
+from qscope.core.quantum_state import QuantumState
 
 # Toffoli on qubits (control 0, control 1, target 2) as H/T/CNOT.
 gates = toffoli_gates(0, 1, 2)
@@ -336,7 +336,7 @@ predicate defines the marked set; Grover amplifies it and returns the most likel
 satisfying assignment (verified classically).
 
 ```python
-from quantum_debugger.algorithms import grover_solve
+from qscope.algorithms import grover_solve
 
 # Find the unique x with x == 5 on 3 bits.
 r = grover_solve(lambda x: x == 5, n_qubits=3)
@@ -355,7 +355,7 @@ A self-contained hardware-efficient VQE for any Pauli-sum Hamiltonian. A layered
 energy; the result is checked against the exact ground energy (smallest eigenvalue).
 
 ```python
-from quantum_debugger.algorithms import (
+from qscope.algorithms import (
     variational_ground_state, tfim_hamiltonian, heisenberg_hamiltonian,
 )
 
@@ -383,7 +383,7 @@ agree -- a shared secret key. An eavesdropper who measures in the wrong basis
 disturbs the qubits and injects a detectable ~25% error rate.
 
 ```python
-from quantum_debugger.algorithms import bb84
+from qscope.algorithms import bb84
 
 clean = bb84(n_bits=128, eavesdropper=False)
 clean["qber"]        # 0.0  -- sifted keys match exactly
@@ -404,7 +404,7 @@ angles violates the classical CHSH bound `|S| <= 2`, reaching Tsirelson's quantu
 bound `2 sqrt(2) ~ 2.828`.
 
 ```python
-from quantum_debugger.algorithms import chsh_value
+from qscope.algorithms import chsh_value
 
 r = chsh_value()               # default optimal angles
 r["S"]                         # 2.828  (= 2 sqrt(2), Tsirelson bound)
@@ -419,7 +419,7 @@ The same nonlocality wins the **CHSH game** (referee sends `(x, y)`, players ans
 `(a, b)`, win iff `a XOR b == x AND y`) more often than any classical strategy:
 
 ```python
-from quantum_debugger.algorithms import chsh_game
+from qscope.algorithms import chsh_game
 
 g = chsh_game()
 g["quantum_win_probability"]     # 0.854  (= cos^2(pi/8))
@@ -438,7 +438,7 @@ reach? There is an exact answer — `S_max = 2 sqrt(u1 + u2)` from the two large
 eigenvalues of `T^T T`, where `T` is the state's 3x3 Pauli correlation matrix:
 
 ```python
-from quantum_debugger.algorithms import chsh_maximum, werner_nonlocality
+from qscope.algorithms import chsh_maximum, werner_nonlocality
 
 r = werner_nonlocality(0.65)   # a Werner state, fidelity 0.65
 r["entangled"]                 # True  -- negativity certifies entanglement
@@ -455,7 +455,7 @@ resources** — some entangled states admit a local hidden-variable model for ev
 CHSH experiment.
 
 ```python
-from quantum_debugger.algorithms import mermin_ghz_test
+from qscope.algorithms import mermin_ghz_test
 
 m = mermin_ghz_test()
 m["quantum_value"]      # 4.0
@@ -471,7 +471,7 @@ product state (the standard quantum limit) -- the best phase uncertainty scales 
 `1/N` instead of `1/sqrt(N)`.
 
 ```python
-from quantum_debugger.algorithms import phase_sensitivity, parity_signal
+from qscope.algorithms import phase_sensitivity, parity_signal
 
 r = phase_sensitivity(4)
 r["qfi_ghz"]            # 16.0  (= N**2, Heisenberg)
@@ -488,7 +488,7 @@ A coherent spin state only reaches the standard quantum limit; entangling the sp
 via one-axis twisting squeezes the transverse noise and beats it:
 
 ```python
-from quantum_debugger.algorithms import best_squeezing
+from qscope.algorithms import best_squeezing
 
 r = best_squeezing(n=8)
 r["sql"]                 # 1.0  -- coherent state, standard quantum limit
@@ -510,7 +510,7 @@ state via the symmetric-logarithmic-derivative formula:
 
 ```python
 import numpy as np
-from quantum_debugger.algorithms import qfi_mixed
+from qscope.algorithms import qfi_mixed
 
 G = np.diag([0.5, -0.5])                       # phase generator Z/2
 psi = np.array([1, 1]) / np.sqrt(2)
@@ -534,7 +534,7 @@ classical O(2^(n/2)). Each circuit run yields a `y` with `y . s = 0 (mod 2)`;
 collecting `n-1` independent constraints and solving the GF(2) null space gives `s`.
 
 ```python
-from quantum_debugger.algorithms import simon
+from qscope.algorithms import simon
 
 simon(s=5, n=3)["secret"]         # 5   -- recovers the planted mask
 
@@ -547,7 +547,7 @@ simon(n=3, f=lambda x: min(x, x ^ 3))["secret"]   # 3
 Genuine gate-based circuits for the canonical multi-qubit entangled states.
 
 ```python
-from quantum_debugger.algorithms import ghz_state, w_state, graph_state
+from qscope.algorithms import ghz_state, w_state, graph_state
 
 ghz_state(4)              # (|0000> + |1111>) / sqrt(2)
 w_state(4)                # (|1000> + |0100> + |0010> + |0001>) / 2
@@ -564,7 +564,7 @@ GHZ and W are the two inequivalent classes of 3-qubit entanglement, and losing a
 qubit tells them apart *operationally*:
 
 ```python
-from quantum_debugger.algorithms import loss_robustness
+from qscope.algorithms import loss_robustness
 
 r = loss_robustness(3)
 r["ghz_before_loss"]        # 0.5    -- intact GHZ: maximally entangled
@@ -585,7 +585,7 @@ partition, its cut value, the brute-force optimum, and the approximation ratio -
 rather than just an expected cost. Random restarts make it robust.
 
 ```python
-from quantum_debugger.algorithms import solve_maxcut
+from qscope.algorithms import solve_maxcut
 
 graph = [(0, 1), (1, 2), (2, 3), (3, 0)]     # 4-cycle
 r = solve_maxcut(graph, p=3, restarts=6)
@@ -603,7 +603,7 @@ Add numbers directly in the Fourier basis -- QFT the register, apply phase
 rotations proportional to the addend, then inverse QFT. No carry ancillas.
 
 ```python
-from quantum_debugger.algorithms import qft_add, quantum_adder
+from qscope.algorithms import qft_add, quantum_adder
 
 qft_add(13, 7, n_bits=4)         # 4   -- (13 + 7) mod 16, constant addend
 quantum_adder(9, 6, n_bits=4)    # 15  -- adds two quantum registers |a>|b> -> |a+b>|b>
@@ -614,7 +614,7 @@ Both compute `(a + b) mod 2**n_bits` and are exact for every input pair.
 Subtraction and comparison reuse the same Fourier-basis machinery:
 
 ```python
-from quantum_debugger.algorithms import qft_subtract, quantum_compare
+from qscope.algorithms import qft_subtract, quantum_compare
 
 qft_subtract(5, 8, n_bits=4)       # 13   -- (5 - 8) mod 16
 quantum_compare(9, 3, n_bits=4)    # {"a_geq_b": True, "a_lt_b": False, ...}
@@ -628,7 +628,7 @@ approach -- only CNOT and Toffoli gates, and it returns the *exact* sum with the
 carry-out (no modular wrap):
 
 ```python
-from quantum_debugger.algorithms import ripple_carry_add
+from qscope.algorithms import ripple_carry_add
 
 ripple_carry_add(9, 7, n_bits=4)     # 16   -- exact 5-bit sum with carry-out
 ripple_carry_add(15, 15, n_bits=4)   # 30
@@ -637,7 +637,7 @@ ripple_carry_add(15, 15, n_bits=4)   # 30
 Running that adder in reverse gives a subtractor (`b - a` with a borrow bit):
 
 ```python
-from quantum_debugger.algorithms import ripple_carry_subtract
+from qscope.algorithms import ripple_carry_subtract
 
 ripple_carry_subtract(4, 9, n_bits=4)   # {"result": 5,  "borrow": 0}  (9-4)
 ripple_carry_subtract(9, 4, n_bits=4)   # {"result": 11, "borrow": 1}  (4-9 mod 16)
@@ -647,7 +647,7 @@ Multiplication is done in the Fourier basis too -- `|a>|b>|0> -> |a>|b>|a*b>` vi
 doubly-controlled phase rotations that add `2^(j+k)` for each pair of set input bits:
 
 ```python
-from quantum_debugger.algorithms import quantum_multiply
+from qscope.algorithms import quantum_multiply
 
 quantum_multiply(7, 6, n_bits=3)     # 42
 quantum_multiply(15, 15, n_bits=4)   # 225
@@ -665,7 +665,7 @@ survival probability decays as `S(m) = A p^m + B` with `p ≈ 1 - lambda`, and t
 average gate error is `(1 - p)/2`.
 
 ```python
-from quantum_debugger.algorithms import randomized_benchmarking
+from qscope.algorithms import randomized_benchmarking
 
 r = randomized_benchmarking(depolarizing=0.03, shots=80)
 r["p"]              # ~0.97   (= 1 - lambda)
@@ -684,7 +684,7 @@ self-verifying -- the returned pieces reconstruct the input to machine precision
 
 ```python
 import numpy as np
-from quantum_debugger.algorithms import (
+from qscope.algorithms import (
     zyz_decompose, abc_decomposition, kak_decompose, canonical_coordinates,
 )
 
@@ -718,7 +718,7 @@ CNOT-ladder + RZ per term). Higher Trotter order and more steps reduce the error
 the result is checked against the exact matrix exponential.
 
 ```python
-from quantum_debugger.algorithms import trotter_evolve
+from qscope.algorithms import trotter_evolve
 
 # Transverse-field Ising model on 3 qubits.
 H = [(1.0, "ZZI"), (1.0, "IZZ"), (0.5, "XII"), (0.5, "IXI"), (0.5, "IIX")]
@@ -738,7 +738,7 @@ operator if you want to inspect it.
 against the exact exponential, fit on a log-log scale:
 
 ```python
-from quantum_debugger.algorithms import trotter_error_scaling
+from qscope.algorithms import trotter_error_scaling
 
 trotter_error_scaling(H, order=1)["slope"]   # -1.03  (error ~ t^2 / n)
 trotter_error_scaling(H, order=2)["slope"]   # -2.02  (error ~ t^3 / n^2)
@@ -757,7 +757,7 @@ logical failure rate follows `3 p^2 (1 - p) + p^3` -- below the physical rate `p
 for every `p < 1/2`.
 
 ```python
-from quantum_debugger.algorithms import repetition_code_error_rate
+from qscope.algorithms import repetition_code_error_rate
 
 r = repetition_code_error_rate(p=0.1, trials=8000)
 r["logical_error_rate"]   # ~0.028
@@ -774,7 +774,7 @@ measured with ancillas to extract a *syndrome*, and the matching recovery Pauli
 is applied. The logical fidelity returns to 1.0.
 
 ```python
-from quantum_debugger.algorithms import bit_flip_code, phase_flip_code, shor_code
+from qscope.algorithms import bit_flip_code, phase_flip_code, shor_code
 
 # 3-qubit bit-flip code: corrects any single X error.
 bit_flip_code(0.6, 0.8, error_qubit=1)["syndrome"]    # (1, 1) -> qubit 1 flipped
@@ -799,7 +799,7 @@ the error-free case plus the 15 single-qubit Pauli errors (hence "perfect": none
 over).
 
 ```python
-from quantum_debugger.algorithms import five_qubit_code, five_qubit_stabilizers
+from qscope.algorithms import five_qubit_code, five_qubit_stabilizers
 
 five_qubit_stabilizers()                       # ['XZZXI', 'IXZZX', 'XIXZZ', 'ZXIXZ']
 
@@ -820,7 +820,7 @@ Hamming parity-check matrix — so X and Z errors are detected and decoded
 *independently* (a Y error just trips both sets):
 
 ```python
-from quantum_debugger.algorithms import steane_code, steane_stabilizers
+from qscope.algorithms import steane_code, steane_stabilizers
 
 steane_stabilizers()
 # ['IIIXXXX', 'IXXIIXX', 'XIXIXIX', 'IIIZZZZ', 'IZZIIZZ', 'ZIZIZIZ']
@@ -844,7 +844,7 @@ decoding, and no physical gate ever couples two qubits of the same block (so one
 faulty gate cannot spread into an uncorrectable multi-qubit error):
 
 ```python
-from quantum_debugger.algorithms import steane_transversal, steane_transversal_cnot
+from qscope.algorithms import steane_transversal, steane_transversal_cnot
 
 steane_transversal("H", 0.6, 0.8j)
 # {'logical_action': 'H', 'fidelity': 1.0}
@@ -870,7 +870,7 @@ magic state `|A> = T|+>` using only Clifford operations, and the non-Clifford T
 happens on the data:
 
 ```python
-from quantum_debugger.algorithms import t_magic_state, inject_t_gate
+from qscope.algorithms import t_magic_state, inject_t_gate
 
 t_magic_state()               # (|0> + e^{i pi/4}|1>)/sqrt(2)
 
@@ -893,8 +893,8 @@ Reconstruct the density matrix of a small (<= 3 qubit) state from simulated
 Pauli measurements.
 
 ```python
-from quantum_debugger.tomography import state_tomography
-from quantum_debugger.core.circuit import QuantumCircuit
+from qscope.tomography import state_tomography
+from qscope.core.circuit import QuantumCircuit
 
 qc = QuantumCircuit(2)
 qc.h(0); qc.cnot(0, 1)
@@ -910,7 +910,7 @@ observables from *one* set of random measurements:
 
 ```python
 import numpy as np
-from quantum_debugger.algorithms import shadow_estimates, collect_shadows, estimate_observable
+from qscope.algorithms import shadow_estimates, collect_shadows, estimate_observable
 
 bell = np.array([1, 0, 0, 1]) / np.sqrt(2)
 
@@ -937,7 +937,7 @@ states, even that bound is unreachable:
 
 ```python
 import numpy as np
-from quantum_debugger.algorithms import holevo_gap, holevo_bound, accessible_information
+from qscope.algorithms import holevo_gap, holevo_bound, accessible_information
 
 r = holevo_gap(np.pi / 4)      # two pure states with overlap cos(pi/4)
 r["chi"]                       # 0.601 == h((1+cos)/2) -- the Holevo bound
@@ -963,7 +963,7 @@ cryptography is built on. Two optimal strategies, both exact:
 
 ```python
 import numpy as np
-from quantum_debugger.algorithms import (
+from qscope.algorithms import (
     helstrom_bound, helstrom_measurement, unambiguous_discrimination,
 )
 
@@ -992,7 +992,7 @@ Perfect cloning is impossible — but the *optimal imperfect* cloner is exactly
 known, and it is a genuine 3-qubit circuit:
 
 ```python
-from quantum_debugger.algorithms import universal_clone
+from qscope.algorithms import universal_clone
 
 r = universal_clone(0.6, 0.8j)     # clone an arbitrary unknown qubit
 r["clone1_fidelity"]               # 0.8333... = 5/6 exactly
@@ -1012,7 +1012,7 @@ A stronger statement than Bell violation — provable with operators alone, on
 *any* state:
 
 ```python
-from quantum_debugger.algorithms import (
+from qscope.algorithms import (
     mermin_peres_square, classical_assignment_maximum, quantum_context_measurement,
 )
 
@@ -1040,7 +1040,7 @@ Take a qubit around a closed loop on the Bloch sphere and it remembers only the
 *geometry* — the solid angle enclosed:
 
 ```python
-from quantum_debugger.algorithms import berry_phase_triangle
+from qscope.algorithms import berry_phase_triangle
 
 r = berry_phase_triangle([1, 0, 0], [0, 1, 0], [0, 0, 1])   # one octant
 r["solid_angle"]   # pi/2  -- classical spherical trigonometry (L'Huilier)
@@ -1060,7 +1060,7 @@ Two rigorous faces of Heisenberg's principle:
 
 ```python
 import numpy as np
-from quantum_debugger.algorithms import robertson_bound, entropic_uncertainty
+from qscope.algorithms import robertson_bound, entropic_uncertainty
 
 X = np.array([[0, 1], [1, 0]]); Y = np.array([[0, -1j], [1j, 0]])
 Z = np.array([[1, 0], [0, -1]])
@@ -1088,7 +1088,7 @@ computation beyond them, and it is directly measurable:
 
 ```python
 import numpy as np
-from quantum_debugger.algorithms import stabilizer_renyi_entropy, magic_of_t_states
+from qscope.algorithms import stabilizer_renyi_entropy, magic_of_t_states
 
 stabilizer_renyi_entropy(np.array([1, 0]))                  # 0.0 -- stabilizer state
 t = np.array([1, np.exp(1j*np.pi/4)]) / np.sqrt(2)          # the T-magic state
@@ -1108,7 +1108,7 @@ concentrates and `inject_t_gate` spends, one T gate per state.
 How much of superdense coding's 2-bit capacity survives a noisy shared pair?
 
 ```python
-from quantum_debugger.algorithms import dense_coding_capacity
+from qscope.algorithms import dense_coding_capacity
 
 dense_coding_capacity(1.0)["capacity"]    # 2.0  bits -- perfect Bell pair
 dense_coding_capacity(0.9)["capacity"]    # 1.37 -- still beats 1 classical bit
@@ -1129,7 +1129,7 @@ state and *measure* it. The elementary step teleports a rotation:
 
 ```python
 import numpy as np
-from quantum_debugger.algorithms import mbqc_rotation
+from qscope.algorithms import mbqc_rotation
 
 # Measure one qubit of a cluster in the alpha-tilted basis; the ancilla is left
 # holding H Rz(-alpha)|psi> (byproduct corrected -> deterministic gate).
@@ -1152,7 +1152,7 @@ value far outside its own spectrum:
 
 ```python
 import numpy as np
-from quantum_debugger.algorithms import weak_value, weak_value_demo
+from qscope.algorithms import weak_value, weak_value_demo
 
 Z = np.array([[1, 0], [0, -1]])           # eigenvalues +/- 1
 pre = np.array([1, 1]) / np.sqrt(2)       # pre-selection |+>
@@ -1179,7 +1179,7 @@ that algebra:
 
 ```python
 import numpy as np
-from quantum_debugger.algorithms import (
+from qscope.algorithms import (
     jw_annihilation, jw_number, hopping_hamiltonian, anticommutation_error,
 )
 
@@ -1202,7 +1202,7 @@ The workhorse model of correlated electrons — hopping versus on-site repulsion
 assembled from the Jordan-Wigner operators:
 
 ```python
-from quantum_debugger.algorithms import hubbard_dimer_energy, hubbard_ground_energy
+from qscope.algorithms import hubbard_dimer_energy, hubbard_ground_energy
 
 # The exactly-solvable half-filled two-site dimer:
 r = hubbard_dimer_energy(t=1.0, u=4.0)
@@ -1228,7 +1228,7 @@ fermion -> qubit -> VQE pipeline:
 
 ```python
 import numpy as np
-from quantum_debugger.algorithms import (
+from qscope.algorithms import (
     fermi_hubbard_hamiltonian, pauli_decompose, variational_ground_state,
 )
 
@@ -1252,7 +1252,7 @@ components decay exponentially, leaving the ground state. No optimizer, no local
 minima:
 
 ```python
-from quantum_debugger.algorithms import (
+from qscope.algorithms import (
     imaginary_time_evolution, fermi_hubbard_hamiltonian,
 )
 
@@ -1278,7 +1278,7 @@ Hamiltonian into it — the adiabatic theorem keeps you in the ground state the 
 way:
 
 ```python
-from quantum_debugger.algorithms import adiabatic_evolution, hamiltonian_matrix
+from qscope.algorithms import adiabatic_evolution, hamiltonian_matrix
 
 driver  = hamiltonian_matrix([(-1.0, "XII"), (-1.0, "IXI"), (-1.0, "IIX")], 3)  # |+++>
 problem = hamiltonian_matrix([(-1.0, "ZZI"), (-1.0, "IZZ"), (-0.3, "ZII")], 3)  # |000>
@@ -1302,7 +1302,7 @@ excited states (which imaginary-time evolution cannot):
 
 ```python
 import numpy as np
-from quantum_debugger.algorithms import (
+from qscope.algorithms import (
     krylov_ground_energy, krylov_spectrum, hamiltonian_matrix, tfim_hamiltonian,
 )
 
@@ -1325,7 +1325,7 @@ watch how much of it survives:
 
 ```python
 import numpy as np
-from quantum_debugger.algorithms import quench_dynamics, loschmidt_echo
+from qscope.algorithms import quench_dynamics, loschmidt_echo
 
 delta, theta = 2.0, np.pi / 4
 H = np.array([[delta/2, 0], [0, -delta/2]])
@@ -1349,7 +1349,7 @@ tracks the growth of a commutator between a time-evolved operator and a distant 
 
 ```python
 import numpy as np
-from quantum_debugger.algorithms import scrambling_time, hamiltonian_matrix, tfim_hamiltonian
+from qscope.algorithms import scrambling_time, hamiltonian_matrix, tfim_hamiltonian
 
 n = 4
 H = hamiltonian_matrix(tfim_hamiltonian(n, 1.0, 1.0), n)
@@ -1373,7 +1373,7 @@ entangled — the microscopic story of how isolated quantum systems thermalize:
 
 ```python
 import numpy as np
-from quantum_debugger.algorithms import (
+from qscope.algorithms import (
     entanglement_growth, hamiltonian_matrix, tfim_hamiltonian,
 )
 
@@ -1399,7 +1399,7 @@ Integrable and chaotic systems differ in how their energy levels correlate — a
 gap-ratio statistic reads it off without any spectral unfolding:
 
 ```python
-from quantum_debugger.algorithms import (
+from qscope.algorithms import (
     level_spacing_ratio, goe_reference, poisson_reference, classify_spectrum,
 )
 
@@ -1422,7 +1422,7 @@ The simplest model hosting Majorana zero modes — and the physics behind topolo
 qubits — built from the Jordan-Wigner operators:
 
 ```python
-from quantum_debugger.algorithms import kitaev_ground_degeneracy
+from qscope.algorithms import kitaev_ground_degeneracy
 
 # Topological phase (|mu| < 2t): two Majoranas at the ends -> degenerate ground state.
 kitaev_ground_degeneracy(6, mu=0.0, t=1.0, delta=1.0)["splitting"]   # ~1e-15
@@ -1445,7 +1445,7 @@ Every bipartite pure state factors as `sum lambda_i |i>_A |i>_B` — and how fas
 
 ```python
 import numpy as np
-from quantum_debugger.algorithms import (
+from qscope.algorithms import (
     schmidt_decomposition, area_law_compressibility,
     hamiltonian_matrix, tfim_hamiltonian,
 )
@@ -1474,7 +1474,7 @@ output is a *designable polynomial* of the signal.
 
 ```python
 import numpy as np
-from quantum_debugger.algorithms import chebyshev_via_qsp, qsp_response
+from qscope.algorithms import chebyshev_via_qsp, qsp_response
 
 xs = np.linspace(-1, 1, 50)
 
@@ -1498,7 +1498,7 @@ turns it into a walk whose powers are matrix polynomials:
 
 ```python
 import numpy as np
-from quantum_debugger.algorithms import block_encode, chebyshev_of_matrix
+from qscope.algorithms import block_encode, chebyshev_of_matrix
 
 A = np.diag([0.3, -0.5, 0.8])           # Hermitian, ||A|| <= 1
 
@@ -1522,7 +1522,7 @@ using PREPARE and SELECT:
 
 ```python
 import numpy as np
-from quantum_debugger.algorithms import lcu_block_encoding, lcu_matrix
+from qscope.algorithms import lcu_block_encoding, lcu_matrix
 
 X = np.array([[0, 1], [1, 0]]); Y = np.array([[0, -1j], [1j, 0]]); Z = np.array([[1, 0], [0, -1]])
 coeffs, Us = [0.5, 0.3, 0.2], [X, Z, Y]      # H = 0.5 X + 0.3 Z + 0.2 Y
@@ -1546,7 +1546,7 @@ block-encoded matrix and get a *polynomial of the matrix* in the corner.
 
 ```python
 import numpy as np
-from quantum_debugger.algorithms import qsvt_transform, qsvt_scalar_response
+from qscope.algorithms import qsvt_transform, qsvt_scalar_response
 
 A = np.diag([0.3, -0.5, 0.6])            # Hermitian, ||A|| <= 1
 phases = [0.2, -0.4, 0.6]
@@ -1569,7 +1569,7 @@ its Chebyshev polynomials:
 
 ```python
 import numpy as np
-from quantum_debugger.algorithms import matrix_function_chebyshev, hamiltonian_simulation_qsvt
+from qscope.algorithms import matrix_function_chebyshev, hamiltonian_simulation_qsvt
 
 A = np.diag([0.3, -0.5, 0.6])                        # Hermitian, ||A|| <= 1
 
@@ -1593,7 +1593,7 @@ Approximating `1/x` with QSVT solves `A x = b` — the QSVT form of the HHL algo
 
 ```python
 import numpy as np
-from quantum_debugger.algorithms import solve_linear_system_qsvt
+from qscope.algorithms import solve_linear_system_qsvt
 
 A = np.diag([0.2, 0.5, 0.9])          # Hermitian positive-definite
 b = np.array([1.0, 2.0, -1.0])
@@ -1616,7 +1616,7 @@ them:
 
 ```python
 import numpy as np
-from quantum_debugger.algorithms import apply_readout_noise, mitigate_readout
+from qscope.algorithms import apply_readout_noise, mitigate_readout
 
 true = np.zeros(8); true[0] = true[7] = 0.5           # GHZ populations
 measured = apply_readout_noise(true, p01=0.05, p10=0.08)   # what a noisy device reports
@@ -1636,8 +1636,8 @@ dominant (intended) component takes over.
 
 ```python
 import numpy as np
-from quantum_debugger.algorithms import distillation_report
-from quantum_debugger.density_matrix import DensityMatrix, depolarizing
+from qscope.algorithms import distillation_report
+from qscope.density_matrix import DensityMatrix, depolarizing
 
 psi = np.array([1, 0, 0, 1]) / np.sqrt(2)          # ideal Bell state
 dm = DensityMatrix(state_vector=psi)
@@ -1663,8 +1663,8 @@ away the runs where an error broke it:
 
 ```python
 import numpy as np
-from quantum_debugger.algorithms import symmetry_verified_expectation
-from quantum_debugger.density_matrix import DensityMatrix, bit_flip
+from qscope.algorithms import symmetry_verified_expectation
+from qscope.density_matrix import DensityMatrix, bit_flip
 
 psi = np.array([1, 0, 0, 1]) / np.sqrt(2)          # |Phi+>, in the ZZ = +1 sector
 dm = DensityMatrix(state_vector=psi)
@@ -1691,7 +1691,7 @@ operations, which PEC samples:
 
 ```python
 import numpy as np
-from quantum_debugger.algorithms import (
+from qscope.algorithms import (
     depolarizing_coeffs, invert_pauli_channel, apply_pauli_channel, pec_mitigate,
 )
 
@@ -1719,8 +1719,8 @@ and extrapolate the trend back to zero:
 
 ```python
 import numpy as np
-from quantum_debugger.algorithms import zero_noise_extrapolation
-from quantum_debugger.density_matrix import DensityMatrix, depolarizing
+from qscope.algorithms import zero_noise_extrapolation
+from qscope.density_matrix import DensityMatrix, depolarizing
 
 psi = np.array([1, 0, 0, 1]) / np.sqrt(2)
 factory = lambda: DensityMatrix(state_vector=psi)
@@ -1749,7 +1749,7 @@ them into benign stochastic Pauli noise:
 
 ```python
 import numpy as np
-from quantum_debugger.algorithms import pauli_twirl, coherent_error_kraus
+from qscope.algorithms import pauli_twirl, coherent_error_kraus
 
 # A coherent over-rotation Rx(0.3):
 r = pauli_twirl(coherent_error_kraus(0.3, "X"))
@@ -1773,8 +1773,8 @@ training labels:
 
 ```python
 import numpy as np
-from quantum_debugger.algorithms import cdr_mitigate
-from quantum_debugger.density_matrix import DensityMatrix, depolarizing
+from qscope.algorithms import cdr_mitigate
+from qscope.density_matrix import DensityMatrix, depolarizing
 
 Z = np.diag([1, -1]); ZZ = np.kron(Z, Z)
 def noisy(psi):

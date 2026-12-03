@@ -177,3 +177,7 @@ temp/
 .github_cache/
 # Separate C++ project (its own repo)
 QFlow/
+# Private grant application drafts and video (never commit)
+grant_application/
+# Private event poster (never commit)
+poster_qff2026/

@@ -1,14 +1,117 @@
-# Quantum Debugger
+# QScope
 
-**The Most Comprehensive Quantum Machine Learning Library with AutoML**
+**Python quantum circuit debugger, multi-engine simulator (state-vector, MPS, stabilizer, density-matrix), QSVT, and NISQ error mitigation.**
+
+*(Formerly quantum-debugger — existing import quantum_debugger code continues to work via a compatibility shim.)*
 
 [![Documentation Status](https://readthedocs.org/projects/quantum-debugger/badge/?version=latest)](https://quantum-debugger.readthedocs.io/en/latest/?badge=latest)
-[![PyPI version](https://badge.fury.io/py/quantum-debugger.svg)](https://pypi.org/project/quantum-debugger/)
+[![PyPI version](https://badge.fury.io/py/qscope.svg)](https://pypi.org/project/qscope/)
 [![Tests](https://img.shields.io/badge/tests-2517%20passing-brightgreen)](tests/README.md)
-[![CI](https://github.com/Raunakg2005/quantum-debugger/workflows/Tests/badge.svg)](https://github.com/Raunakg2005/quantum-debugger/actions)
-[![Codecov](https://codecov.io/gh/Raunakg2005/quantum-debugger/branch/main/graph/badge.svg)](https://codecov.io/gh/Raunakg2005/quantum-debugger)
+[![CI](https://github.com/Raunakg2005/qscope/workflows/Tests/badge.svg)](https://github.com/Raunakg2005/qscope/actions)
+[![Codecov](https://codecov.io/gh/Raunakg2005/qscope/branch/main/graph/badge.svg)](https://codecov.io/gh/Raunakg2005/qscope)
 [![Python](https://img.shields.io/badge/python-3.9%2B-blue)](https://python.org)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
+## At a Glance
+
+| Area | What QScope Includes |
+| :--- | :--- |
+| **Simulation Engines** | State-vector (O(2^n), optional CuPy GPU), Matrix Product States (MPS for 100+ qubit area-law systems), Clifford/Stabilizer tableau, and DensityMatrix open systems (Kraus + Lindblad) |
+| **Circuit Debugging** | Gate-by-gate stepping, breakpoints, state/amplitude inspection, Bloch sphere & state-vector plots, circuit profiling |
+| **NISQ Error Mitigation** | Zero-Noise Extrapolation (ZNE), unitary folding, readout mitigation, Probabilistic Error Cancellation (PEC), Virtual Distillation, Pauli Twirling, CDR, Dynamical Decoupling |
+| **Quantum Algorithms** | QSVT, QSP, LCU, block encoding, QFT/Shor/Grover, VQE, QAOA, QEC codes, quantum chemistry & many-body dynamics |
+| **QML & Integrations** | Hybrid PyTorch/TensorFlow layers, QSVM kernels, AutoML (uto_qnn), and bridges for Qiskit, PennyLane, Cirq, IBM Quantum, and AWS Braket |
+
+## Quick Start
+
+### Installation
+
+```bash
+pip install qscope
+```
+
+### Basic Circuit Debugging
+
+```python
+from qscope import QuantumCircuit, QuantumDebugger
+
+# Create a Bell state
+qc = QuantumCircuit(2)
+qc.h(0)
+qc.cnot(0, 1)
+
+# Debug step-by-step
+debugger = QuantumDebugger(qc)
+debugger.step()  # Execute first gate
+print(debugger.get_current_state())
+debugger.step()  # Execute second gate
+print(debugger.get_current_state())
+```
+
+### Quantum Machine Learning with AutoML
+
+```python
+from qscope.qml.automl import auto_qnn
+import numpy as np
+
+# Load your data
+X_train = np.random.randn(100, 4)
+y_train = np.random.randint(0, 2, 100)
+
+# One line to train quantum model
+model = auto_qnn(X_train, y_train)
+
+# Make predictions
+X_test = np.random.randn(20, 4)
+predictions = model.predict(X_test)
+```
+
+### Manual QNN Configuration
+
+For more control over your quantum neural network:
+
+```python
+from qscope.qml.qnn import QuantumNeuralNetwork
+
+# Create network
+qnn = QuantumNeuralNetwork(n_qubits=4)
+qnn.compile(optimizer='adam', loss='mse')
+
+# Train
+history = qnn.fit(X_train, y_train, epochs=50, batch_size=16)
+
+# Predict
+predictions = qnn.predict(X_test)
+```
+
+
+## Features
+
+### Core Debugging
+- **Step-through Debugging** - Execute circuits gate-by-gate with breakpoints
+- **State Inspection** - Analyze quantum states at any point
+- **Circuit Profiling** - Depth analysis, gate statistics, optimization suggestions  
+- **Visualization** - State vectors, Bloch spheres, and more
+- **Noise Simulation** - Realistic hardware noise models
+- **Qiskit Integration** - Import/export circuits from Qiskit
+
+### Quantum Machine Learning (v0.6.0)
+- **AutoML** - One-line interface with automatic optimization
+- **Advanced Algorithms** - Quantum GANs and Quantum Reinforcement Learning
+- **Transfer Learning** - PretrainedQNN, model zoo, fine-tuning
+- **GPU Acceleration** - Multi-GPU, mixed precision (2-3x speedup)
+- **Error Mitigation** - PEC, CDR, realistic noise models  
+- **Circuit Optimization** - Gate reduction, compilation, transpilation
+- **Framework Bridges** - Qiskit, PennyLane, Cirq compatibility
+- **Hardware Backends** - IBM Quantum (FREE), AWS Braket
+- **Benchmarking** - QML vs Classical performance analysis
+- **Hybrid Models** - TensorFlow and PyTorch quantum layers
+- **Quantum Kernels** - QSVM with multiple kernel types
+- **VQE and QAOA** - Molecular chemistry and optimization
+- **Advanced Optimizers** - 7 optimizers including QNG
+- **Ansatz Library** - 8 pre-built quantum circuit templates
+- **Example Notebooks** - 5 comprehensive Jupyter tutorials
+
 
 ## What's New in v1.2.0
 
@@ -24,7 +127,7 @@ Theme: **Hardware Realism & Error Mitigation** — the NISQ capstone that comple
 - **Clifford Data Regression (CDR)** (`cdr_mitigate`, `fit_cdr_model`) — learn the noise correction from classically simulable near-Clifford training circuits.
 - **Dynamical Decoupling** (`cpmg_sequence`, `xy4_sequence`, `udd_sequence`, `switching_function_moments`, `dd_coherence`) — CPMG, XY4 and Uhrig pulse sequences with a filter-function coherence model.
 
-See [Error mitigation II](https://github.com/Raunakg2005/quantum-debugger/blob/main/docs/error_mitigation_advanced_guide.md), the [Quantum Algorithms Guide](https://github.com/Raunakg2005/quantum-debugger/blob/main/docs/quantum_algorithms_guide.md#readout-error-mitigation), the [Online Documentation](https://quantum-debugger.readthedocs.io/en/latest/), and the [CHANGELOG](https://github.com/Raunakg2005/quantum-debugger/blob/main/CHANGELOG.md).
+See [Error mitigation II](https://github.com/Raunakg2005/qscope/blob/main/docs/error_mitigation_advanced_guide.md), the [Quantum Algorithms Guide](https://github.com/Raunakg2005/qscope/blob/main/docs/quantum_algorithms_guide.md#readout-error-mitigation), the [Online Documentation](https://quantum-debugger.readthedocs.io/en/latest/), and the [CHANGELOG](https://github.com/Raunakg2005/qscope/blob/main/CHANGELOG.md).
 
 ## What's New in v1.1.0
 
@@ -121,7 +224,7 @@ Correctness, performance, and "make the advertised features real" release:
   circuit-based implementations with real gradients, each verified — not the
   classical/placeholder stand-ins they were before.
 - **Robust imports** - a broken optional dependency no longer breaks
-  `import quantum_debugger`.
+  `import qscope`.
 
 See [CHANGELOG.md](CHANGELOG.md) for the full list.
 
@@ -131,7 +234,7 @@ See [CHANGELOG.md](CHANGELOG.md) for the full list.
 
 ```python
 # NEW: AutoML - Quantum ML for everyone
-from quantum_debugger.qml.automl import auto_qnn
+from qscope.qml.automl import auto_qnn
 
 model = auto_qnn(X_train, y_train)
 predictions = model.predict(X_test)
@@ -192,103 +295,15 @@ predictions = model.predict(X_test)
 - **Windows-friendly** - auto-discovers pip-installed CUDA runtime wheels
   (`nvidia-*-cu12`) so the GPU backend works without a manual CUDA toolkit setup.
 
-See [complete documentation](https://github.com/Raunakg2005/quantum-debugger#documentation) for details.
+See [complete documentation](https://github.com/Raunakg2005/qscope#documentation) for details.
 
-## Features
-
-### Core Debugging
-- **Step-through Debugging** - Execute circuits gate-by-gate with breakpoints
-- **State Inspection** - Analyze quantum states at any point
-- **Circuit Profiling** - Depth analysis, gate statistics, optimization suggestions  
-- **Visualization** - State vectors, Bloch spheres, and more
-- **Noise Simulation** - Realistic hardware noise models
-- **Qiskit Integration** - Import/export circuits from Qiskit
-
-### Quantum Machine Learning (v0.6.0)
-- **AutoML** - One-line interface with automatic optimization
-- **Advanced Algorithms** - Quantum GANs and Quantum Reinforcement Learning
-- **Transfer Learning** - PretrainedQNN, model zoo, fine-tuning
-- **GPU Acceleration** - Multi-GPU, mixed precision (2-3x speedup)
-- **Error Mitigation** - PEC, CDR, realistic noise models  
-- **Circuit Optimization** - Gate reduction, compilation, transpilation
-- **Framework Bridges** - Qiskit, PennyLane, Cirq compatibility
-- **Hardware Backends** - IBM Quantum (FREE), AWS Braket
-- **Benchmarking** - QML vs Classical performance analysis
-- **Hybrid Models** - TensorFlow and PyTorch quantum layers
-- **Quantum Kernels** - QSVM with multiple kernel types
-- **VQE and QAOA** - Molecular chemistry and optimization
-- **Advanced Optimizers** - 7 optimizers including QNG
-- **Ansatz Library** - 8 pre-built quantum circuit templates
-- **Example Notebooks** - 5 comprehensive Jupyter tutorials
-
-## Quick Start
-
-### Installation
-
-```bash
-pip install quantum-debugger
-```
-
-### Basic Circuit Debugging
-
-```python
-from quantum_debugger import QuantumCircuit, QuantumDebugger
-
-# Create a Bell state
-qc = QuantumCircuit(2)
-qc.h(0)
-qc.cnot(0, 1)
-
-# Debug step-by-step
-debugger = QuantumDebugger(qc)
-debugger.step()  # Execute first gate
-print(debugger.get_current_state())
-debugger.step()  # Execute second gate
-print(debugger.get_current_state())
-```
-
-### Quantum Machine Learning with AutoML
-
-```python
-from quantum_debugger.qml.automl import auto_qnn
-import numpy as np
-
-# Load your data
-X_train = np.random.randn(100, 4)
-y_train = np.random.randint(0, 2, 100)
-
-# One line to train quantum model
-model = auto_qnn(X_train, y_train)
-
-# Make predictions
-X_test = np.random.randn(20, 4)
-predictions = model.predict(X_test)
-```
-
-### Manual QNN Configuration
-
-For more control over your quantum neural network:
-
-```python
-from quantum_debugger.qml.qnn import QuantumNeuralNetwork
-
-# Create network
-qnn = QuantumNeuralNetwork(n_qubits=4)
-qnn.compile(optimizer='adam', loss='mse')
-
-# Train
-history = qnn.fit(X_train, y_train, epochs=50, batch_size=16)
-
-# Predict
-predictions = qnn.predict(X_test)
-```
 
 ## Advanced Features
 
 ### Transfer Learning
 
 ```python
-from quantum_debugger.qml.transfer import PretrainedQNN
+from qscope.qml.transfer import PretrainedQNN
 
 # Load pretrained model
 pretrained = PretrainedQNN.from_zoo('iris_classifier')
@@ -303,7 +318,7 @@ pretrained.save('models/my_qnn.pkl')
 ### Error Mitigation
 
 ```python
-from quantum_debugger.qml.mitigation import PEC, CDR
+from qscope.qml.mitigation import PEC, CDR
 
 # Probabilistic Error Cancellation
 pec = PEC(gate_error_rates={'rx': 0.01, 'cnot': 0.02})
@@ -319,7 +334,7 @@ mitigated = cdr.apply_cdr(noisy_measurement)
 ### Circuit Optimization
 
 ```python
-from quantum_debugger.optimization import optimize_circuit, compile_circuit
+from qscope.optimization import optimize_circuit, compile_circuit
 
 # Simple optimization
 gates = [('h', 0), ('h', 0), ('x', 1)]  # H cancels itself
@@ -332,7 +347,7 @@ compiled = compile_circuit(gates, optimization_level=3)
 ### Hardware Deployment
 
 ```python
-from quantum_debugger.backends import IBMQuantumBackend
+from qscope.backends import IBMQuantumBackend
 
 # Connect to IBM Quantum (FREE tier)
 backend = IBMQuantumBackend()
@@ -348,7 +363,7 @@ Get your free IBM Quantum token at: https://quantum.ibm.com
 ### Framework Integration
 
 ```python
-from quantum_debugger.integrations import to_qiskit, from_qiskit, to_pennylane, to_cirq
+from qscope.integrations import to_qiskit, from_qiskit, to_pennylane, to_cirq
 
 # Convert to Qiskit
 qiskit_circuit = to_qiskit(gates)
@@ -365,28 +380,28 @@ cirq_circuit = to_cirq(gates)
 ### Basic Installation
 
 ```bash
-pip install quantum-debugger
+pip install qscope
 ```
 
 ### With Optional Dependencies
 
 ```bash
 # All frameworks
-pip install quantum-debugger[all]
+pip install qscope[all]
 
 # Individual frameworks
-pip install quantum-debugger[qiskit]
-pip install quantum-debugger[pennylane]
-pip install quantum-debugger[cirq]
-pip install quantum-debugger[tensorflow]
-pip install quantum-debugger[pytorch]
+pip install qscope[qiskit]
+pip install qscope[pennylane]
+pip install qscope[cirq]
+pip install qscope[tensorflow]
+pip install qscope[pytorch]
 
 # Hardware backends
-pip install quantum-debugger[ibm]  # FREE
-pip install quantum-debugger[aws]  # Paid service
+pip install qscope[ibm]  # FREE
+pip install qscope[aws]  # Paid service
 
 # Development tools
-pip install quantum-debugger[dev]
+pip install qscope[dev]
 ```
 
 ## Documentation
@@ -420,7 +435,7 @@ pytest tests/test_optimization.py -v
 pytest tests/test_integrations.py -v
 
 # With coverage
-pytest tests/ --cov=quantum_debugger --cov-report=html
+pytest tests/ --cov=qscope --cov-report=html
 ```
 
 See [tests/README.md](tests/README.md) for detailed test information.
@@ -444,14 +459,14 @@ MIT License - see [LICENSE](LICENSE) file.
 
 ## Citation
 
-If you use quantum-debugger in your research, please cite:
+If you use qscope in your research, please cite:
 
 ```bibtex
-@software{quantum_debugger_2026,
-  title = {Quantum Debugger: Interactive Circuit Debugging, Multi-Engine Simulation, and Quantum Machine Learning Framework},
+@software{qscope_2026,
+  title = {QScope: Interactive Circuit Debugging, Multi-Engine Simulation, and Quantum Machine Learning Framework},
   author = {Raunak Kumar Gupta},
   year = {2026},
-  url = {https://github.com/Raunakg2005/quantum-debugger}
+  url = {https://github.com/Raunakg2005/qscope}
 }
 ```
 
@@ -467,9 +482,9 @@ If you use quantum-debugger in your research, please cite:
 ## Links
 
 **Documentation (ReadTheDocs):** https://quantum-debugger.readthedocs.io/en/latest/  
-**PyPI:** https://pypi.org/project/quantum-debugger/  
-**GitHub:** https://github.com/Raunakg2005/quantum-debugger  
-**Issues:** https://github.com/Raunakg2005/quantum-debugger/issues  
+**PyPI:** https://pypi.org/project/qscope/  
+**GitHub:** https://github.com/Raunakg2005/qscope  
+**Issues:** https://github.com/Raunakg2005/qscope/issues  
 
 ---
 

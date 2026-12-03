@@ -20,7 +20,7 @@ Comprehensive guide to quantum circuit optimization for efficient quantum machin
 ### Basic Optimization
 
 ```python
-from quantum_debugger.optimization import optimize_circuit
+from qscope.optimization import optimize_circuit
 
 # Simple gate reduction
 gates = [('h', 0), ('h', 0), ('x', 1)]  # H·H cancels
@@ -31,7 +31,7 @@ print(optimized)  # [('x', 1)]
 ### Multi-Level Compilation
 
 ```python
-from quantum_debugger.optimization import CircuitCompiler
+from qscope.optimization import CircuitCompiler
 
 compiler = CircuitCompiler(optimization_level=2)
 compiled = compiler.compile(circuit_gates)
@@ -43,7 +43,7 @@ print(f"Optimized: {len(compiled)} gates")
 ### Hardware Transpilation
 
 ```python
-from quantum_debugger.optimization import Transpiler
+from qscope.optimization import Transpiler
 
 # Define hardware topology
 topology = {
@@ -125,7 +125,7 @@ optimized = optimize_circuit(gates)  # [('x', 0)]
 ### Using GateOptimizer
 
 ```python
-from quantum_debugger.optimization import GateOptimizer
+from qscope.optimization import GateOptimizer
 
 optimizer = GateOptimizer()
 
@@ -213,7 +213,7 @@ Converts abstract circuits to hardware-executable circuits:
 ### Basic Usage
 
 ```python
-from quantum_debugger.optimization import Transpiler
+from qscope.optimization import Transpiler
 
 # Define hardware topology
 topology = {
@@ -326,7 +326,7 @@ transpiled = transpiler.transpile(
 
 **Recommended pipeline:**
 ```python
-from quantum_debugger.optimization import (
+from qscope.optimization import (
     optimize_circuit,
     compile_circuit,
     transpile_circuit
@@ -348,7 +348,7 @@ print(f"Reduction: {len(original_gates)} → {len(final)} gates")
 ### Measuring Improvement
 
 ```python
-from quantum_debugger.optimization import GateOptimizer
+from qscope.optimization import GateOptimizer
 
 optimizer = GateOptimizer()
 
@@ -391,7 +391,7 @@ transpiler = Transpiler(topology)
 ### Production Optimization Pipeline
 
 ```python
-from quantum_debugger.optimization import (
+from qscope.optimization import (
     GateOptimizer,
     CircuitCompiler,
     Transpiler
@@ -533,6 +533,6 @@ compiler = CircuitCompiler(optimization_level=1)  # Less aggressive
 
 ---
 
-**Full Documentation**: [quantum-debugger.readthedocs.io](https://quantum-debugger.readthedocs.io)
+**Full Documentation**: [qscope.readthedocs.io](https://qscope.readthedocs.io)
 
-**GitHub**: [github.com/Raunakg2005/quantum-debugger](https://github.com/Raunakg2005/quantum-debugger)
+**GitHub**: [github.com/Raunakg2005/qscope](https://github.com/Raunakg2005/qscope)

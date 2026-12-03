@@ -1,13 +1,13 @@
 # Density-Matrix Simulator (Open Quantum Systems)
 
-`quantum_debugger.density_matrix.DensityMatrix` tracks the full density matrix `rho`,
+`qscope.density_matrix.DensityMatrix` tracks the full density matrix `rho`,
 so it can model **mixed states and noise** — unlike the pure-state `QuantumCircuit`.
 Apply unitary gates *and* Kraus noise channels, take partial traces, and read out
 purity, populations, expectation values, and state fidelity.
 
 ```python
-from quantum_debugger.density_matrix import DensityMatrix, depolarizing, amplitude_damping
-from quantum_debugger.core.gates import GateLibrary
+from qscope.density_matrix import DensityMatrix, depolarizing, amplitude_damping
+from qscope.core.gates import GateLibrary
 
 dm = DensityMatrix(1)
 dm.apply_unitary(GateLibrary.H, [0])     # |+>
@@ -61,7 +61,7 @@ How noisy is a channel? Given its Kraus operators, two standard scalar figures o
 merit quantify the deviation from a target unitary (default: the identity):
 
 ```python
-from quantum_debugger.density_matrix import (
+from qscope.density_matrix import (
     depolarizing, process_fidelity, average_gate_fidelity,
 )
 
@@ -94,7 +94,7 @@ by exponentiating the Liouvillian superoperator — there is no time-step error.
 
 ```python
 import numpy as np
-from quantum_debugger.density_matrix import DensityMatrix
+from qscope.density_matrix import DensityMatrix
 
 sigma_minus = np.array([[0, 1], [0, 0]], dtype=complex)   # |1> -> |0>
 gamma = 0.7                                                # relaxation rate
@@ -121,7 +121,7 @@ semidefinite iff the channel is completely positive, and its rank is the minimal
 number of Kraus operators.
 
 ```python
-from quantum_debugger.density_matrix import (
+from qscope.density_matrix import (
     depolarizing, choi_matrix, is_cptp, kraus_rank,
 )
 
@@ -143,7 +143,7 @@ holds in the computational basis:
 
 ```python
 import numpy as np
-from quantum_debugger.density_matrix import DensityMatrix, phase_damping
+from qscope.density_matrix import DensityMatrix, phase_damping
 
 plus = DensityMatrix(state_vector=np.array([1, 1]) / np.sqrt(2))
 plus.l1_coherence()                  # 1.0  -- sum of off-diagonal magnitudes
@@ -166,7 +166,7 @@ certifies and quantifies entanglement:
 
 ```python
 import numpy as np
-from quantum_debugger.density_matrix import DensityMatrix
+from qscope.density_matrix import DensityMatrix
 
 bell = DensityMatrix(state_vector=np.array([1, 0, 0, 1]) / np.sqrt(2))
 bell.negativity([0])               # 0.5  -- max for a two-qubit state
@@ -191,7 +191,7 @@ correlations across a cut — classical and quantum together:
 
 ```python
 import numpy as np
-from quantum_debugger.density_matrix import DensityMatrix
+from qscope.density_matrix import DensityMatrix
 
 bell = DensityMatrix(state_vector=np.array([1, 0, 0, 1]) / np.sqrt(2))
 bell.mutual_information([0])        # 2.0 bits -- maximal for a qubit pair
@@ -212,8 +212,8 @@ classically:
 
 ```python
 import numpy as np
-from quantum_debugger.density_matrix import DensityMatrix, quantum_discord
-from quantum_debugger.algorithms import bell_diagonal_state
+from qscope.density_matrix import DensityMatrix, quantum_discord
+from qscope.algorithms import bell_diagonal_state
 
 bell = DensityMatrix(state_vector=np.array([1, 0, 0, 1]) / np.sqrt(2))
 quantum_discord(bell)          # 1.0 -- maximal
@@ -235,7 +235,7 @@ Every real qubit's datasheet lists `T1` (energy relaxation) and `T2` (coherence)
 They are not independent:
 
 ```python
-from quantum_debugger.density_matrix import relaxation_times
+from qscope.density_matrix import relaxation_times
 
 r = relaxation_times(gamma1=0.5, gamma_phi=0.3)
 r["T1"]                  # 2.0     = 1/gamma1
@@ -258,8 +258,8 @@ For two qubits, entanglement of a *mixed* state has an exact closed form
 
 ```python
 import numpy as np
-from quantum_debugger.density_matrix import DensityMatrix
-from quantum_debugger.algorithms import werner_state
+from qscope.density_matrix import DensityMatrix
+from qscope.algorithms import werner_state
 
 bell = DensityMatrix(state_vector=np.array([1, 0, 0, 1]) / np.sqrt(2))
 bell.concurrence()                  # 1.0
@@ -288,8 +288,8 @@ the system half through the channel, read off the environment entropy):
 
 ```python
 import numpy as np
-from quantum_debugger.algorithms import coherent_information, amplitude_damping_capacity
-from quantum_debugger.density_matrix import amplitude_damping
+from qscope.algorithms import coherent_information, amplitude_damping_capacity
+from qscope.density_matrix import amplitude_damping
 
 coherent_information(amplitude_damping(0.1), np.diag([0.5, 0.5]))  # 0.706 bits
 
@@ -312,7 +312,7 @@ constructive:
 
 ```python
 import numpy as np
-from quantum_debugger.density_matrix import (
+from qscope.density_matrix import (
     stinespring_isometry, apply_channel_dilated, depolarizing,
 )
 
@@ -336,7 +336,7 @@ comes out, you can reconstruct the channel *completely*:
 
 ```python
 import numpy as np
-from quantum_debugger.density_matrix import (
+from qscope.density_matrix import (
     process_tomography, choi_matrix, amplitude_damping, DensityMatrix,
 )
 
@@ -361,7 +361,7 @@ At temperature `T = 1/beta`, a Hamiltonian's equilibrium state is the Gibbs stat
 `e^{-beta H}/Z` — and every thermodynamic potential follows from it:
 
 ```python
-from quantum_debugger.algorithms import (
+from qscope.algorithms import (
     gibbs_state, thermal_properties, fermi_hubbard_hamiltonian,
 )
 

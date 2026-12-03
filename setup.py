@@ -9,23 +9,23 @@ with open("README.md", "r", encoding="utf-8") as fh:
 
 def _read_version():
     """Single source of truth: parse __version__ from the package __init__."""
-    init = Path(__file__).parent / "quantum_debugger" / "__init__.py"
+    init = Path(__file__).parent / "qscope" / "__init__.py"
     text = init.read_text(encoding="utf-8")
     match = re.search(r'^__version__\s*=\s*["\']([^"\']+)["\']', text, re.M)
     if not match:
-        raise RuntimeError("Unable to find __version__ in quantum_debugger/__init__.py")
+        raise RuntimeError("Unable to find __version__ in qscope/__init__.py")
     return match.group(1)
 
 
 setup(
-    name="quantum-debugger",
+    name="qscope",
     version=_read_version(),
     author="Raunak Kumar Gupta",
     author_email="raunak.gupta@somaiya.edu",
-    description="A quantum simulation and debugging toolkit: state-vector, Clifford/stabilizer, and density-matrix (open-systems) engines plus Matrix Product States, with a broad algorithm library, QSVT, error mitigation (ZNE, PEC, CDR, readout), error correction under noise, quantum machine learning, GPU acceleration, and multi-framework support (Qiskit, PennyLane, Cirq, TensorFlow, PyTorch).",
+    description="QScope: Python quantum simulation, circuit debugging, QSVT, NISQ error mitigation, and QML toolkit (state-vector, MPS, stabilizer, density-matrix).",
     long_description=long_description,
     long_description_content_type="text/markdown",
-    url="https://github.com/Raunakg2005/quantum-debugger",
+    url="https://github.com/Raunakg2005/qscope",
     packages=find_packages(exclude=["tests", "tests.*"]),
     classifiers=[
         "Development Status :: 4 - Beta",
@@ -81,10 +81,10 @@ setup(
             "mypy>=0.990",
         ],
     },
-    keywords="quantum computing debugging profiling quantum-circuit visualization qml vqe qaoa machine-learning error-mitigation zne qsvt tensor-networks",
+    keywords="qscope quantum computing debugging profiling quantum-circuit visualization qml vqe qaoa machine-learning error-mitigation zne qsvt tensor-networks",
     project_urls={
-        "Bug Reports": "https://github.com/Raunakg2005/quantum-debugger/issues",
-        "Source": "https://github.com/Raunakg2005/quantum-debugger",
-        "Documentation": "https://github.com/Raunakg2005/quantum-debugger#readme",
+        "Bug Reports": "https://github.com/Raunakg2005/qscope/issues",
+        "Source": "https://github.com/Raunakg2005/qscope",
+        "Documentation": "https://github.com/Raunakg2005/qscope#readme",
     },
 )

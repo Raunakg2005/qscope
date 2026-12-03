@@ -1,7 +1,7 @@
 # Modules
 
 ```{eval-rst}
-.. automodule:: quantum_debugger
+.. automodule:: qscope
    :members:
    :undoc-members:
    :show-inheritance:
@@ -11,31 +11,31 @@
 ## Submodules
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.core
+.. automodule:: qscope.core
    :members:
    :undoc-members:
    :show-inheritance:
    :no-index:
 
-.. automodule:: quantum_debugger.debugger
+.. automodule:: qscope.debugger
    :members:
    :undoc-members:
    :show-inheritance:
    :no-index:
 
-.. automodule:: quantum_debugger.profiler
+.. automodule:: qscope.profiler
    :members:
    :undoc-members:
    :show-inheritance:
    :no-index:
 
-.. automodule:: quantum_debugger.visualization
+.. automodule:: qscope.visualization
    :members:
    :undoc-members:
    :show-inheritance:
    :no-index:
 
-.. automodule:: quantum_debugger.integrations
+.. automodule:: qscope.integrations
    :members:
    :undoc-members:
    :show-inheritance:

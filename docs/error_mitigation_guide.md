@@ -2,7 +2,7 @@
 
 Advanced error mitigation techniques for production quantum machine learning on real noisy quantum hardware.
 
-> **New in v1.2.0:** a density-matrix error-mitigation toolkit in `quantum_debugger.algorithms` (ZNE extrapolation models and unitary folding, PEC via the Pauli transfer matrix, CDR, virtual distillation, symmetry verification, readout unfolding, Pauli twirling and dynamical decoupling), each verified against the exact noise-free value. See [Error mitigation II](error_mitigation_advanced_guide).
+> **New in v1.2.0:** a density-matrix error-mitigation toolkit in `qscope.algorithms` (ZNE extrapolation models and unitary folding, PEC via the Pauli transfer matrix, CDR, virtual distillation, symmetry verification, readout unfolding, Pauli twirling and dynamical decoupling), each verified against the exact noise-free value. See [Error mitigation II](error_mitigation_advanced_guide).
 
 ---
 
@@ -23,7 +23,7 @@ Advanced error mitigation techniques for production quantum machine learning on 
 ### Using Error Mitigation
 
 ```python
-from quantum_debugger.qml.mitigation import PEC, CDR, DepolarizingNoise
+from qscope.qml.mitigation import PEC, CDR, DepolarizingNoise
 
 # Setup PEC for gate errors
 pec = PEC(gate_error_rates={'rx': 0.005, 'cnot': 0.02})
@@ -36,7 +36,7 @@ print(f"Mitigated result: {result:.4f} ± {uncertainty:.4f}")
 ### Simulating Realistic Noise
 
 ```python
-from quantum_debugger.qml.mitigation import create_realistic_noise_model
+from qscope.qml.mitigation import create_realistic_noise_model
 
 # IBM quantum computer-like noise
 noise = create_realistic_noise_model(
@@ -59,7 +59,7 @@ noisy_state = noise.apply_noise(state, 'cnot')
 Most common noise model - uniform error across all Pauli operators.
 
 ```python
-from quantum_debugger.qml.mitigation import DepolarizingNoise
+from qscope.qml.mitigation import DepolarizingNoise
 
 # 1% depolarization per gate
 noise = DepolarizingNoise(error_rate=0.01)
@@ -78,7 +78,7 @@ noisy_state = noise.apply_noise(state, gate_type='rx')
 Models energy decay from |1⟩ to |0⟩.
 
 ```python
-from quantum_debugger.qml.mitigation import AmplitudeDampingNoise
+from qscope.qml.mitigation import AmplitudeDampingNoise
 
 # T1 relaxation
 noise = AmplitudeDampingNoise(gamma=0.05)
@@ -94,7 +94,7 @@ noise = AmplitudeDampingNoise(gamma=0.05)
 Models loss of quantum coherence without energy loss.
 
 ```python
-from quantum_debugger.qml.mitigation import PhaseDampingNoise
+from qscope.qml.mitigation import PhaseDampingNoise
 
 # T2 dephasing
 noise = PhaseDampingNoise(lambda_param=0.03)
@@ -110,7 +110,7 @@ noise = PhaseDampingNoise(lambda_param=0.03)
 Combine multiple noise sources for realistic simulation.
 
 ```python
-from quantum_debugger.qml.mitigation import CompositeNoise
+from qscope.qml.mitigation import CompositeNoise
 
 noise = CompositeNoise([
     DepolarizingNoise(0.005),
@@ -136,7 +136,7 @@ PEC mitigates **gate-level errors** using quasi-probability decomposition.
 ### Basic Usage
 
 ```python
-from quantum_debugger.qml.mitigation import PEC
+from qscope.qml.mitigation import PEC
 
 # Initialize with gate errors
 pec = PEC(gate_error_rates={
@@ -206,7 +206,7 @@ CDR mitigates **measurement errors** by learning from Clifford circuits.
 ### Basic Workflow
 
 ```python
-from quantum_debugger.qml.mitigation import CDR
+from qscope.qml.mitigation import CDR
 
 # 1. Initialize
 cdr = CDR(n_clifford_circuits=50, regression_method='linear')
@@ -259,7 +259,7 @@ cdr = CDR(regression_method='lasso')
 Measure confusion matrix:
 
 ```python
-from quantum_debugger.qml.mitigation import characterize_readout_error
+from qscope.qml.mitigation import characterize_readout_error
 
 confusion_matrix = characterize_readout_error(
     n_qubits=2,
@@ -277,7 +277,7 @@ print(f"Readout fidelity: {fidelity:.2%}")
 Estimate using randomized benchmarking:
 
 ```python
-from quantum_debugger.qml.mitigation import estimate_gate_fidelity
+from qscope.qml.mitigation import estimate_gate_fidelity
 
 fidelity = estimate_gate_fidelity(
     gate_type='cnot',
@@ -294,7 +294,7 @@ print(f"CNOT error: {error_rate:.4f}")
 Get all error parameters:
 
 ```python
-from quantum_debugger.qml.mitigation.error_characterization import calibrate_error_mitigation
+from qscope.qml.mitigation.error_characterization import calibrate_error_mitigation
 
 params = calibrate_error_mitigation(
     n_qubits=4,
@@ -386,12 +386,12 @@ cdr = CDR(regression_method='ridge')  # Ridge for noisy data
 ## Complete Workflow Example
 
 ```python
-from quantum_debugger.qml.mitigation import (
+from qscope.qml.mitigation import (
     PEC, CDR,
     create_realistic_noise_model,
     calibrate_error_mitigation
 )
-from quantum_debugger.qml.qnn import QuantumNeuralNetwork
+from qscope.qml.qnn import QuantumNeuralNetwork
 
 # 1. Characterize hardware
 print("Calibrating error parameters...")
@@ -547,4 +547,4 @@ if unc > threshold:
 
 ---
 
-**Full Documentation**: [quantum-debugger.readthedocs.io](https://quantum-debugger.readthedocs.io)
+**Full Documentation**: [qscope.readthedocs.io](https://qscope.readthedocs.io)

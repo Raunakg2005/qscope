@@ -5,7 +5,7 @@
 ### QuantumCircuit
 
 ```{eval-rst}
-.. autoclass:: quantum_debugger.QuantumCircuit
+.. autoclass:: qscope.QuantumCircuit
    :members:
    :undoc-members:
    :show-inheritance:
@@ -15,7 +15,7 @@
 ### QuantumDebugger
 
 ```{eval-rst}
-.. autoclass:: quantum_debugger.QuantumDebugger
+.. autoclass:: qscope.QuantumDebugger
    :members:
    :undoc-members:
    :show-inheritance:
@@ -25,7 +25,7 @@
 ### QuantumState
 
 ```{eval-rst}
-.. autoclass:: quantum_debugger.QuantumState
+.. autoclass:: qscope.QuantumState
    :members:
    :undoc-members:
    :show-inheritance:
@@ -37,7 +37,7 @@
 ### QiskitAdapter
 
 ```{eval-rst}
-.. autoclass:: quantum_debugger.integrations.QiskitAdapter
+.. autoclass:: qscope.integrations.QiskitAdapter
    :members:
    :undoc-members:
    :show-inheritance:
@@ -49,7 +49,7 @@
 ### CircuitProfiler
 
 ```{eval-rst}
-.. autoclass:: quantum_debugger.CircuitProfiler
+.. autoclass:: qscope.CircuitProfiler
    :members:
    :undoc-members:
    :show-inheritance:

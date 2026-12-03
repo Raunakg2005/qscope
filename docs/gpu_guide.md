@@ -19,7 +19,7 @@ The GPU backend provides hardware-accelerated quantum circuit simulation using C
 ### Basic Usage
 
 ```python
-from quantum_debugger.backends import GPUBackend
+from qscope.backends import GPUBackend
 
 # Create GPU backend (auto-detect)
 backend = GPUBackend()
@@ -66,7 +66,7 @@ python -c "import cupy; print(cupy.__version__)"
 ### Verifying GPU
 
 ```python
-from quantum_debugger.backends import GPUBackend
+from qscope.backends import GPUBackend
 
 backend = GPUBackend()
 print(backend)  # Shows GPU or CPU mode
@@ -131,7 +131,7 @@ info = backend.get_info()
 
 ```python
 import numpy as np
-from quantum_debugger.backends import GPUBackend
+from qscope.backends import GPUBackend
 
 # Initialize backend
 backend = GPUBackend()
@@ -166,7 +166,7 @@ state_1 = backend_gpu1.allocate_state(n_qubits=14)
 ### Example 3: Performance Benchmarking
 
 ```python
-from quantum_debugger.backends import benchmark_backends
+from qscope.backends import benchmark_backends
 
 # Benchmark CPU vs GPU
 results = benchmark_backends(n_qubits_list=[10, 12, 14, 16])
@@ -184,7 +184,7 @@ for n_qubits, metrics in results.items():
 ## Optimal Backend Selection
 
 ```python
-from quantum_debugger.backends import get_optimal_backend
+from qscope.backends import get_optimal_backend
 
 # Auto-select based on problem size
 small_backend = get_optimal_backend(n_qubits=5, prefer_gpu=False)
@@ -201,8 +201,8 @@ large_backend = get_optimal_backend(n_qubits=15, prefer_gpu=True)
 ### With QuantumCircuit
 
 ```python
-from quantum_debugger import QuantumCircuit
-from quantum_debugger.backends import GPUBackend
+from qscope import QuantumCircuit
+from qscope.backends import GPUBackend
 
 # Create backend
 backend = GPUBackend()
@@ -215,8 +215,8 @@ backend = GPUBackend()
 ### With QNN
 
 ```python
-from quantum_debugger.qml.qnn import QuantumNeuralNetwork
-from quantum_debugger.backends import GPUBackend
+from qscope.qml.qnn import QuantumNeuralNetwork
+from qscope.backends import GPUBackend
 
 # Train QNN with GPU acceleration
 backend = GPUBackend()

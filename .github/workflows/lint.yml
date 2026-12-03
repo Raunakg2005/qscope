@@ -25,14 +25,14 @@ jobs:
       
       - name: Run black
         run: |
-          black --check quantum_debugger/ tests/
+          black --check qscope/ tests/
       
       - name: Run flake8
         run: |
-          flake8 quantum_debugger/ --max-line-length=100 --ignore=E203,W503
+          flake8 qscope/ --max-line-length=100 --ignore=E203,W503
         continue-on-error: true
       
       - name: Run mypy
         run: |
-          mypy quantum_debugger/ --ignore-missing-imports
+          mypy qscope/ --ignore-missing-imports
         continue-on-error: true

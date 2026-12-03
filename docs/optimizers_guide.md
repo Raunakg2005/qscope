@@ -27,7 +27,7 @@ Where F is the quantum Fisher information matrix.
 
 **Usage:**
 ```python
-from quantum_debugger.qml.optimizers.advanced import QuantumNaturalGradient
+from qscope.qml.optimizers.advanced import QuantumNaturalGradient
 
 qng = QuantumNaturalGradient(
     learning_rate=0.01,
@@ -67,7 +67,7 @@ Maintains a simplex of n+1 points in n-dimensional parameter space. Iteratively:
 
 **Usage:**
 ```python
-from quantum_debugger.qml.optimizers.advanced import NelderMeadOptimizer
+from qscope.qml.optimizers.advanced import NelderMeadOptimizer
 
 nm = NelderMeadOptimizer(
     max_iterations=1000,
@@ -120,7 +120,7 @@ Where H is approximated from recent gradient history.
 
 **Usage:**
 ```python
-from quantum_debugger.qml.optimizers.advanced import LBFGSBOptimizer
+from qscope.qml.optimizers.advanced import LBFGSBOptimizer
 
 lbfgs = LBFGSBOptimizer(
     max_iterations=1000,
@@ -161,7 +161,7 @@ Trust-region method that builds linear approximations of the objective and const
 
 **Usage:**
 ```python
-from quantum_debugger.qml.optimizers.advanced import COBYLAOptimizer
+from qscope.qml.optimizers.advanced import COBYLAOptimizer
 
 cobyla = COBYLAOptimizer(
     max_iterations=1000,
@@ -190,7 +190,7 @@ constraints = [
 Simplified optimizer creation:
 
 ```python
-from quantum_debugger.qml.optimizers.advanced import get_optimizer
+from qscope.qml.optimizers.advanced import get_optimizer
 
 # Create by name
 opt_qng = get_optimizer('qng', learning_rate=0.05)
@@ -215,7 +215,7 @@ opt2 = get_optimizer('lbfgsb')  # Same optimizer
 Compare multiple optimizers on the same problem:
 
 ```python
-from quantum_debugger.qml.optimizers.advanced import compare_optimizers
+from qscope.qml.optimizers.advanced import compare_optimizers
 
 results = compare_optimizers(
     cost_function=cost_fn,
@@ -237,9 +237,9 @@ for opt_name, result in results.items():
 ### Using QNG with VQE
 
 ```python
-from quantum_debugger.qml.algorithms import VQE
-from quantum_debugger.qml.ansatz import real_amplitudes
-from quantum_debugger.qml.hamiltonians.molecular import h2_hamiltonian
+from qscope.qml.algorithms import VQE
+from qscope.qml.ansatz import real_amplitudes
+from qscope.qml.hamiltonians.molecular import h2_hamiltonian
 
 H, E_nuc = h2_hamiltonian()
 ansatz = real_amplitudes(num_qubits=2, reps=2)

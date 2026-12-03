@@ -5,13 +5,13 @@
 Install QuantumDebugger using pip:
 
 ```bash
-pip install quantum-debugger
+pip install qscope
 ```
 
 ## Your First Circuit
 
 ```python
-from quantum_debugger import QuantumCircuit
+from qscope import QuantumCircuit
 
 # Create a 2-qubit circuit
 qc = QuantumCircuit(2)
@@ -28,7 +28,7 @@ print(state)  # Bell state: 0.707|00⟩ + 0.707|11⟩
 ## Debugging
 
 ```python
-from quantum_debugger import QuantumDebugger
+from qscope import QuantumDebugger
 
 # Create debugger
 debugger = QuantumDebugger(qc)
@@ -45,7 +45,7 @@ print(debugger.get_current_state())
 
 ```python
 from qiskit import QuantumCircuit as QiskitCircuit
-from quantum_debugger.integrations.qiskit_adapter import QiskitAdapter
+from qscope.integrations.qiskit_adapter import QiskitAdapter
 
 # Import from Qiskit
 qc_qiskit = QiskitCircuit(2)

@@ -17,7 +17,7 @@ Quantum GANs use quantum circuits to generate quantum states through adversarial
 ### Quick Start
 
 ```python
-from quantum_debugger.qml.algorithms import QuantumGAN
+from qscope.qml.algorithms import QuantumGAN
 import numpy as np
 
 # Create QGAN
@@ -86,7 +86,7 @@ Uses quantum circuits to approximate Q-functions for reinforcement learning.
 ### Quick Start
 
 ```python
-from quantum_debugger.qml.algorithms import QuantumQLearning, SimpleEnvironment
+from qscope.qml.algorithms import QuantumQLearning, SimpleEnvironment
 
 # Create agent
 agent = QuantumQLearning(

@@ -16,7 +16,7 @@
 
 ## Project Information
 
-- **Project:** Quantum Debugger: Interactive Circuit Debugging, Multi-Engine Simulation, Tensor Networks, QSVT, Error Mitigation, and Quantum Machine Learning
+- **Project:** QScope: Interactive Circuit Debugging, Multi-Engine Simulation, Tensor Networks, QSVT, Error Mitigation, and Quantum Machine Learning
 - **Version:** 1.2.0
 - **Started:** 2025
 - **Status:** Production Ready
@@ -29,25 +29,25 @@ We welcome contributions! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
 
 This section will list all contributors who submit pull requests.
 
-Thank you to everyone who has contributed to making quantum-debugger better!
+Thank you to everyone who has contributed to making qscope better!
 
 ## Citation
 
-If you use quantum-debugger in your research, please cite:
+If you use qscope in your research, please cite:
 
 ```bibtex
-@software{quantum_debugger_2026,
-  title = {Quantum Debugger: Interactive Circuit Debugging, Multi-Engine Simulation, and Quantum Machine Learning Framework},
+@software{qscope_2026,
+  title = {QScope: Interactive Circuit Debugging, Multi-Engine Simulation, and Quantum Machine Learning Framework},
   author = {Raunak Kumar Gupta},
   year = {2026},
-  url = {https://github.com/Raunakg2005/quantum-debugger}
+  url = {https://github.com/Raunakg2005/qscope}
 }
 ```
 
 ## Contact
 
-- **Issues:** [GitHub Issues](https://github.com/Raunakg2005/quantum-debugger/issues)
-- **Discussions:** [GitHub Discussions](https://github.com/Raunakg2005/quantum-debugger/discussions)
+- **Issues:** [GitHub Issues](https://github.com/Raunakg2005/qscope/issues)
+- **Discussions:** [GitHub Discussions](https://github.com/Raunakg2005/qscope/discussions)
 - **LinkedIn:** [Raunak Kumar Gupta](https://www.linkedin.com/in/raunak-kumar-gupta-7b3503270/)
 
 ## License

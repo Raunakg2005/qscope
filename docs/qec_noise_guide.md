@@ -10,7 +10,7 @@ Monte-Carlo sampling.
 ## The 3-qubit bit-flip code against a bit-flip channel
 
 ```python
-from quantum_debugger.algorithms import bit_flip_code_noisy
+from qscope.algorithms import bit_flip_code_noisy
 
 r = bit_flip_code_noisy(p=0.1)          # logical |0_L>
 print(r["corrected"])    # 0.972  -- logical fidelity after syndrome recovery
@@ -56,7 +56,7 @@ The phase-flip code is the bit-flip code conjugated by Hadamards, so it protects
 against a `phase_flip(p)` channel with the identical logical fidelity:
 
 ```python
-from quantum_debugger.algorithms import phase_flip_code_noisy
+from qscope.algorithms import phase_flip_code_noisy
 phase_flip_code_noisy(0.1)["corrected"]   # 0.972
 ```
 
@@ -70,7 +70,7 @@ P_L(p, d) = sum_{k > d/2} C(d, k) p^k (1 - p)^(d - k)
 ```
 
 ```python
-from quantum_debugger.algorithms import repetition_code_logical_error
+from qscope.algorithms import repetition_code_logical_error
 
 repetition_code_logical_error(0.1, 3)   # 0.028
 repetition_code_logical_error(0.1, 5)   # 0.00856
@@ -88,7 +88,7 @@ the code neither helps nor hurts. This complements the Monte-Carlo
 instead runs the **measured-ancilla circuit** — the way a real device corrects errors:
 
 ```python
-from quantum_debugger.algorithms import syndrome_extraction_cycle
+from qscope.algorithms import syndrome_extraction_cycle
 
 r = syndrome_extraction_cycle(p=0.1)
 r["corrected"]   # 0.972 == (1-p)^3 + 3p(1-p)^2
@@ -115,7 +115,7 @@ qubit — encoding in a symmetric subspace gives perfect protection with no
 syndrome measurements at all:
 
 ```python
-from quantum_debugger.algorithms import dfs_protection
+from qscope.algorithms import dfs_protection
 
 r = dfs_protection(sigma=0.8)     # collective Gaussian dephasing, strength sigma
 r["dfs_fidelity"]                 # 1.0     -- a|01> + b|10> is untouched, ANY sigma
@@ -136,7 +136,7 @@ The DFS exploited a *spatial* symmetry; the spin echo exploits a *temporal* one 
 noise that stays correlated across one shot:
 
 ```python
-from quantum_debugger.algorithms import spin_echo
+from qscope.algorithms import spin_echo
 
 r = spin_echo(sigma=1.5, static=True)   # quasi-static random detuning
 r["no_echo"]    # 0.325 == exp(-sigma^2/2) -- free evolution dephases
@@ -160,7 +160,7 @@ qubit cannot Rabi-flip:
 
 ```python
 import numpy as np
-from quantum_debugger.algorithms import quantum_zeno, zeno_postselected
+from qscope.algorithms import quantum_zeno, zeno_postselected
 
 quantum_zeno(np.pi, 1)["survival"]      # 0.0   -- a free pi-pulse fully inverts
 quantum_zeno(np.pi, 50)["survival"]     # 0.953 -- 50 unread measurements freeze it
@@ -184,7 +184,7 @@ The 3-qubit codes above correct only one error *type*. Running the full Steane
 64-syndrome CPTP recovery on the density matrix) shows what distance 3 buys:
 
 ```python
-from quantum_debugger.algorithms import steane_code_noisy
+from qscope.algorithms import steane_code_noisy
 
 r = steane_code_noisy(p=0.002)
 1 - r["corrected"]      # 4.2e-5  -- logical error
@@ -208,7 +208,7 @@ Run the full loop — noise, syndrome extraction, recovery, repeat — and watch
 encoded qubit outlive a bare one:
 
 ```python
-from quantum_debugger.algorithms import repeated_qec_cycles
+from qscope.algorithms import repeated_qec_cycles
 
 r = repeated_qec_cycles(p=0.01, cycles=10)
 r["logical_flip_probability"]   # 2.98e-4 == 3p^2 - 2p^3, vs p = 0.01 bare
@@ -230,7 +230,7 @@ logical qubits in four physical ones with just two stabilizers (`XXXX`, `ZZZZ`),
 and simply throws away any run whose syndrome trips:
 
 ```python
-from quantum_debugger.algorithms import detect_single_errors, postselected_memory
+from qscope.algorithms import detect_single_errors, postselected_memory
 
 detect_single_errors()["all_detected"]      # True -- all 12 single-qubit errors
 
@@ -253,7 +253,7 @@ from exact to approximate:
 
 ```python
 import numpy as np
-from quantum_debugger.algorithms import petz_code_recovery
+from qscope.algorithms import petz_code_recovery
 
 z0 = np.zeros(8); z0[0] = 1        # |0_L> = |000>
 z1 = np.zeros(8); z1[7] = 1        # |1_L> = |111>

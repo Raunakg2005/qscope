@@ -1,11 +1,11 @@
 # Advanced Quantum Machine Learning
 
-`quantum_debugger.qml.advanced` collects advanced QML models and diagnostics.
+`qscope.qml.advanced` collects advanced QML models and diagnostics.
 All are real circuit-based implementations trained with exact parameter-shift
 gradients.
 
 ```python
-from quantum_debugger.qml.advanced import (
+from qscope.qml.advanced import (
     DataReuploadingClassifier, QuantumAutoencoder, QCNN,
     expressibility, entangling_capability, gradient_variance,
 )
@@ -57,7 +57,7 @@ softmax the Pauli-Z expectations of K readout qubits, and train with the
 cross-entropy loss.
 
 ```python
-from quantum_debugger.qml.advanced import VariationalQuantumClassifier
+from qscope.qml.advanced import VariationalQuantumClassifier
 
 clf = VariationalQuantumClassifier(n_qubits=3, n_classes=3, n_layers=3)
 clf.fit(X, y, epochs=40)         # y in {0, 1, 2}

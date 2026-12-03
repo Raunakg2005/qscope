@@ -1,12 +1,12 @@
 # Quantum Reinforcement Learning
 
-`quantum_debugger.qml.algorithms` provides quantum RL agents whose policies /
+`qscope.qml.algorithms` provides quantum RL agents whose policies /
 value functions are parameterized quantum circuits, trained with exact
 parameter-shift gradients. All work with the bundled `SimpleEnvironment` (a
 gridworld) or any environment exposing `reset()` and `step(action)`.
 
 ```python
-from quantum_debugger.qml.algorithms import (
+from qscope.qml.algorithms import (
     SimpleEnvironment, QuantumQLearning, QuantumDQN, QuantumPolicyGradient,
 )
 
@@ -58,7 +58,7 @@ The TD error `delta = r + gamma * V(s') - V(s)` trains the critic and weights th
 actor's policy gradient as the advantage.
 
 ```python
-from quantum_debugger.qml.algorithms import QuantumActorCritic
+from qscope.qml.algorithms import QuantumActorCritic
 
 agent = QuantumActorCritic(n_qubits=4, n_actions=2, n_layers=3,
                            actor_lr=0.2, critic_lr=0.2)
@@ -74,7 +74,7 @@ a Hamiltonian by penalising overlap with previously found eigenstates.
 
 ```python
 import numpy as np
-from quantum_debugger.qml.algorithms import VQD
+from qscope.qml.algorithms import VQD
 
 H = np.diag([0.0, 1.0, 2.0, 3.0]).astype(complex)
 vqd = VQD(H, num_qubits=2, n_states=3)

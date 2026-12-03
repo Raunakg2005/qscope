@@ -1,8 +1,8 @@
-# Quantum Debugger Documentation
+# QScope Documentation
 
 **Version 1.2.0** - Interactive quantum circuit debugger with Error Mitigation, Quantum Singular Value Transformation (QSVT), Tensor Networks, and Quantum Machine Learning
 
-Welcome to the documentation for Quantum Debugger, a Python library for quantum circuit debugging, performance analysis, quantum machine learning, tensor-network simulation, and modern quantum algorithms.
+Welcome to the documentation for QScope, a Python library for quantum circuit debugging, performance analysis, quantum machine learning, tensor-network simulation, and modern quantum algorithms.
 
 ## What's New in v1.2.0
 
@@ -18,7 +18,7 @@ Theme: **Hardware Realism & Error Mitigation** — the NISQ capstone that comple
 - **Clifford Data Regression (CDR)** (`cdr_mitigate`, `fit_cdr_model`) — learn the noise correction from classically simulable near-Clifford training circuits.
 - **Dynamical Decoupling** (`cpmg_sequence`, `xy4_sequence`, `udd_sequence`, `switching_function_moments`, `dd_coherence`) — CPMG, XY4 and Uhrig pulse sequences with a filter-function coherence model.
 
-See [Error mitigation II](error_mitigation_advanced_guide), the [Quantum Algorithms Guide](quantum_algorithms_guide), and the [CHANGELOG](https://github.com/Raunakg2005/quantum-debugger/blob/main/CHANGELOG.md).
+See [Error mitigation II](error_mitigation_advanced_guide), the [Quantum Algorithms Guide](quantum_algorithms_guide), and the [CHANGELOG](https://github.com/Raunakg2005/qscope/blob/main/CHANGELOG.md).
 
 ## What's New in v1.1.0
 
@@ -34,7 +34,7 @@ Theme: **Quantum Singular Value Transformation (QSVT) & Modern Algorithm Primiti
 - **Kernel Polynomial Method (KPM) & Spectral Estimation** (`spectral_moments`, `density_of_states_kpm`, `eigenvalue_count_in_interval`, `trace_of_function`) — Jackson-damped Chebyshev moment estimation of density of states and eigenvalue counting without full diagonalization.
 - **Amplitude Amplification as QSVT** (`amplitude_amplification_qsvt`) — generalized Grover search unified under odd Chebyshev polynomials.
 
-See the [QSVT Guide](qsvt_guide) and the [CHANGELOG](https://github.com/Raunakg2005/quantum-debugger/blob/main/CHANGELOG.md).
+See the [QSVT Guide](qsvt_guide) and the [CHANGELOG](https://github.com/Raunakg2005/qscope/blob/main/CHANGELOG.md).
 
 ## What's New in v1.0.0
 
@@ -49,7 +49,7 @@ Scale & tensor networks — **breaking the exponential state-vector wall**:
 - **Circuit-to-MPS Converter** (`MPS.from_circuit`) — execute `QuantumCircuit` instances directly on the tensor-network engine.
 
 See the [Matrix Product States Guide](mps_guide) and the
-[CHANGELOG](https://github.com/Raunakg2005/quantum-debugger/blob/main/CHANGELOG.md) for the full list.
+[CHANGELOG](https://github.com/Raunakg2005/qscope/blob/main/CHANGELOG.md) for the full list.
 
 ## What's New in v0.9.1
 
@@ -58,7 +58,7 @@ channel as `apply()` and the class docstring (the Pauli-error convention
 `ρ → (1−p)ρ + (p/3)(XρX + YρY + ZρZ)`). The old `√(p/4)` weighting made
 `StochasticNoiseSampler`'s sampled depolarizing noise `4/3×` too strong for a given `p`;
 trace preservation is unchanged. See the
-[CHANGELOG](https://github.com/Raunakg2005/quantum-debugger/blob/main/CHANGELOG.md).
+[CHANGELOG](https://github.com/Raunakg2005/qscope/blob/main/CHANGELOG.md).
 
 ## What's New in v0.9.0
 
@@ -72,7 +72,7 @@ measurement/tensor-network toolkit (classical shadows, Schmidt decomposition & t
 law). Open systems, noise, and fault tolerance shipped in v0.8.0.
 
 See the [Algorithms guide](quantum_algorithms_guide) and the
-[CHANGELOG](https://github.com/Raunakg2005/quantum-debugger/blob/main/CHANGELOG.md)
+[CHANGELOG](https://github.com/Raunakg2005/qscope/blob/main/CHANGELOG.md)
 for the full list.
 
 ## What's New in v0.6.1
@@ -83,9 +83,9 @@ for the full list.
   layers, Quantum GAN, Quantum RL, and error mitigation (PEC, CDR, QNG, ZNE) are
   now real circuit-based implementations with real gradients (each verified).
 - **Robust imports** - a broken optional dependency no longer breaks
-  `import quantum_debugger`.
+  `import qscope`.
 
-See the [CHANGELOG](https://github.com/Raunakg2005/quantum-debugger/blob/main/CHANGELOG.md) for the full list.
+See the [CHANGELOG](https://github.com/Raunakg2005/qscope/blob/main/CHANGELOG.md) for the full list.
 
 ## Features
 
@@ -105,13 +105,13 @@ See the [CHANGELOG](https://github.com/Raunakg2005/quantum-debugger/blob/main/CH
 ### Installation
 
 ```bash
-pip install quantum-debugger
+pip install qscope
 ```
 
 ### Basic Debugging
 
 ```python
-from quantum_debugger import QuantumCircuit, QuantumDebugger
+from qscope import QuantumCircuit, QuantumDebugger
 
 # Create a Bell state
 qc = QuantumCircuit(2)
@@ -127,7 +127,7 @@ print(debugger.get_current_state())
 ### Quantum Machine Learning
 
 ```python
-from quantum_debugger.qml import VQE, h2_hamiltonian, hardware_efficient_ansatz
+from qscope.qml import VQE, h2_hamiltonian, hardware_efficient_ansatz
 
 # VQE for H2 molecule
 H = h2_hamiltonian()
@@ -139,7 +139,7 @@ print(f"Ground state: {result['ground_state_energy']:.6f} Hartree")
 ### GPU-Accelerated Simulation
 
 ```python
-from quantum_debugger import QuantumCircuit
+from qscope import QuantumCircuit
 
 qc = QuantumCircuit(20)
 for q in range(20):

@@ -22,8 +22,8 @@ product state and grows with entanglement — but for area-law states it stays b
 
 ```python
 import numpy as np
-from quantum_debugger.mps import MPS
-from quantum_debugger.core.gates import GateLibrary
+from qscope.mps import MPS
+from qscope.core.gates import GateLibrary
 
 # Build a 100-qubit GHZ state -- 2^100 amplitudes, held at bond dimension 2.
 n = 100
@@ -87,7 +87,7 @@ Time evolution comes for free once you can apply two-site gates: Trotterize
 **TEBD** (time-evolving block decimation):
 
 ```python
-from quantum_debugger.algorithms import tebd_magnetization
+from qscope.algorithms import tebd_magnetization
 
 # Quench a 30-qubit Ising chain -- far beyond the dense state vector.
 r = tebd_magnetization(n=30, time=0.5, steps=30, field=0.5, max_bond=12)
@@ -108,7 +108,7 @@ The same bond-gate machinery finds *ground states*: run TEBD in imaginary time
 a DMRG-style variational search that scales to large chains:
 
 ```python
-from quantum_debugger.algorithms import imaginary_tebd_ground_state
+from qscope.algorithms import imaginary_tebd_ground_state
 
 # Small chain: check against exact diagonalization.
 imaginary_tebd_ground_state(8, j_coupling=1.0, field=1.0)["error"]   # < 5e-3

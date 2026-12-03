@@ -1,103 +1,58 @@
-"""
-QuantumDebugger - Interactive Quantum Circuit Debugger and Simulator
+"""Backward-compatibility shim for ``quantum_debugger`` -> ``qscope``.
 
-A comprehensive Python library for quantum circuit debugging, profiling,
-and simulation with realistic noise models and error mitigation.
-
-Features:
-- Step-through circuit debugging
-- State inspection and visualization
-- Realistic noise simulation (v0.3.0)
-- Zero-noise extrapolation (v0.4.0)
-- Qiskit integration
-- Hardware profile support
+``quantum-debugger`` has been renamed to ``qscope`` (QScope). Importing
+``quantum_debugger`` or any of its submodules transparently forwards to
+``qscope`` so existing code continues to work.
 """
 
-__version__ = "1.2.0"
-__author__ = "Raunak Kumar Gupta"
-__license__ = "MIT"
+import importlib
+import importlib.abc
+import importlib.util
+import sys
+import warnings
 
-# Make pip-installed CUDA runtime DLLs discoverable (Windows) as early as
-# possible, before anything imports CuPy, so the GPU backend works out of the box.
-try:
-    from .backends._cuda_dll import ensure_cuda_dlls
-
-    ensure_cuda_dlls()
-except Exception:
-    pass
-
-from .core.circuit import QuantumCircuit
-from .core.quantum_state import QuantumState
-from .core.gates import GateLibrary
-from .debugger.debugger import QuantumDebugger
-from .debugger.breakpoints import Breakpoint, BreakpointManager
-from .debugger.inspector import StateInspector
-from .profiler.profiler import CircuitProfiler
-from .profiler.metrics import CircuitMetrics
-from .visualization.state_viz import StateVisualizer
-from .visualization.bloch_sphere import BlochSphere
-
-# Noise simulation (v0.3.0)
-from .noise import (
-    DepolarizingNoise,
-    AmplitudeDamping,
-    PhaseDamping,
-    ThermalRelaxation,
-    CompositeNoise,
-    IBM_PERTH_2025,
-    GOOGLE_SYCAMORE_2025,
-    IONQ_ARIA_2025,
-    RIGETTI_ASPEN_2025,
+warnings.warn(
+    "The 'quantum_debugger' package has been renamed to 'qscope'. "
+    "Please update imports to 'import qscope' (pip install qscope).",
+    DeprecationWarning,
+    stacklevel=2,
 )
 
-# Error mitigation (v0.4.0)
-from .mitigation import (
-    zero_noise_extrapolation,
-    global_fold,
-    local_fold,
-    adaptive_fold,
-)
 
-# Tensor Networks / Matrix Product States (v1.0.0)
-from .mps import MPS
+class _QScopeAliasFinder(importlib.abc.MetaPathFinder):
+    """Redirect ``quantum_debugger.*`` imports to ``qscope.*``."""
 
-# Optional integrations
-try:
-    from .integrations import QiskitAdapter
+    _PREFIX = "quantum_debugger."
 
-    __all_integrations__ = ["QiskitAdapter"]
-except Exception:  # optional integrations must never break the base import
-    __all_integrations__ = []
+    def find_spec(self, fullname, path=None, target=None):
+        if not fullname.startswith(self._PREFIX):
+            return None
+        target_name = "qscope." + fullname[len(self._PREFIX) :]
+        spec = importlib.util.find_spec(target_name)
+        if spec is None:
+            return None
+        return importlib.util.spec_from_loader(
+            fullname,
+            _QScopeAliasLoader(target_name),
+            is_package=spec.submodule_search_locations is not None,
+        )
 
-__all__ = [
-    # Core
-    "QuantumCircuit",
-    "QuantumState",
-    "GateLibrary",
-    "QuantumDebugger",
-    "Breakpoint",
-    "BreakpointManager",
-    "StateInspector",
-    "CircuitProfiler",
-    "CircuitMetrics",
-    "StateVisualizer",
-    "BlochSphere",
-    # Tensor Networks (v1.0.0)
-    "MPS",
-    # Noise Models (v0.3.0)
-    "DepolarizingNoise",
-    "AmplitudeDamping",
-    "PhaseDamping",
-    "ThermalRelaxation",
-    "CompositeNoise",
-    # Hardware Profiles
-    "IBM_PERTH_2025",
-    "GOOGLE_SYCAMORE_2025",
-    "IONQ_ARIA_2025",
-    "RIGETTI_ASPEN_2025",
-    # Error Mitigation (v0.4.0)
-    "zero_noise_extrapolation",
-    "global_fold",
-    "local_fold",
-    "adaptive_fold",
-] + __all_integrations__
+
+class _QScopeAliasLoader(importlib.abc.Loader):
+    def __init__(self, target_name: str) -> None:
+        self._target_name = target_name
+
+    def create_module(self, spec):
+        module = importlib.import_module(self._target_name)
+        sys.modules[spec.name] = module
+        return module
+
+    def exec_module(self, module):
+        pass
+
+
+if not any(isinstance(f, _QScopeAliasFinder) for f in sys.meta_path):
+    sys.meta_path.insert(0, _QScopeAliasFinder())
+
+_qscope = importlib.import_module("qscope")
+sys.modules[__name__] = _qscope

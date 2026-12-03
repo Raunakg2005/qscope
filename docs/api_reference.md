@@ -1,7 +1,7 @@
 # QuantumDebugger Documentation
 
 **Version:** 0.4.2  
-**Repository:** [github.com/Raunakg2005/quantum-debugger](https://github.com/Raunakg2005/quantum-debugger)
+**Repository:** [github.com/Raunakg2005/qscope](https://github.com/Raunakg2005/qscope)
 
 ---
 
@@ -19,7 +19,7 @@
 ## Installation
 
 ```bash
-pip install quantum-debugger
+pip install qscope
 ```
 
 **Requirements:**
@@ -36,7 +36,7 @@ pip install quantum-debugger
 ### Basic Circuit
 
 ```python
-from quantum_debugger import QuantumCircuit
+from qscope import QuantumCircuit
 
 # Create Bell state
 qc = QuantumCircuit(2)
@@ -51,7 +51,7 @@ print(state)  # 0.707|00⟩ + 0.707|11⟩
 ### Interactive Debugging
 
 ```python
-from quantum_debugger import QuantumDebugger
+from qscope import QuantumDebugger
 
 debugger = QuantumDebugger(qc)
 debugger.step()  # Execute one gate
@@ -67,8 +67,8 @@ print(debugger.get_current_state())
 ### Hardware Profiles
 
 ```python
-from quantum_debugger import QuantumCircuit
-from quantum_debugger.noise import IBM_PERTH_2025, GOOGLE_SYCAMORE_2025, IONQ_ARIA_2025
+from qscope import QuantumCircuit
+from qscope.noise import IBM_PERTH_2025, GOOGLE_SYCAMORE_2025, IONQ_ARIA_2025
 
 # Simulate on IBM hardware
 qc = QuantumCircuit(2, noise_model=IBM_PERTH_2025.noise_model)
@@ -90,7 +90,7 @@ print(f"Fidelity: {results['fidelity']:.4f}")
 
 **1. Depolarizing Noise**
 ```python
-from quantum_debugger.noise import DepolarizingNoise
+from qscope.noise import DepolarizingNoise
 
 noise = DepolarizingNoise(0.01)  # 1% error rate
 qc = QuantumCircuit(2, noise_model=noise)
@@ -98,7 +98,7 @@ qc = QuantumCircuit(2, noise_model=noise)
 
 **2. Thermal Relaxation (T1/T2)**
 ```python
-from quantum_debugger.noise import ThermalRelaxation
+from qscope.noise import ThermalRelaxation
 
 noise = ThermalRelaxation(
     t1=100e-6,      # 100 microseconds
@@ -109,7 +109,7 @@ noise = ThermalRelaxation(
 
 **3. Composite Noise**
 ```python
-from quantum_debugger.noise import CompositeNoise
+from qscope.noise import CompositeNoise
 
 composite = CompositeNoise([
     ThermalRelaxation(t1=150e-6, t2=100e-6, gate_time=50e-9),
@@ -146,8 +146,8 @@ See [Error Mitigation Guide](error_mitigation_guide.md) for complete documentati
 ### Basic Usage
 
 ```python
-from quantum_debugger import QuantumCircuit
-from quantum_debugger.noise import IONQ_HARMONY_AWS, IBM_HERON_2025
+from qscope import QuantumCircuit
+from qscope.noise import IONQ_HARMONY_AWS, IBM_HERON_2025
 
 # Simulate on IonQ Harmony (AWS Braket)
 circuit = QuantumCircuit(3, noise_model=IONQ_HARMONY_AWS.noise_model)
@@ -167,7 +167,7 @@ print(f"IBM fidelity: {result2['fidelity']:.4f}")
 ### Profile by Name
 
 ```python
-from quantum_debugger.noise import get_hardware_profile
+from qscope.noise import get_hardware_profile
 
 profile = get_hardware_profile('quantinuum_h1')
 circuit = QuantumCircuit(2, noise_model=profile.noise_model)
@@ -184,9 +184,9 @@ See [HARDWARE_PROFILES.md](HARDWARE_PROFILES.md) for complete specifications.
 ### Basic Usage
 
 ```python
-from quantum_debugger import QuantumCircuit
-from quantum_debugger.noise import NoiseModel
-from quantum_debugger.mitigation import apply_zne
+from qscope import QuantumCircuit
+from qscope.noise import NoiseModel
+from qscope.mitigation import apply_zne
 
 # Create noisy circuit
 circuit = QuantumCircuit(2)
@@ -295,7 +295,7 @@ QuantumDebugger(circuit)
 ### Grover's Algorithm
 
 ```python
-from quantum_debugger import QuantumCircuit
+from qscope import QuantumCircuit
 
 qc = QuantumCircuit(2)
 
@@ -319,7 +319,7 @@ print(results['counts'])
 ### Noisy Grover with Hardware
 
 ```python
-from quantum_debugger.noise import IBM_PERTH_2025
+from qscope.noise import IBM_PERTH_2025
 
 qc = QuantumCircuit(2, noise_model=IBM_PERTH_2025.noise_model)
 # ... same circuit as above ...
@@ -418,7 +418,7 @@ If you use QuantumDebugger in research:
   title = {QuantumDebugger: Interactive Quantum Circuit Simulator},
   year = {2024},
   version = {0.3.0},
-  url = {https://github.com/Raunakg2005/quantum-debugger}
+  url = {https://github.com/Raunakg2005/qscope}
 }
 ```
 
@@ -427,9 +427,9 @@ If you use QuantumDebugger in research:
 ## Links
 
 - **Documentation:** [Error Mitigation Guide](error_mitigation_guide.md) | [ZNE Guide](zne_guide.md)
-- **GitHub:** [github.com/Raunakg2005/quantum-debugger](https://github.com/Raunakg2005/quantum-debugger)
-- **PyPI:** [pypi.org/project/quantum-debugger](https://pypi.org/project/quantum-debugger)
-- **Issues:** [GitHub Issues](https://github.com/Raunakg2005/quantum-debugger/issues)
+- **GitHub:** [github.com/Raunakg2005/qscope](https://github.com/Raunakg2005/qscope)
+- **PyPI:** [pypi.org/project/qscope](https://pypi.org/project/qscope)
+- **Issues:** [GitHub Issues](https://github.com/Raunakg2005/qscope/issues)
 
 ---
 

@@ -9,7 +9,7 @@ This page provides practical examples demonstrating the capabilities of QuantumD
 Step through quantum circuits gate-by-gate with breakpoints and inspect intermediate statevectors, probabilities, and Bloch coordinates:
 
 ```python
-from quantum_debugger import QuantumCircuit, QuantumDebugger, Breakpoint
+from qscope import QuantumCircuit, QuantumDebugger, Breakpoint
 
 # Build an entangled 3-qubit GHZ state
 qc = QuantumCircuit(3)
@@ -41,8 +41,8 @@ The Matrix Product State engine breaks the exponential state-vector memory wall 
 
 ```python
 import numpy as np
-from quantum_debugger import MPS
-from quantum_debugger.core.gates import GateLibrary
+from qscope import MPS
+from qscope.core.gates import GateLibrary
 
 # Construct a 100-qubit GHZ state (2^100 amplitudes held at bond dimension chi=2)
 n_qubits = 100
@@ -73,7 +73,7 @@ print("1000 Measurement samples (GHZ):", shots)
 Perform real-time time evolution of many-body quantum spin chains and find ground states using DMRG-style imaginary-time TEBD:
 
 ```python
-from quantum_debugger.algorithms import (
+from qscope.algorithms import (
     tebd_magnetization,
     imaginary_tebd_ground_state,
 )
@@ -110,10 +110,10 @@ print("Ground State Bond Dimension:", ground_state["bond"])
 Compute molecular ground-state energies (such as $H_2$ dissociation) using VQE with hardware-efficient and excitation-preserving ansätze:
 
 ```python
-from quantum_debugger.qml.algorithms.vqe import VQE
-from quantum_debugger.qml.hamiltonians.molecular import h2_hamiltonian
-from quantum_debugger.qml.ansatz.hardware_efficient import hardware_efficient_ansatz
-from quantum_debugger.qml.optimizers.advanced import AdamOptimizer
+from qscope.qml.algorithms.vqe import VQE
+from qscope.qml.hamiltonians.molecular import h2_hamiltonian
+from qscope.qml.ansatz.hardware_efficient import hardware_efficient_ansatz
+from qscope.qml.optimizers.advanced import AdamOptimizer
 import numpy as np
 
 # Load H2 molecular Hamiltonian at equilibrium bond distance (0.735 A)
@@ -142,8 +142,8 @@ print(f"Exact Full Configuration Interaction (FCI): -1.137284 Hartree")
 Simulate open quantum dynamics with density matrices, Lindblad master equations, and calibrated hardware noise profiles:
 
 ```python
-from quantum_debugger.density_matrix import DensityMatrix
-from quantum_debugger.noise import (
+from qscope.density_matrix import DensityMatrix
+from qscope.noise import (
     DepolarizingNoise,
     AmplitudeDamping,
     ThermalRelaxation,
@@ -170,13 +170,13 @@ print("Fidelity to pure state:", noisy_dm.fidelity(dm))
 Mitigate circuit noise using unitary folding and polynomial or exponential extrapolation:
 
 ```python
-from quantum_debugger import QuantumCircuit
-from quantum_debugger.mitigation import (
+from qscope import QuantumCircuit
+from qscope.mitigation import (
     zero_noise_extrapolation,
     global_fold,
     local_fold,
 )
-from quantum_debugger.noise import DepolarizingNoise
+from qscope.noise import DepolarizingNoise
 
 # Define target circuit
 qc = QuantumCircuit(2)
@@ -207,7 +207,7 @@ print("Mitigated Zero-Noise Expectation:", mitigated_value)
 Simulate large stabilizer states, random Clifford benchmarking circuits, and syndrome extraction without exponential memory:
 
 ```python
-from quantum_debugger.algorithms.stabilizer import StabilizerSimulator
+from qscope.algorithms.stabilizer import StabilizerSimulator
 
 # Create stabilizer simulator on 50 qubits
 sim = StabilizerSimulator(num_qubits=50)
@@ -231,8 +231,8 @@ Convert circuits bidirectionally between QuantumDebugger and external frameworks
 ```python
 # 1. Qiskit Integration
 from qiskit import QuantumCircuit as QiskitCircuit
-from quantum_debugger.integrations.qiskit_adapter import QiskitAdapter
-from quantum_debugger import QuantumDebugger
+from qscope.integrations.qiskit_adapter import QiskitAdapter
+from qscope import QuantumDebugger
 
 qiskit_qc = QiskitCircuit(2)
 qiskit_qc.h(0)
@@ -245,7 +245,7 @@ print("Debugged state from Qiskit circuit:", debugger.get_current_state())
 
 # 2. Cirq Integration
 import cirq
-from quantum_debugger.integrations.cirq_bridge import to_cirq, from_cirq
+from qscope.integrations.cirq_bridge import to_cirq, from_cirq
 
 q0, q1 = cirq.LineQubit.range(2)
 cirq_circuit = cirq.Circuit(cirq.H(q0), cirq.CNOT(q0, q1))
@@ -261,7 +261,7 @@ Apply the unifying framework of modern quantum algorithms: Quantum Signal Proces
 
 ```python
 import numpy as np
-from quantum_debugger.algorithms import (
+from qscope.algorithms import (
     block_encode,
     chebyshev_of_matrix,
     hamiltonian_simulation_qsvt,
@@ -294,13 +294,13 @@ Recover noise-free expectation values from noisy runs: readout error mitigation,
 
 ```python
 import numpy as np
-from quantum_debugger.algorithms import (
+from qscope.algorithms import (
     apply_readout_noise,
     mitigate_readout,
     zero_noise_extrapolation,
     distillation_report,
 )
-from quantum_debugger.density_matrix import DensityMatrix, depolarizing
+from qscope.density_matrix import DensityMatrix, depolarizing
 
 psi = np.array([1, 0, 0, 1]) / np.sqrt(2)  # ideal Bell state
 Z = np.diag([1, -1])
@@ -337,4 +337,4 @@ print("Raw <ZZ>:", vd["raw"], "-> distilled (m=2):", vd["distilled"])  # 0.81 ->
 - Explore the comprehensive [QSVT & Modern Primitives Guide](qsvt_guide.md)
 - Explore the [Quantum Algorithms Guide](quantum_algorithms_guide.md), including every error-mitigation technique added in v1.2.0
 - Learn about [Matrix Product States](mps_guide.md)
-- Check out example notebooks on [GitHub](https://github.com/Raunakg2005/quantum-debugger/tree/main/examples)
+- Check out example notebooks on [GitHub](https://github.com/Raunakg2005/qscope/tree/main/examples)

@@ -1,6 +1,6 @@
 # Transfer Learning Guide
 
-Comprehensive guide to transfer learning with quantum neural networks in quantum-debugger.
+Comprehensive guide to transfer learning with quantum neural networks in qscope.
 
 ---
 
@@ -22,7 +22,7 @@ Comprehensive guide to transfer learning with quantum neural networks in quantum
 ### Using a Pre-trained Model
 
 ```python
-from quantum_debugger.qml.transfer import load_pretrained
+from qscope.qml.transfer import load_pretrained
 
 # Load pre-trained model
 model = load_pretrained('mnist_qnn')
@@ -36,7 +36,7 @@ print(f"Accuracy: {accuracy:.2%}")
 ### Fine-tuning on New Data
 
 ```python
-from quantum_debugger.qml.transfer import load_pretrained, fine_tune_model
+from qscope.qml.transfer import load_pretrained, fine_tune_model
 
 # Load pre-trained model
 model = load_pretrained('mnist_qnn')
@@ -57,8 +57,8 @@ accuracy = model.score(X_new_test, y_new_test)
 ### Creating Your Own Pre-trained Model
 
 ```python
-from quantum_debugger.qml.qnn import QuantumNeuralNetwork
-from quantum_debugger.qml.transfer import PretrainedQNN
+from qscope.qml.qnn import QuantumNeuralNetwork
+from qscope.qml.transfer import PretrainedQNN
 
 # Train a QNN
 qnn = QuantumNeuralNetwork(n_qubits=4)
@@ -82,7 +82,7 @@ pretrained.save('my_model.pkl')
 
 ### Model Zoo
 
-The quantum-debugger includes 5 pre-trained quantum models:
+The qscope includes 5 pre-trained quantum models:
 
 | Model | Dataset | Task | Qubits | Target Acc |
 |-------|---------|------|--------|-----------|
@@ -95,7 +95,7 @@ The quantum-debugger includes 5 pre-trained quantum models:
 ### Listing Available Models
 
 ```python
-from quantum_debugger.qml.transfer import list_models, get_model_info, print_model_zoo
+from qscope.qml.transfer import list_models, get_model_info, print_model_zoo
 
 # List all models
 models = list_models()
@@ -130,7 +130,7 @@ Each model includes:
 ### From Model Zoo
 
 ```python
-from quantum_debugger.qml.transfer import load_pretrained
+from qscope.qml.transfer import load_pretrained
 
 # Load by name
 model = load_pretrained('mnist_qnn')
@@ -139,7 +139,7 @@ model = load_pretrained('mnist_qnn')
 ### From File
 
 ```python
-from quantum_debugger.qml.transfer import PretrainedQNN
+from qscope.qml.transfer import PretrainedQNN
 
 # Load from pickle
 model = PretrainedQNN.load('my_model.pkl')
@@ -173,7 +173,7 @@ print(model)
 ### Basic Fine-tuning
 
 ```python
-from quantum_debugger.qml.transfer import fine_tune_model
+from qscope.qml.transfer import fine_tune_model
 
 history = fine_tune_model(
     pretrained_model=model,
@@ -230,7 +230,7 @@ history = model.fine_tune(
 Transfer learning shines with limited data:
 
 ```python
-from quantum_debugger.qml.transfer.fine_tuning import create_few_shot_dataset
+from qscope.qml.transfer.fine_tuning import create_few_shot_dataset
 
 # Create few-shot dataset (5 samples per class)
 X_few, y_few = create_few_shot_dataset(
@@ -252,7 +252,7 @@ history = fine_tune_model(model, X_few, y_few, epochs=30)
 Fast and compact Python serialization:
 
 ```python
-from quantum_debugger.qml.transfer import save_model
+from qscope.qml.transfer import save_model
 
 # Using function
 save_model(model, 'my_model.pkl', format='pickle')
@@ -301,7 +301,7 @@ save_model(model, 'my_model.h5', format='hdf5')
 Compare transfer learning vs training from scratch:
 
 ```python
-from quantum_debugger.qml.transfer.fine_tuning import compute_transfer_benefit
+from qscope.qml.transfer.fine_tuning import compute_transfer_benefit
 
 results = compute_transfer_benefit(
     pretrained_model=model,
@@ -322,7 +322,7 @@ print(f"Time saved: {results['time_ratio']:.1f}x faster")
 ### Weight Transfer Between Models
 
 ```python
-from quantum_debugger.qml.transfer import transfer_weights
+from qscope.qml.transfer import transfer_weights
 
 # Transfer weights from source to target
 transfer_weights(
@@ -335,10 +335,10 @@ transfer_weights(
 ### Custom Model Creation
 
 ```python
-from quantum_debugger.qml.qnn import QuantumNeuralNetwork
-from quantum_debugger.qml.qnn.encoding import EncodingLayer
-from quantum_debugger.qml.qnn.variational import VariationalLayer
-from quantum_debugger.qml.transfer import PretrainedQNN
+from qscope.qml.qnn import QuantumNeuralNetwork
+from qscope.qml.qnn.encoding import EncodingLayer
+from qscope.qml.qnn.variational import VariationalLayer
+from qscope.qml.transfer import PretrainedQNN
 
 # Build custom QNN
 qnn = QuantumNeuralNetwork(n_qubits=4)
@@ -370,7 +370,7 @@ pretrained.save('custom_qnn.pkl')
 Combine multiple pre-trained models:
 
 ```python
-from quantum_debugger.qml.transfer import load_pretrained
+from qscope.qml.transfer import load_pretrained
 
 # Load multiple models
 models = [
@@ -599,7 +599,7 @@ PretrainedQNN(
 ### Complete Fine-tuning Workflow
 
 ```python
-from quantum_debugger.qml.transfer import load_pretrained, fine_tune_model
+from qscope.qml.transfer import load_pretrained, fine_tune_model
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import MinMaxScaler
 
@@ -646,7 +646,7 @@ model.save('finetuned_model.pkl')
 
 ```python
 # Check available models
-from quantum_debugger.qml.transfer import get_available_models
+from qscope.qml.transfer import get_available_models
 available = get_available_models()
 print(f"Trained models: {available}")
 
@@ -696,6 +696,6 @@ For more examples, see:
 
 ---
 
-**Full API Documentation**: [quantum-debugger.readthedocs.io](https://quantum-debugger.readthedocs.io)
+**Full API Documentation**: [qscope.readthedocs.io](https://qscope.readthedocs.io)
 
-**GitHub**: [github.com/Raunakg2005/quantum-debugger](https://github.com/Raunakg2005/quantum-debugger)
+**GitHub**: [github.com/Raunakg2005/qscope](https://github.com/Raunakg2005/qscope)

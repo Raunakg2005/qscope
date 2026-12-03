@@ -26,7 +26,7 @@ A container class for managing datasets in quantum machine learning contexts.
 ### From CSV
 
 ```python
-from quantum_debugger.qml.data import load_csv
+from qscope.qml.data import load_csv
 
 # With header and label column
 dataset = load_csv(
@@ -54,7 +54,7 @@ dataset = load_csv(
 ### From JSON
 
 ```python
-from quantum_debugger.qml.data import load_json
+from qscope.qml.data import load_json
 
 dataset = load_json('data.json')
 ```
@@ -73,7 +73,7 @@ dataset = load_json('data.json')
 ### From NumPy Arrays
 
 ```python
-from quantum_debugger.qml.data import load_numpy
+from qscope.qml.data import load_numpy
 import numpy as np
 
 X = np.random.rand(100, 4)
@@ -143,7 +143,7 @@ Feature maps encode classical data into quantum states.
 Most commonly used feature map in quantum machine learning.
 
 ```python
-from quantum_debugger.qml.data import zz_feature_map
+from qscope.qml.data import zz_feature_map
 
 # Create feature map for 4-dimensional data
 feature_map = zz_feature_map(n_qubits=4, reps=2)
@@ -171,7 +171,7 @@ U(x) = H^⊗n · RZ(x) · ZZ(x) · ... (repeated reps times)
 Configurable feature map with different Pauli operators.
 
 ```python
-from quantum_debugger.qml.data import pauli_feature_map
+from qscope.qml.data import pauli_feature_map
 
 # Using Z operators
 fm_z = pauli_feature_map(n_qubits=3, paulis='Z', reps=2)
@@ -189,7 +189,7 @@ circuit = fm_zz(data_point)
 Direct encoding of features as rotation angles.
 
 ```python
-from quantum_debugger.qml.data import angle_encoding
+from qscope.qml.data import angle_encoding
 
 # Y rotations (most common)
 encoder_y = angle_encoding(n_qubits=4, rotation='Y')
@@ -216,7 +216,7 @@ circuit = encoder_y(data_point)
 Encodes data into quantum state amplitudes.
 
 ```python
-from quantum_debugger.qml.data import amplitude_encoding
+from qscope.qml.data import amplitude_encoding
 
 # Requires log2(n_features) qubits
 circuit = amplitude_encoding(data_point)
@@ -231,7 +231,7 @@ circuit = amplitude_encoding(data_point)
 Simplified feature map creation:
 
 ```python
-from quantum_debugger.qml.data import get_feature_map
+from qscope.qml.data import get_feature_map
 
 # Get ZZ feature map
 fm = get_feature_map('zz', n_qubits=4, reps=2)
@@ -248,7 +248,7 @@ fm = get_feature_map('pauli', n_qubits=4, paulis='ZZ')
 ## Complete Workflow Example
 
 ```python
-from quantum_debugger.qml.data import (
+from qscope.qml.data import (
     load_csv,
     zz_feature_map
 )

@@ -9,7 +9,7 @@ The hybrid models module enables seamless integration between quantum circuits a
 ### TensorFlow/Keras Example
 
 ```python
-from quantum_debugger.qml.hybrid import create_hybrid_model
+from qscope.qml.hybrid import create_hybrid_model
 import numpy as np
 
 # Create hybrid model
@@ -44,7 +44,7 @@ predictions = model.predict(X_test)
 ### PyTorch Example
 
 ```python
-from quantum_debugger.qml.hybrid import HybridQNN
+from qscope.qml.hybrid import HybridQNN
 import torch
 import torch.nn as nn
 
@@ -84,7 +84,7 @@ Prepares classical data for quantum encoding:
 - Xavier weight initialization
 
 ```python
-from quantum_debugger.qml.hybrid import ClassicalPreprocessor
+from qscope.qml.hybrid import ClassicalPreprocessor
 
 preprocessor = ClassicalPreprocessor(
     input_dim=8,
@@ -104,7 +104,7 @@ Processes data using quantum circuits:
 - Trainable quantum parameters
 
 ```python
-from quantum_debugger.qml.hybrid import QuantumMiddleLayer
+from qscope.qml.hybrid import QuantumMiddleLayer
 
 quantum_layer = QuantumMiddleLayer(
     n_qubits=4,
@@ -124,7 +124,7 @@ Produces final outputs:
 - Linear for regression
 
 ```python
-from quantum_debugger.qml.hybrid import ClassicalPostprocessor
+from qscope.qml.hybrid import ClassicalPostprocessor
 
 postprocessor = ClassicalPostprocessor(
     input_dim=4,
@@ -140,7 +140,7 @@ predictions = postprocessor.forward(quantum_outputs)
 ### Custom Keras Layer
 
 ```python
-from quantum_debugger.qml.hybrid import QuantumKerasLayer
+from qscope.qml.hybrid import QuantumKerasLayer
 import tensorflow as tf
 
 # Build custom model
@@ -164,7 +164,7 @@ model = tf.keras.Sequential([
 ### Custom PyTorch Module
 
 ```python
-from quantum_debugger.qml.hybrid import QuantumTorchLayer
+from qscope.qml.hybrid import QuantumTorchLayer
 import torch.nn as nn
 
 class CustomHybridModel(nn.Module):

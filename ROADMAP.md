@@ -7,7 +7,7 @@ long list of half-working stubs. Items move as they land; this is intent, not a
 contract.
 
 ## 0.7.0 — released
-A large, genuine quantum-algorithms library (`quantum_debugger.algorithms`): Shor
+A large, genuine quantum-algorithms library (`qscope.algorithms`): Shor
 factoring, Simon, Grover (+ SAT solver + adaptive minimization), QFT, phase
 estimation (+ iterative + arbitrary-operator spectroscopy), quantum error correction
 (3-qubit + 9-qubit Shor code), a Clifford/stabilizer simulator, Trotter–Suzuki

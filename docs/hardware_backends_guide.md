@@ -1,6 +1,6 @@
 # Hardware Backends Guide
 
-Connect quantum-debugger to real quantum computers.
+Connect qscope to real quantum computers.
 
 ---
 
@@ -30,11 +30,11 @@ Connect quantum-debugger to real quantum computers.
 **Step 2: Install & Connect**
 ```bash
 # Install IBM backend support
-pip install quantum-debugger[ibm]
+pip install qscope[ibm]
 ```
 
 ```python
-from quantum_debugger.backends import IBMQuantumBackend
+from qscope.backends import IBMQuantumBackend
 
 # Connect with your free token
 backend = IBMQuantumBackend()
@@ -65,11 +65,11 @@ print(counts)  # {'00': 523, '11': 477}
 **Step 2: Install & Connect**
 ```bash
 # Install AWS backend support
-pip install quantum-debugger[aws]
+pip install qscope[aws]
 ```
 
 ```python
-from quantum_debugger.backends import AWSBraketBackend
+from qscope.backends import AWSBraketBackend
 
 # Connect (requires AWS credentials)
 backend = AWSBraketBackend()
@@ -94,9 +94,9 @@ counts = backend.execute(gates, n_shots=1000)
 ### Using with Circuit Optimization
 
 ```python
-from quantum_debugger.backends import IBMQuantumBackend
-from quantum_debugger.optimization import optimize_circuit
-from quantum_debugger.integrations import to_qiskit
+from qscope.backends import IBMQuantumBackend
+from qscope.optimization import optimize_circuit
+from qscope.integrations import to_qiskit
 
 # 1. Create circuit
 gates = [
@@ -124,8 +124,8 @@ print(f"Results: {counts}")
 ## Using with Error Mitigation
 
 ```python
-from quantum_debugger.backends import IBMQuantumBackend
-from quantum_debugger.qml.mitigation import PEC, CDR
+from qscope.backends import IBMQuantumBackend
+from qscope.qml.mitigation import PEC, CDR
 
 # Setup error mitigation
 pec = PEC(gate_error_rates={'rx': 0.005, 'cnot': 0.02})
@@ -201,8 +201,8 @@ print(f"Simulator cost: ${sim_cost['total_cost_usd']}")
 ## Integration with QNN
 
 ```python
-from quantum_debugger.qml.qnn import QuantumNeuralNetwork
-from quantum_debugger.backends import IBMQuantumBackend
+from qscope.qml.qnn import QuantumNeuralNetwork
+from qscope.backends import IBMQuantumBackend
 
 # Create QNN
 qnn = QuantumNeuralNetwork(n_qubits=4)
@@ -229,7 +229,7 @@ history = qnn.fit(
 ### 1. **Optimize First**
 Always optimize circuits before sending to hardware:
 ```python
-from quantum_debugger.optimization import compile_circuit
+from qscope.optimization import compile_circuit
 
 optimized = compile_circuit(gates, optimization_level=3)
 backend.execute(optimized)  # Fewer gates = cheaper & faster
@@ -238,7 +238,7 @@ backend.execute(optimized)  # Fewer gates = cheaper & faster
 ### 2. **Use Simulators for Development**
 ```python
 # Test on free simulator first
-from quantum_debugger.integrations import to_qiskit
+from qscope.integrations import to_qiskit
 from qiskit import Aer
 
 qc = to_qiskit(gates)
@@ -277,7 +277,7 @@ else:
 ### "ImportError: qiskit-ibm-runtime not installed"
 
 ```bash
-pip install quantum-debugger[ibm]
+pip install qscope[ibm]
 ```
 
 ### "Connection failed: Invalid token"
@@ -316,13 +316,13 @@ AWS Braket charges are **per task** + **per shot**:
 
 ## Working Without API Keys
 
-You can use all quantum-debugger features without hardware backends:
+You can use all qscope features without hardware backends:
 
 ```python
 # This works without any API keys
-from quantum_debugger.qml.qnn import QuantumNeuralNetwork
-from quantum_debugger.optimization import optimize_circuit
-from quantum_debugger.qml.transfer import PretrainedQNN
+from qscope.qml.qnn import QuantumNeuralNetwork
+from qscope.optimization import optimize_circuit
+from qscope.qml.transfer import PretrainedQNN
 
 # All QML features work on classical simulator
 qnn = QuantumNeuralNetwork(n_qubits=4)
@@ -349,4 +349,4 @@ Hardware backends are **optional extras** for users who want to run on real quan
 
 ---
 
-**Next:** [Complete Documentation](https://github.com/Raunakg2005/quantum-debugger#readme)
+**Next:** [Complete Documentation](https://github.com/Raunakg2005/qscope#readme)

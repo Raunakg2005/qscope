@@ -1,6 +1,6 @@
 # Algorithms API reference
 
-Auto-generated reference for every module in `quantum_debugger.algorithms`.
+Auto-generated reference for every module in `qscope.algorithms`.
 Each function's docstring states what it computes and what it is verified against.
 
 ## Many-body physics (0.9)
@@ -8,7 +8,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `kitaev_chain`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.kitaev_chain
+.. automodule:: qscope.algorithms.kitaev_chain
    :members:
    :undoc-members:
    :show-inheritance:
@@ -18,7 +18,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `ssh_model`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.ssh_model
+.. automodule:: qscope.algorithms.ssh_model
    :members:
    :undoc-members:
    :show-inheritance:
@@ -28,7 +28,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `hubbard`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.hubbard
+.. automodule:: qscope.algorithms.hubbard
    :members:
    :undoc-members:
    :show-inheritance:
@@ -38,7 +38,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `quantum_phase_transition`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.quantum_phase_transition
+.. automodule:: qscope.algorithms.quantum_phase_transition
    :members:
    :undoc-members:
    :show-inheritance:
@@ -48,7 +48,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `entanglement_growth`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.entanglement_growth
+.. automodule:: qscope.algorithms.entanglement_growth
    :members:
    :undoc-members:
    :show-inheritance:
@@ -58,7 +58,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `many_body_correlations`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.many_body_correlations
+.. automodule:: qscope.algorithms.many_body_correlations
    :members:
    :undoc-members:
    :show-inheritance:
@@ -68,7 +68,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `level_statistics`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.level_statistics
+.. automodule:: qscope.algorithms.level_statistics
    :members:
    :undoc-members:
    :show-inheritance:
@@ -78,7 +78,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `loschmidt`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.loschmidt
+.. automodule:: qscope.algorithms.loschmidt
    :members:
    :undoc-members:
    :show-inheritance:
@@ -88,7 +88,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `otoc`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.otoc
+.. automodule:: qscope.algorithms.otoc
    :members:
    :undoc-members:
    :show-inheritance:
@@ -98,7 +98,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `thermal`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.thermal
+.. automodule:: qscope.algorithms.thermal
    :members:
    :undoc-members:
    :show-inheritance:
@@ -110,7 +110,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `tebd`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.tebd
+.. automodule:: qscope.algorithms.tebd
    :members:
    :undoc-members:
    :show-inheritance:
@@ -120,7 +120,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `schmidt`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.schmidt
+.. automodule:: qscope.algorithms.schmidt
    :members:
    :undoc-members:
    :show-inheritance:
@@ -132,7 +132,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `qsp`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.qsp
+.. automodule:: qscope.algorithms.qsp
    :members:
    :undoc-members:
    :show-inheritance:
@@ -142,7 +142,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `qsvt_amplification`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.qsvt_amplification
+.. automodule:: qscope.algorithms.qsvt_amplification
    :members:
    :undoc-members:
    :show-inheritance:
@@ -152,7 +152,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `qsvt_applications`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.qsvt_applications
+.. automodule:: qscope.algorithms.qsvt_applications
    :members:
    :undoc-members:
    :show-inheritance:
@@ -162,7 +162,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `block_encoding`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.block_encoding
+.. automodule:: qscope.algorithms.block_encoding
    :members:
    :undoc-members:
    :show-inheritance:
@@ -172,7 +172,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `chebyshev_spectral`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.chebyshev_spectral
+.. automodule:: qscope.algorithms.chebyshev_spectral
    :members:
    :undoc-members:
    :show-inheritance:
@@ -182,7 +182,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `matrix_functions`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.matrix_functions
+.. automodule:: qscope.algorithms.matrix_functions
    :members:
    :undoc-members:
    :show-inheritance:
@@ -192,7 +192,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `lcu`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.lcu
+.. automodule:: qscope.algorithms.lcu
    :members:
    :undoc-members:
    :show-inheritance:
@@ -204,7 +204,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `zne_extrapolation`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.zne_extrapolation
+.. automodule:: qscope.algorithms.zne_extrapolation
    :members:
    :undoc-members:
    :show-inheritance:
@@ -214,7 +214,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `unitary_folding`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.unitary_folding
+.. automodule:: qscope.algorithms.unitary_folding
    :members:
    :undoc-members:
    :show-inheritance:
@@ -224,7 +224,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `pec_ptm`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.pec_ptm
+.. automodule:: qscope.algorithms.pec_ptm
    :members:
    :undoc-members:
    :show-inheritance:
@@ -234,7 +234,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `cdr`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.cdr
+.. automodule:: qscope.algorithms.cdr
    :members:
    :undoc-members:
    :show-inheritance:
@@ -244,7 +244,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `virtual_distillation`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.virtual_distillation
+.. automodule:: qscope.algorithms.virtual_distillation
    :members:
    :undoc-members:
    :show-inheritance:
@@ -254,7 +254,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `symmetry_verification`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.symmetry_verification
+.. automodule:: qscope.algorithms.symmetry_verification
    :members:
    :undoc-members:
    :show-inheritance:
@@ -264,7 +264,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `classical_shadows`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.classical_shadows
+.. automodule:: qscope.algorithms.classical_shadows
    :members:
    :undoc-members:
    :show-inheritance:
@@ -274,7 +274,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `readout_advanced`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.readout_advanced
+.. automodule:: qscope.algorithms.readout_advanced
    :members:
    :undoc-members:
    :show-inheritance:
@@ -284,7 +284,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `pauli_twirling`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.pauli_twirling
+.. automodule:: qscope.algorithms.pauli_twirling
    :members:
    :undoc-members:
    :show-inheritance:
@@ -294,7 +294,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `dynamical_decoupling`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.dynamical_decoupling
+.. automodule:: qscope.algorithms.dynamical_decoupling
    :members:
    :undoc-members:
    :show-inheritance:
@@ -304,7 +304,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `readout_mitigation`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.readout_mitigation
+.. automodule:: qscope.algorithms.readout_mitigation
    :members:
    :undoc-members:
    :show-inheritance:
@@ -314,7 +314,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `pec`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.pec
+.. automodule:: qscope.algorithms.pec
    :members:
    :undoc-members:
    :show-inheritance:
@@ -324,7 +324,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `zne`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.zne
+.. automodule:: qscope.algorithms.zne
    :members:
    :undoc-members:
    :show-inheritance:
@@ -336,7 +336,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `steane_code`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.steane_code
+.. automodule:: qscope.algorithms.steane_code
    :members:
    :undoc-members:
    :show-inheritance:
@@ -346,7 +346,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `perfect_code`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.perfect_code
+.. automodule:: qscope.algorithms.perfect_code
    :members:
    :undoc-members:
    :show-inheritance:
@@ -356,7 +356,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `qec_threshold`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.qec_threshold
+.. automodule:: qscope.algorithms.qec_threshold
    :members:
    :undoc-members:
    :show-inheritance:
@@ -366,7 +366,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `magic_state`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.magic_state
+.. automodule:: qscope.algorithms.magic_state
    :members:
    :undoc-members:
    :show-inheritance:
@@ -376,7 +376,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `multicontrol`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.multicontrol
+.. automodule:: qscope.algorithms.multicontrol
    :members:
    :undoc-members:
    :show-inheritance:
@@ -388,7 +388,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `jordan_wigner`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.jordan_wigner
+.. automodule:: qscope.algorithms.jordan_wigner
    :members:
    :undoc-members:
    :show-inheritance:
@@ -398,7 +398,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `vqe_solver`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.vqe_solver
+.. automodule:: qscope.algorithms.vqe_solver
    :members:
    :undoc-members:
    :show-inheritance:
@@ -408,7 +408,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `imaginary_time`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.imaginary_time
+.. automodule:: qscope.algorithms.imaginary_time
    :members:
    :undoc-members:
    :show-inheritance:
@@ -418,7 +418,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `krylov`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.krylov
+.. automodule:: qscope.algorithms.krylov
    :members:
    :undoc-members:
    :show-inheritance:
@@ -430,7 +430,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `holevo`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.holevo
+.. automodule:: qscope.algorithms.holevo
    :members:
    :undoc-members:
    :show-inheritance:
@@ -440,7 +440,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `petz`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.petz
+.. automodule:: qscope.algorithms.petz
    :members:
    :undoc-members:
    :show-inheritance:
@@ -450,7 +450,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `magic_measures`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.magic_measures
+.. automodule:: qscope.algorithms.magic_measures
    :members:
    :undoc-members:
    :show-inheritance:
@@ -460,7 +460,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `entanglement_negativity`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.entanglement_negativity
+.. automodule:: qscope.algorithms.entanglement_negativity
    :members:
    :undoc-members:
    :show-inheritance:
@@ -470,7 +470,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `distillation`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.distillation
+.. automodule:: qscope.algorithms.distillation
    :members:
    :undoc-members:
    :show-inheritance:
@@ -482,7 +482,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `discrimination`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.discrimination
+.. automodule:: qscope.algorithms.discrimination
    :members:
    :undoc-members:
    :show-inheritance:
@@ -492,7 +492,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `quantum_counting`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.quantum_counting
+.. automodule:: qscope.algorithms.quantum_counting
    :members:
    :undoc-members:
    :show-inheritance:
@@ -504,7 +504,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `randomized_benchmarking`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.randomized_benchmarking
+.. automodule:: qscope.algorithms.randomized_benchmarking
    :members:
    :undoc-members:
    :show-inheritance:
@@ -516,7 +516,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `maxcut`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.maxcut
+.. automodule:: qscope.algorithms.maxcut
    :members:
    :undoc-members:
    :show-inheritance:
@@ -526,7 +526,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `sat_solver`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.sat_solver
+.. automodule:: qscope.algorithms.sat_solver
    :members:
    :undoc-members:
    :show-inheritance:
@@ -536,7 +536,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `grover_optimize`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.grover_optimize
+.. automodule:: qscope.algorithms.grover_optimize
    :members:
    :undoc-members:
    :show-inheritance:
@@ -546,7 +546,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `adiabatic`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.adiabatic
+.. automodule:: qscope.algorithms.adiabatic
    :members:
    :undoc-members:
    :show-inheritance:
@@ -558,7 +558,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `loss_robustness`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.loss_robustness
+.. automodule:: qscope.algorithms.loss_robustness
    :members:
    :undoc-members:
    :show-inheritance:
@@ -570,7 +570,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `hamiltonian_simulation`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.hamiltonian_simulation
+.. automodule:: qscope.algorithms.hamiltonian_simulation
    :members:
    :undoc-members:
    :show-inheritance:
@@ -582,7 +582,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `metrology`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.metrology
+.. automodule:: qscope.algorithms.metrology
    :members:
    :undoc-members:
    :show-inheritance:
@@ -592,7 +592,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `spin_squeezing`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.spin_squeezing
+.. automodule:: qscope.algorithms.spin_squeezing
    :members:
    :undoc-members:
    :show-inheritance:
@@ -602,7 +602,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `spectroscopy`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.spectroscopy
+.. automodule:: qscope.algorithms.spectroscopy
    :members:
    :undoc-members:
    :show-inheritance:
@@ -612,7 +612,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `weak_values`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.weak_values
+.. automodule:: qscope.algorithms.weak_values
    :members:
    :undoc-members:
    :show-inheritance:
@@ -622,7 +622,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `geometric_phase`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.geometric_phase
+.. automodule:: qscope.algorithms.geometric_phase
    :members:
    :undoc-members:
    :show-inheritance:
@@ -634,7 +634,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `nonlocality`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.nonlocality
+.. automodule:: qscope.algorithms.nonlocality
    :members:
    :undoc-members:
    :show-inheritance:
@@ -644,7 +644,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `contextuality`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.contextuality
+.. automodule:: qscope.algorithms.contextuality
    :members:
    :undoc-members:
    :show-inheritance:
@@ -654,7 +654,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `uncertainty`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.uncertainty
+.. automodule:: qscope.algorithms.uncertainty
    :members:
    :undoc-members:
    :show-inheritance:
@@ -664,7 +664,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `bell_test`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.bell_test
+.. automodule:: qscope.algorithms.bell_test
    :members:
    :undoc-members:
    :show-inheritance:
@@ -676,7 +676,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `channel_capacity`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.channel_capacity
+.. automodule:: qscope.algorithms.channel_capacity
    :members:
    :undoc-members:
    :show-inheritance:
@@ -686,7 +686,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `cloning`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.cloning
+.. automodule:: qscope.algorithms.cloning
    :members:
    :undoc-members:
    :show-inheritance:
@@ -696,7 +696,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `bb84`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.bb84
+.. automodule:: qscope.algorithms.bb84
    :members:
    :undoc-members:
    :show-inheritance:
@@ -706,7 +706,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `protocols`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.protocols
+.. automodule:: qscope.algorithms.protocols
    :members:
    :undoc-members:
    :show-inheritance:
@@ -718,7 +718,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `mbqc`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.mbqc
+.. automodule:: qscope.algorithms.mbqc
    :members:
    :undoc-members:
    :show-inheritance:
@@ -730,7 +730,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `amplitude_amplification`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.amplitude_amplification
+.. automodule:: qscope.algorithms.amplitude_amplification
    :members:
    :undoc-members:
    :show-inheritance:
@@ -740,7 +740,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `amplitude_estimation`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.amplitude_estimation
+.. automodule:: qscope.algorithms.amplitude_estimation
    :members:
    :undoc-members:
    :show-inheritance:
@@ -750,7 +750,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `arithmetic`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.arithmetic
+.. automodule:: qscope.algorithms.arithmetic
    :members:
    :undoc-members:
    :show-inheritance:
@@ -760,7 +760,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `decoherence_free`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.decoherence_free
+.. automodule:: qscope.algorithms.decoherence_free
    :members:
    :undoc-members:
    :show-inheritance:
@@ -770,7 +770,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `decomposition`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.decomposition
+.. automodule:: qscope.algorithms.decomposition
    :members:
    :undoc-members:
    :show-inheritance:
@@ -780,7 +780,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `error_correction`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.error_correction
+.. automodule:: qscope.algorithms.error_correction
    :members:
    :undoc-members:
    :show-inheritance:
@@ -790,7 +790,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `error_detection`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.error_detection
+.. automodule:: qscope.algorithms.error_detection
    :members:
    :undoc-members:
    :show-inheritance:
@@ -800,7 +800,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `grover`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.grover
+.. automodule:: qscope.algorithms.grover
    :members:
    :undoc-members:
    :show-inheritance:
@@ -810,7 +810,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `hhl`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.hhl
+.. automodule:: qscope.algorithms.hhl
    :members:
    :undoc-members:
    :show-inheritance:
@@ -820,7 +820,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `oracles`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.oracles
+.. automodule:: qscope.algorithms.oracles
    :members:
    :undoc-members:
    :show-inheritance:
@@ -830,7 +830,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `phase_estimation`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.phase_estimation
+.. automodule:: qscope.algorithms.phase_estimation
    :members:
    :undoc-members:
    :show-inheritance:
@@ -840,7 +840,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `qec_noise`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.qec_noise
+.. automodule:: qscope.algorithms.qec_noise
    :members:
    :undoc-members:
    :show-inheritance:
@@ -850,7 +850,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `qft`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.qft
+.. automodule:: qscope.algorithms.qft
    :members:
    :undoc-members:
    :show-inheritance:
@@ -860,7 +860,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `quantum_walk`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.quantum_walk
+.. automodule:: qscope.algorithms.quantum_walk
    :members:
    :undoc-members:
    :show-inheritance:
@@ -870,7 +870,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `shor`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.shor
+.. automodule:: qscope.algorithms.shor
    :members:
    :undoc-members:
    :show-inheritance:
@@ -880,7 +880,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `simon`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.simon
+.. automodule:: qscope.algorithms.simon
    :members:
    :undoc-members:
    :show-inheritance:
@@ -890,7 +890,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `state_preparation`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.state_preparation
+.. automodule:: qscope.algorithms.state_preparation
    :members:
    :undoc-members:
    :show-inheritance:
@@ -900,7 +900,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `swap_test`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.swap_test
+.. automodule:: qscope.algorithms.swap_test
    :members:
    :undoc-members:
    :show-inheritance:
@@ -910,7 +910,7 @@ Each function's docstring states what it computes and what it is verified agains
 ### `zeno`
 
 ```{eval-rst}
-.. automodule:: quantum_debugger.algorithms.zeno
+.. automodule:: qscope.algorithms.zeno
    :members:
    :undoc-members:
    :show-inheritance:

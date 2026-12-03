@@ -18,7 +18,7 @@ The simplest diatomic molecule, commonly used for benchmarking.
 
 **Usage:**
 ```python
-from quantum_debugger.qml.hamiltonians.molecular import h2_hamiltonian
+from qscope.qml.hamiltonians.molecular import h2_hamiltonian
 
 # At equilibrium geometry
 H, E_nuc = h2_hamiltonian(bond_length=0.735)
@@ -45,7 +45,7 @@ An alkali metal hydride with ionic bonding character.
 
 **Usage:**
 ```python
-from quantum_debugger.qml.hamiltonians.molecular import lih_hamiltonian
+from qscope.qml.hamiltonians.molecular import lih_hamiltonian
 
 H, E_nuc = lih_hamiltonian(bond_length=1.546)
 ```
@@ -68,7 +68,7 @@ A bent triatomic molecule with important chemical properties.
 
 **Usage:**
 ```python
-from quantum_debugger.qml.hamiltonians.molecular import h2o_hamiltonian
+from qscope.qml.hamiltonians.molecular import h2o_hamiltonian
 
 # At equilibrium geometry
 H, E_nuc = h2o_hamiltonian(angle=104.5)
@@ -95,7 +95,7 @@ A linear triatomic molecule.
 
 **Usage:**
 ```python
-from quantum_debugger.qml.hamiltonians.molecular import beh2_hamiltonian
+from qscope.qml.hamiltonians.molecular import beh2_hamiltonian
 
 H, E_nuc = beh2_hamiltonian(bond_length=1.33)
 ```
@@ -111,7 +111,7 @@ H, E_nuc = beh2_hamiltonian(bond_length=1.33)
 Simplified access to all molecules:
 
 ```python
-from quantum_debugger.qml.hamiltonians.molecular import get_molecule_hamiltonian
+from qscope.qml.hamiltonians.molecular import get_molecule_hamiltonian
 
 # Get any molecule by name
 H_h2, E_nuc_h2 = get_molecule_hamiltonian('H2', bond_length=0.74)
@@ -129,7 +129,7 @@ H_beh2, E_nuc_beh2 = get_molecule_hamiltonian('BeH2')
 Calculate exact ground state energy for comparison with VQE results:
 
 ```python
-from quantum_debugger.qml.hamiltonians.molecular import get_ground_state_energy
+from qscope.qml.hamiltonians.molecular import get_ground_state_energy
 
 # Get exact ground state (eigenvalue + nuclear repulsion)
 E_exact = get_ground_state_energy('H2')
@@ -145,7 +145,7 @@ print(f"H2 exact energy: {E_exact:.6f} Hartree")
 Access molecular properties:
 
 ```python
-from quantum_debugger.qml.hamiltonians.molecular import get_molecule_info
+from qscope.qml.hamiltonians.molecular import get_molecule_info
 
 info = get_molecule_info('H2O')
 
@@ -172,9 +172,9 @@ Basis set: Minimal
 Complete workflow for molecular ground state calculation:
 
 ```python
-from quantum_debugger.qml.algorithms import VQE
-from quantum_debugger.qml.ansatz import excitation_preserving
-from quantum_debugger.qml.hamiltonians.molecular import (
+from qscope.qml.algorithms import VQE
+from qscope.qml.ansatz import excitation_preserving
+from qscope.qml.hamiltonians.molecular import (
     get_molecule_hamiltonian,
     get_ground_state_energy
 )

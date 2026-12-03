@@ -23,7 +23,7 @@ A hardware-efficient ansatz using only RY rotations, producing quantum states wi
 
 **Example:**
 ```python
-from quantum_debugger.qml.ansatz import real_amplitudes
+from qscope.qml.ansatz import real_amplitudes
 import numpy as np
 
 # Create ansatz for 4 qubits with 2 repetitions
@@ -59,7 +59,7 @@ Highly customizable ansatz with alternating rotation and entanglement layers.
 
 **Example:**
 ```python
-from quantum_debugger.qml.ansatz import two_local
+from qscope.qml.ansatz import two_local
 
 # Create with mixed rotations
 ansatz = two_local(
@@ -96,7 +96,7 @@ Chemistry-focused ansatz that preserves the number of excitations (particle numb
 
 **Example:**
 ```python
-from quantum_debugger.qml.ansatz import excitation_preserving
+from qscope.qml.ansatz import excitation_preserving
 
 # For H2 molecule (2 electrons, 4 orbitals)
 ansatz = excitation_preserving(
@@ -132,7 +132,7 @@ Generates highly entangled states through arbitrary rotations and circular entan
 
 **Example:**
 ```python
-from quantum_debugger.qml.ansatz import strongly_entangling
+from qscope.qml.ansatz import strongly_entangling
 
 ansatz = strongly_entangling(num_qubits=5, reps=3)
 params = np.random.uniform(0, 2*np.pi, ansatz.num_parameters)
@@ -178,9 +178,9 @@ All-to-all connectivity between qubits
 ## Integration with VQE
 
 ```python
-from quantum_debugger.qml.algorithms import VQE
-from quantum_debugger.qml.ansatz import excitation_preserving
-from quantum_debugger.qml.hamiltonians.molecular import h2_hamiltonian
+from qscope.qml.algorithms import VQE
+from qscope.qml.ansatz import excitation_preserving
+from qscope.qml.hamiltonians.molecular import h2_hamiltonian
 
 # Load Hamiltonian
 H, E_nuc = h2_hamiltonian()
@@ -243,7 +243,7 @@ circuit = ansatz(params)  # Build circuit with parameters
 ### Helper Functions
 
 ```python
-from quantum_debugger.qml.ansatz.real_amplitudes import count_parameters
+from qscope.qml.ansatz.real_amplitudes import count_parameters
 
 # Calculate parameter count without building ansatz
 n_params = count_parameters(num_qubits=5, reps=3)

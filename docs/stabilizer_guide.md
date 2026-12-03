@@ -1,6 +1,6 @@
 # Clifford / Stabilizer Simulator
 
-`quantum_debugger.stabilizer.StabilizerSimulator` is a second simulation engine
+`qscope.stabilizer.StabilizerSimulator` is a second simulation engine
 for **Clifford circuits** (H, S, X, Y, Z, CNOT, CZ + measurement). Instead of a
 `2**n` state vector it tracks the stabilizer group as a binary tableau
 (Aaronson-Gottesman CHP), updating in `O(n)` per gate and `O(n^2)` per
@@ -8,7 +8,7 @@ measurement. Circuits of *hundreds* of qubits run instantly -- far beyond the
 dense state-vector simulator.
 
 ```python
-from quantum_debugger.stabilizer import StabilizerSimulator
+from qscope.stabilizer import StabilizerSimulator
 
 # 200-qubit GHZ state -- impossible for a state vector (2**200 amplitudes).
 sim = StabilizerSimulator(200, seed=0)

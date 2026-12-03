@@ -9,7 +9,7 @@ Quantum kernels provide a powerful way to classify data by computing similaritie
 ### Basic QSVM
 
 ```python
-from quantum_debugger.qml.kernels import QuantumSVM
+from qscope.qml.kernels import QuantumSVM
 import numpy as np
 from sklearn.datasets import make_classification
 
@@ -43,7 +43,7 @@ predictions = qsvm.predict(X_test)
 ### Using train_qsvm()
 
 ```python
-from quantum_debugger.qml.kernels import train_qsvm
+from qscope.qml.kernels import train_qsvm
 
 # All-in-one training
 result = train_qsvm(
@@ -71,7 +71,7 @@ Computes kernel based on quantum state fidelity:
 **K(x₁, x₂) = |⟨φ(x₁)|φ(x₂)⟩|²**
 
 ```python
-from quantum_debugger.qml.kernels import FidelityKernel
+from qscope.qml.kernels import FidelityKernel
 
 kernel = FidelityKernel(
     n_qubits=4,
@@ -98,7 +98,7 @@ Computes kernel using Pauli measurements:
 **K(x₁, x₂) = ⟨φ(x₁)|M|φ(x₂)⟩**
 
 ```python
-from quantum_debugger.qml.kernels import ProjectedKernel
+from qscope.qml.kernels import ProjectedKernel
 
 kernel = ProjectedKernel(
     n_qubits=4,
@@ -174,7 +174,7 @@ kernel = FidelityKernel(
 Optimize feature maps to maximize classification performance:
 
 ```python
-from quantum_debugger.qml.kernels import (
+from qscope.qml.kernels import (
     kernel_target_alignment,
     optimize_feature_map
 )
@@ -226,7 +226,7 @@ plt.show()
 Evaluate multiple quality metrics:
 
 ```python
-from quantum_debugger.qml.kernels import evaluate_kernel_quality
+from qscope.qml.kernels import evaluate_kernel_quality
 
 metrics = evaluate_kernel_quality(K, y_train)
 
@@ -308,7 +308,7 @@ print(f"Best score: {grid.best_score_:.3f}")
 ### Custom Kernel
 
 ```python
-from quantum_debugger.qml.kernels import QuantumKernel
+from qscope.qml.kernels import QuantumKernel
 
 class CustomKernel(QuantumKernel):
     def compute_kernel_element(self, x1, x2):

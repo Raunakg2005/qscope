@@ -1,14 +1,14 @@
-# Contributing to Quantum Debugger
+# Contributing to QScope
 
-Thank you for your interest in contributing to quantum-debugger!
+Thank you for your interest in contributing to qscope!
 
 ## Development Setup
 
 ### 1. Fork and Clone
 
 ```bash
-git clone https://github.com/Raunakg2005/quantum-debugger.git
-cd quantum-debugger
+git clone https://github.com/Raunakg2005/qscope.git
+cd qscope
 ```
 
 ### 2. Create Virtual Environment
@@ -50,20 +50,20 @@ pytest tests/
 pytest tests/qml/
 
 # With coverage
-pytest tests/ --cov=quantum_debugger
+pytest tests/ --cov=qscope
 ```
 
 ### 4. Check Code Quality
 
 ```bash
 # Format code
-black quantum_debugger/ tests/
+black qscope/ tests/
 
 # Check linting
-flake8 quantum_debugger/ --max-line-length=100
+flake8 qscope/ --max-line-length=100
 
 # Type checking
-mypy quantum_debugger/ --ignore-missing-imports
+mypy qscope/ --ignore-missing-imports
 ```
 
 ### 5. Commit Changes
@@ -143,10 +143,10 @@ Then create a Pull Request on GitHub.
 
 ## Questions?
 
-- Open an issue on [GitHub](https://github.com/Raunakg2005/quantum-debugger/issues)
-- Use [Discussions](https://github.com/Raunakg2005/quantum-debugger/discussions) for questions
+- Open an issue on [GitHub](https://github.com/Raunakg2005/qscope/issues)
+- Use [Discussions](https://github.com/Raunakg2005/qscope/discussions) for questions
 - Connect on [LinkedIn](https://www.linkedin.com/in/raunak-kumar-gupta-7b3503270/)
-- Check the [documentation](https://github.com/Raunakg2005/quantum-debugger#readme)
+- Check the [documentation](https://github.com/Raunakg2005/qscope#readme)
 
 ## Code of Conduct
 
