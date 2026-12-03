@@ -11,7 +11,7 @@ import os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import numpy as np
-from quantum_debugger.qml import QAOA
+from qscope.qml import QAOA
 
 def solve_maxcut(graph, graph_name, p=2):
     """Solve MaxCut for a given graph using QAOA"""

@@ -1,6 +1,6 @@
-# Quantum Debugger - Jupyter Notebooks
+# QScope - Jupyter Notebooks
 
-Comprehensive interactive examples demonstrating quantum-debugger features.
+Comprehensive interactive examples demonstrating qscope features.
 
 ## Available Notebooks
 
@@ -97,8 +97,8 @@ Compare quantum and classical machine learning.
 # Install Jupyter
 pip install jupyter
 
-# Install quantum-debugger
-pip install quantum-debugger
+# Install qscope
+pip install qscope
 
 # Start Jupyter
 jupyter notebook
@@ -112,9 +112,9 @@ jupyter notebook
 2. Open with Google Colab
 3. Run cells sequentially
 
-**Note:** Install quantum-debugger in first cell:
+**Note:** Install qscope in first cell:
 ```python
-!pip install quantum-debugger
+!pip install qscope
 ```
 
 ---
@@ -124,17 +124,17 @@ jupyter notebook
 ### Basic Requirements
 
 ```bash
-pip install quantum-debugger jupyter matplotlib seaborn scikit-learn
+pip install qscope jupyter matplotlib seaborn scikit-learn
 ```
 
 ### Optional (for specific notebooks)
 
 ```bash
 # Hardware deployment (Notebook 3)
-pip install quantum-debugger[ibm]  # FREE tier
+pip install qscope[ibm]  # FREE tier
 
 # Framework comparisons
-pip install quantum-debugger[all]
+pip install qscope[all]
 ```
 
 ---
@@ -184,7 +184,7 @@ After completing notebooks:
 1. Try with your own data
 2. Explore [online documentation](https://quantum-debugger.readthedocs.io/en/latest/)
 3. Learn about [QSVT and Modern Primitives](../docs/qsvt_guide.md) and [Matrix Product States](../docs/mps_guide.md)
-4. Join discussions on [GitHub](https://github.com/Raunakg2005/quantum-debugger)
+4. Join discussions on [GitHub](https://github.com/Raunakg2005/qscope)
 
 ---
 

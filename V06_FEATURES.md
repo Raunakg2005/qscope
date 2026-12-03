@@ -11,7 +11,7 @@ The simplest way to use quantum ML - no expertise required!
 ### Quick Start
 
 ```python
-from quantum_debugger.qml.automl import auto_qnn
+from qscope.qml.automl import auto_qnn
 
 # That's all you need!
 model = auto_qnn(X_train, y_train)
@@ -29,7 +29,7 @@ predictions = model.predict(X_test)
 ### Advanced Usage
 
 ```python
-from quantum_debugger.qml.automl import AutoQNN, select_best_ansatz, tune_hyperparameters
+from qscope.qml.automl import AutoQNN, select_best_ansatz, tune_hyperparameters
 
 # Custom AutoML with more control
 auto = AutoQNN(max_qubits=6, time_budget=600, n_trials=30)
@@ -55,7 +55,7 @@ best_params = tune_hyperparameters(X, y, n_qubits=4, n_trials=20)
 Save training time by starting from pre-trained models.
 
 ```python
-from quantum_debugger.qml.transfer import PretrainedQNN
+from qscope.qml.transfer import PretrainedQNN
 
 # Load pre-trained model
 pretrained = PretrainedQNN.from_zoo('iris_classifier')
@@ -64,7 +64,7 @@ pretrained = PretrainedQNN.from_zoo('iris_classifier')
 pretrained.fine_tune(X_new, y_new, epochs=10, freeze_layers=2)
 
 # Or save your own trained model
-from quantum_debugger.qml.qnn import QuantumNeuralNetwork
+from qscope.qml.qnn import QuantumNeuralNetwork
 
 qnn = QuantumNeuralNetwork(n_qubits=4)
 # ... train qnn ...
@@ -87,7 +87,7 @@ predictions = loaded.predict(X_test)
 ### Probabil istic Error Cancellation (PEC)
 
 ```python
-from quantum_debugger.qml.mitigation import PEC
+from qscope.qml.mitigation import PEC
 
 pec = PEC(gate_error_rates={'rx': 0.01, 'cnot': 0.02})
 mitigated_result, uncertainty = pec.apply_pec(circuit)
@@ -96,7 +96,7 @@ mitigated_result, uncertainty = pec.apply_pec(circuit)
 ### Clifford Data Regression (CDR)
 
 ```python
-from quantum_debugger.qml.mitigation import CDR
+from qscope.qml.mitigation import CDR
 
 cdr = CDR(n_clifford_circuits=50)
 training_data = cdr.generate_training_data(n_qubits=4, depth=3)
@@ -113,7 +113,7 @@ mitigated = cdr.apply_cdr(noisy_measurement)
 **Reduce Gate Count & Circuit Depth**
 
 ```python
-from quantum_debugger.optimization import (
+from qscope.optimization import (
     optimize_circuit,
     compile_circuit,
     transpile_circuit
@@ -143,10 +143,10 @@ transpiled = transpile_circuit(gates, topology)
 
 **Universal Compatibility**
 
-Convert between quantum-debugger and other frameworks:
+Convert between qscope and other frameworks:
 
 ```python
-from quantum_debugger.integrations import (
+from qscope.integrations import (
     to_qiskit, from_qiskit,
     to_pennylane, from_pennylane,
     to_cirq, from_cirq
@@ -178,7 +178,7 @@ qc2 = to_qiskit(gates)
 ### IBM Quantum (FREE Tier!)
 
 ```python
-from quantum_debugger.backends import IBMQuantumBackend
+from qscope.backends import IBMQuantumBackend
 
 # Connect with free API token
 backend = IBMQuantumBackend()
@@ -198,7 +198,7 @@ print(devices)  # ['ibm_brisbane', 'ibm_kyoto', ...]
 ### AWS Braket (Paid)
 
 ```python
-from quantum_debugger.backends import AWSBraketBackend
+from qscope.backends import AWSBraketBackend
 
 backend = AWSBraketBackend()
 backend.connect({
@@ -222,7 +222,7 @@ counts = backend.execute(gates, n_shots=1000)
 **Measure Performance**
 
 ```python
-from quantum_debugger.benchmarks import (
+from qscope.benchmarks import (
     benchmark_qnn,
     compare_with_classical,
     benchmark_optimization,
@@ -255,7 +255,7 @@ for n_qubits, data in scaling.items():
 
 ```python
 # TensorFlow
-from quantum_debugger.qml.hybrid import TensorFlowQuantumLayer
+from qscope.qml.hybrid import TensorFlowQuantumLayer
 import tensorflow as tf
 
 model = tf.keras.Sequential([
@@ -265,7 +265,7 @@ model = tf.keras.Sequential([
 ])
 
 # PyTorch
-from quantum_debugger.qml.hybrid import PyTorchQuantumLayer
+from qscope.qml.hybrid import PyTorchQuantumLayer
 import torch.nn as nn
 
 class HybridNet(nn.Module):
@@ -279,7 +279,7 @@ class HybridNet(nn.Module):
 ### Quantum Support Vector Machine
 
 ```python
-from quantum_debugger.qml.kernels import QSVM
+from qscope.qml.kernels import QSVM
 
 qsvm = QSVM(n_qubits=4, kernel_type='fidelity')
 qsvm.fit(X_train, y_train)
@@ -294,29 +294,29 @@ score = qsvm.score(X_test, y_test)
 ### Basic Installation
 
 ```bash
-pip install quantum-debugger
+pip install qscope
 ```
 
 ### With Optional Dependencies
 
 ```bash
 # With Qiskit support
-pip install quantum-debugger[qiskit]
+pip install qscope[qiskit]
 
 # With PennyLane support
-pip install quantum-debugger[pennylane]
+pip install qscope[pennylane]
 
 # With all frameworks
-pip install quantum-debugger[all]
+pip install qscope[all]
 
 # With IBM Quantum backend (FREE)
-pip install quantum-debugger[ibm]
+pip install qscope[ibm]
 
 # With AWS Brset backend (paid)
-pip install quantum-debugger[aws]
+pip install qscope[aws]
 
 # Everything!
-pip install quantum-debugger[all]
+pip install qscope[all]
 ```
 
 ## 📊 Test Coverage
@@ -341,9 +341,9 @@ See [FINAL_TEST_SUMMARY.md](tests/FINAL_TEST_SUMMARY.md) for details.
 
 ## 🎯 Quick Comparison
 
-**quantum-debugger vs Other QML Libraries:**
+**qscope vs Other QML Libraries:**
 
-| Feature | quantum-debugger | Qiskit ML | PennyLane | TensorFlow Quantum |
+| Feature | qscope | Qiskit ML | PennyLane | TensorFlow Quantum |
 |---------|-----------------|-----------|-----------|-------------------|
 | **AutoML** | ✅ One-line | ❌ | ❌ | ❌ |
 | **Transfer Learning** | ✅ Full support | ⚠️ Limited | ❌ | ❌ |
@@ -354,7 +354,7 @@ See [FINAL_TEST_SUMMARY.md](tests/FINAL_TEST_SUMMARY.md) for details.
 | **Benchmarking** | ✅ Built-in | ❌ | ❌ | ❌ |
 | **Free Hardware** | ✅ IBM 10 min/mo | ✅ IBM | Varies | ❌ |
 
-**Winner:** quantum-debugger is the ONLY library with all features! 🏆
+**Winner:** qscope is the ONLY library with all features! 🏆
 
 ---
 

@@ -5,8 +5,8 @@ Demonstrates how to use QuantumDebugger with Qiskit circuits.
 """
 
 from qiskit import QuantumCircuit as QiskitCircuit
-from quantum_debugger import QuantumCircuit, QuantumDebugger
-from quantum_debugger.integrations import QiskitAdapter
+from qscope import QuantumCircuit, QuantumDebugger
+from qscope.integrations import QiskitAdapter
 
 
 def example_1_import_qiskit():

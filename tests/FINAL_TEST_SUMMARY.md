@@ -268,7 +268,7 @@ pytest tests/test_integrations.py -v # Week 6
 pytest tests/test_optimization.py -v # Week 5
 
 # With coverage
-pytest tests/ --cov=quantum_debugger --cov-report=html
+pytest tests/ --cov=qscope --cov-report=html
 ```
 
 ---

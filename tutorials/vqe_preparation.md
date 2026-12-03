@@ -29,7 +29,7 @@
 ## Prerequisites
 
 ```python
-from quantum_debugger.qml import RXGate, RYGate, RZGate
+from qscope.qml import RXGate, RYGate, RZGate
 import numpy as np
 ```
 

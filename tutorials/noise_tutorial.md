@@ -7,8 +7,8 @@ This tutorial demonstrates how to use QuantumDebugger's noise simulation feature
 ## Quick Start
 
 ```python
-from quantum_debugger import QuantumCircuit
-from quantum_debugger.noise import DepolarizingNoise
+from qscope import QuantumCircuit
+from qscope.noise import DepolarizingNoise
 
 # Create a noisy circuit
 noise = DepolarizingNoise(0.01)  # 1% error rate
@@ -28,13 +28,13 @@ print(f"Fidelity: {results['fidelity']:.4f}")
 Simulate real quantum computers:
 
 ```python
-from quantum_debugger.noise import IBM_PERTH_2025, GOOGLE_SYCAMORE_2025, IONQ_ARIA_2025
+from qscope.noise import IBM_PERTH_2025, GOOGLE_SYCAMORE_2025, IONQ_ARIA_2025
 
 # Method 1: Direct assignment
 qc = QuantumCircuit(2, noise_model=IBM_PERTH_2025.noise_model)
 
 # Method 2: By name
-from quantum_debugger.noise import get_hardware_profile
+from qscope.noise import get_hardware_profile
 ibm = get_hardware_profile('ibm')
 ibm.apply_to_circuit(qc)
 
@@ -52,7 +52,7 @@ print(IBM_PERTH_2025.info())
 Random Pauli errors (X, Y, Z):
 
 ```python
-from quantum_debugger.noise import DepolarizingNoise
+from qscope.noise import DepolarizingNoise
 
 noise = DepolarizingNoise(0.05)  # 5% error rate
 qc = QuantumCircuit(2, noise_model=noise)
@@ -62,7 +62,7 @@ qc = QuantumCircuit(2, noise_model=noise)
 Energy decay |1⟩ → |0⟩:
 
 ```python
-from quantum_debugger.noise import AmplitudeDamping
+from qscope.noise import AmplitudeDamping
 
 noise = AmplitudeDamping(gamma=0.01)
 qc = QuantumCircuit(1, noise_model=noise)
@@ -72,7 +72,7 @@ qc = QuantumCircuit(1, noise_model=noise)
 Phase coherence loss:
 
 ```python
-from quantum_debugger.noise import PhaseDamping
+from qscope.noise import PhaseDamping
 
 noise = PhaseDamping(gamma=0.02)
 qc = QuantumCircuit(1, noise_model=noise)
@@ -82,7 +82,7 @@ qc = QuantumCircuit(1, noise_model=noise)
 Combined energy and phase decay:
 
 ```python
-from quantum_debugger.noise import ThermalRelaxation
+from qscope.noise import ThermalRelaxation
 
 noise = ThermalRelaxation(
     t1=100e-6,      # T1 = 100 microseconds
@@ -96,7 +96,7 @@ qc = QuantumCircuit(1, noise_model=noise)
 Combine multiple noise sources:
 
 ```python
-from quantum_debugger.noise import CompositeNoise, ThermalRelaxation, DepolarizingNoise
+from qscope.noise import CompositeNoise, ThermalRelaxation, DepolarizingNoise
 
 thermal = ThermalRelaxation(t1=150e-6, t2=100e-6, gate_time=50e-9)
 depol = DepolarizingNoise(0.002)
@@ -108,8 +108,8 @@ qc = QuantumCircuit(2, noise_model=composite)
 ## Example: Grover's Algorithm with Noise
 
 ```python
-from quantum_debugger import QuantumCircuit
-from quantum_debugger.noise import IBM_PERTH_2025, IONQ_ARIA_2025
+from qscope import QuantumCircuit
+from qscope.noise import IBM_PERTH_2025, IONQ_ARIA_2025
 import numpy as np
 
 def grover_search(noise_model=None):
@@ -177,7 +177,7 @@ qc = QuantumCircuit(11, noise_model=DepolarizingNoise(0.01))
 ## Advanced: List Available Profiles
 
 ```python
-from quantum_debugger.noise import list_hardware_profiles
+from qscope.noise import list_hardware_profiles
 
 profiles = list_hardware_profiles()
 print("Available hardware:")

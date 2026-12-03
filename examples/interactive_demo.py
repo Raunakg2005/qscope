@@ -4,9 +4,9 @@ Interactive Demo - Complete Feature Showcase
 This example demonstrates all major features of QuantumDebugger.
 """
 
-from quantum_debugger import QuantumCircuit, QuantumDebugger, CircuitProfiler
-from quantum_debugger.visualization import StateVisualizer, BlochSphere
-from quantum_debugger.core.quantum_state import QuantumState
+from qscope import QuantumCircuit, QuantumDebugger, CircuitProfiler
+from qscope.visualization import StateVisualizer, BlochSphere
+from qscope.core.quantum_state import QuantumState
 
 
 def demo_basic_debugging():
@@ -127,7 +127,7 @@ def demo_state_inspection():
     print(StateInspector.format_state_string(state))
     
     print("\n📈 State Summary:")
-    from quantum_debugger.debugger.inspector import StateInspector
+    from qscope.debugger.inspector import StateInspector
     summary = StateInspector.get_state_summary(state)
     for key, value in summary.items():
         print(f"   {key}: {value}")

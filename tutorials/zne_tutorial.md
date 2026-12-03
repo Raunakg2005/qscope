@@ -22,8 +22,8 @@ Zero-Noise Extrapolation (ZNE) is a quantum error mitigation technique that impr
 ### Basic Usage
 
 ```python
-from quantum_debugger import QuantumCircuit, zero_noise_extrapolation
-from quantum_debugger.noise import IBM_PERTH_2025
+from qscope import QuantumCircuit, zero_noise_extrapolation
+from qscope.noise import IBM_PERTH_2025
 
 # Create noisy circuit
 circuit = QuantumCircuit(2, noise_model=IBM_PERTH_2025.noise_model)
@@ -53,7 +53,7 @@ Improvement: 1.10x
 Circuit folding amplifies noise by inserting `G†G` sequences:
 
 ```python
-from quantum_debugger import global_fold
+from qscope import global_fold
 
 # Original circuit: H + CNOT
 circuit = QuantumCircuit(2, noise_model=noise)
@@ -180,7 +180,7 @@ result = zero_noise_extrapolation(
 ### Error Bars
 
 ```python
-from quantum_debugger.mitigation import zne_with_error_bars
+from qscope.mitigation import zne_with_error_bars
 
 result = zne_with_error_bars(
     circuit,

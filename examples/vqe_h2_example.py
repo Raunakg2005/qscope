@@ -11,7 +11,7 @@ import os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import numpy as np
-from quantum_debugger.qml import (
+from qscope.qml import (
     VQE,
     h2_hamiltonian,
     hardware_efficient_ansatz

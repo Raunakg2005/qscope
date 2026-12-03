@@ -1,11 +1,11 @@
-# Quantum Debugger v0.6.0
+# QScope v0.6.0
 
 Production release of the comprehensive quantum machine learning library with AutoML, advanced algorithms, and GPU acceleration.
 
 ## Installation
 
 ```bash
-pip install quantum-debugger
+pip install qscope
 ```
 
 ## New Features
@@ -15,7 +15,7 @@ pip install quantum-debugger
 One-line interface for automatic quantum neural network training:
 
 ```python
-from quantum_debugger.qml.automl import auto_qnn
+from qscope.qml.automl import auto_qnn
 model = auto_qnn(X_train, y_train)
 predictions = model.predict(X_test)
 ```
@@ -94,16 +94,16 @@ All notebooks are Google Colab compatible.
 
 ## Documentation
 
-- [Complete Features](https://github.com/Raunakg2005/quantum-debugger/blob/main/V06_FEATURES.md)
-- [Jupyter Notebooks](https://github.com/Raunakg2005/quantum-debugger/tree/main/notebooks)
-- [API Documentation](https://github.com/Raunakg2005/quantum-debugger#readme)
+- [Complete Features](https://github.com/Raunakg2005/qscope/blob/main/V06_FEATURES.md)
+- [Jupyter Notebooks](https://github.com/Raunakg2005/qscope/tree/main/notebooks)
+- [API Documentation](https://github.com/Raunakg2005/qscope#readme)
 
 ## Quick Start Examples
 
 ### AutoML
 
 ```python
-from quantum_debugger.qml.automl import auto_qnn
+from qscope.qml.automl import auto_qnn
 import numpy as np
 
 X_train = np.random.randn(100, 4)
@@ -116,7 +116,7 @@ predictions = model.predict(X_test)
 ### Multi-GPU Training
 
 ```python
-from quantum_debugger.gpu import MultiGPUManager
+from qscope.gpu import MultiGPUManager
 
 manager = MultiGPUManager(gpu_ids=[0, 1, 2, 3])
 distributed_qnn = manager.distribute_qnn(qnn)
@@ -126,7 +126,7 @@ distributed_qnn.fit(X_train, y_train)
 ### Mixed Precision
 
 ```python
-from quantum_debugger.gpu import MixedPrecisionTrainer
+from qscope.gpu import MixedPrecisionTrainer
 
 trainer = MixedPrecisionTrainer(qnn, precision='fp16')
 trainer.fit(X_train, y_train, epochs=100)
@@ -135,7 +135,7 @@ trainer.fit(X_train, y_train, epochs=100)
 ### Real Quantum Hardware
 
 ```python
-from quantum_debugger.backends import IBMQuantumBackend
+from qscope.backends import IBMQuantumBackend
 
 backend = IBMQuantumBackend()
 backend.connect({'token': 'YOUR_FREE_IBM_TOKEN'})
@@ -155,11 +155,11 @@ Get free IBM Quantum token at: https://quantum.ibm.com
 ## Citation
 
 ```bibtex
-@software{quantum_debugger_2026,
-  title = {Quantum Debugger: Interactive Circuit Debugging, Multi-Engine Simulation, and Quantum Machine Learning Framework},
+@software{qscope_2026,
+  title = {QScope: Interactive Circuit Debugging, Multi-Engine Simulation, and Quantum Machine Learning Framework},
   author = {Raunak Kumar Gupta},
   year = {2026},
-  url = {https://github.com/Raunakg2005/quantum-debugger}
+  url = {https://github.com/Raunakg2005/qscope}
 }
 ```
 
@@ -175,7 +175,7 @@ LinkedIn: [Dr. Vaibhav Vasani](https://www.linkedin.com/in/dr-vaibhav-vasani-phd
 
 ## Links
 
-- **PyPI:** https://pypi.org/project/quantum-debugger/
-- **GitHub:** https://github.com/Raunakg2005/quantum-debugger
-- **Issues:** https://github.com/Raunakg2005/quantum-debugger/issues
-- **Documentation:** https://github.com/Raunakg2005/quantum-debugger#readme
+- **PyPI:** https://pypi.org/project/qscope/
+- **GitHub:** https://github.com/Raunakg2005/qscope
+- **Issues:** https://github.com/Raunakg2005/qscope/issues
+- **Documentation:** https://github.com/Raunakg2005/qscope#readme

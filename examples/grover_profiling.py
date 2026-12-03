@@ -5,7 +5,7 @@ This example demonstrates circuit profiling and optimization analysis.
 """
 
 import numpy as np
-from quantum_debugger import QuantumCircuit, CircuitProfiler
+from qscope import QuantumCircuit, CircuitProfiler
 
 
 def create_grover_circuit(n_qubits: int = 3, target: int = 5):

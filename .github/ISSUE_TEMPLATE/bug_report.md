@@ -28,7 +28,7 @@ What actually happened.
 
 - OS: [e.g., Windows 11, Ubuntu 22.04]
 - Python version: [e.g., 3.11]
-- quantum-debugger version: [e.g., 0.6.0]
+- qscope version: [e.g., 0.6.0]
 - Installed via: [pip, source]
 
 ## Code Sample

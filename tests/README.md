@@ -1,6 +1,6 @@
-# Tests for Quantum Debugger
+# Tests for QScope
 
-This directory contains all tests for the quantum-debugger library.
+This directory contains all tests for the qscope library.
 
 ## Test Statistics
 
@@ -50,7 +50,7 @@ pytest tests/
 pytest tests/ -v
 
 # With coverage report
-pytest tests/ --cov=quantum_debugger --cov-report=html
+pytest tests/ --cov=qscope --cov-report=html
 ```
 
 ### By Feature (Weeks 1-9)
@@ -244,7 +244,7 @@ pip install amazon-braket-sdk   # AWS (optional)
 
 ```python
 import pytest
-from quantum_debugger.qml import QuantumNeuralNetwork
+from qscope.qml import QuantumNeuralNetwork
 
 class TestNewFeature:
     """Test new feature."""
@@ -294,7 +294,7 @@ pytest tests/ -n auto
 **AWS tests skipped:**
 ```bash
 # AWS Braket SDK is optional
-# Install with: pip install quantum-debugger[aws]
+# Install with: pip install qscope[aws]
 ```
 
 ## Coverage Report
@@ -302,7 +302,7 @@ pytest tests/ -n auto
 Generate HTML coverage report:
 
 ```bash
-pytest tests/ --cov=quantum_debugger --cov-report=html
+pytest tests/ --cov=qscope --cov-report=html
 open htmlcov/index.html  # Linux/Mac
 start htmlcov/index.html # Windows
 ```

@@ -4,8 +4,8 @@ Bell State Creation and Debugging Demo
 This example demonstrates step-by-step debugging of Bell state creation.
 """
 
-from quantum_debugger import QuantumCircuit, QuantumDebugger
-from quantum_debugger.visualization import StateVisualizer, BlochSphere
+from qscope import QuantumCircuit, QuantumDebugger
+from qscope.visualization import StateVisualizer, BlochSphere
 
 
 def main():

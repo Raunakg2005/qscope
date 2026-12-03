@@ -14,12 +14,12 @@ Parameterized quantum gates are the foundation of **Variational Quantum Algorith
 ## Installation
 
 ```bash
-pip install quantum-debugger
+pip install qscope
 ```
 
 Or for development:
 ```bash
-cd quantum-debugger
+cd qscope
 pip install -e .
 ```
 
@@ -30,7 +30,7 @@ pip install -e .
 ### Importing Gates
 
 ```python
-from quantum_debugger.qml import RXGate, RYGate, RZGate
+from qscope.qml import RXGate, RYGate, RZGate
 import numpy as np
 ```
 
@@ -189,7 +189,7 @@ rx_trainable.parameter -= learning_rate * gradient
 ```python
 def single_layer(params):
     """Single layer: RY rotations + entanglement"""
-    from quantum_debugger.circuit import QuantumCircuit
+    from qscope.circuit import QuantumCircuit
     
     circuit = QuantumCircuit(2)
     
@@ -331,7 +331,7 @@ rx_2pi = RXGate(0, 2*np.pi)
 ## Full Example
 
 ```python
-from quantum_debugger.qml import RXGate, RYGate, RZGate
+from qscope.qml import RXGate, RYGate, RZGate
 import numpy as np
 
 def example_variational_circuit():

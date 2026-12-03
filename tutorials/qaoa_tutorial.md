@@ -53,12 +53,12 @@ QAOA uses **p layers** of two types of operations:
 
 ---
 
-## Using QAOA in quantum-debugger
+## Using QAOA in qscope
 
 ### 1. Basic Setup
 
 ```python
-from quantum_debugger.qml import QAOA
+from qscope.qml import QAOA
 import numpy as np
 
 # Define graph as list of edges
@@ -93,7 +93,7 @@ result = qaoa.run(initial_params)
 ## Complete Example: Triangle Graph
 
 ```python
-from quantum_debugger.qml import QAOA
+from qscope.qml import QAOA
 import numpy as np
 
 # Triangle graph (3 nodes, 3 edges)
@@ -315,7 +315,7 @@ result = qaoa.run()
 
 ## Advanced: Custom Cost Functions
 
-While QAOA in `quantum-debugger` focuses on MaxCut, the principles extend to other problems:
+While QAOA in `qscope` focuses on MaxCut, the principles extend to other problems:
 
 **General form:**
 - Define cost Hamiltonian: H_C

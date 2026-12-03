@@ -11,13 +11,13 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import numpy as np
 import time
-from quantum_debugger.qml import (
+from qscope.qml import (
     VQE, QAOA,
     RXGate, RYGate, RZGate,
     h2_hamiltonian,
     hardware_efficient_ansatz
 )
-from quantum_debugger.qml.optimizers import Adam, GradientDescent, SPSA
+from qscope.qml.optimizers import Adam, GradientDescent, SPSA
 
 
 def benchmark_gates(iterations=10000):
