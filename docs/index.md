@@ -4,6 +4,8 @@
 
 Welcome to the documentation for QScope, a Python library for quantum circuit debugging, performance analysis, topological quantum error correction, tensor-network simulation, quantum machine learning, and modern quantum algorithms.
 
+**GitHub:** [github.com/Raunakg2005/qscope](https://github.com/Raunakg2005/qscope) &nbsp;·&nbsp; **PyPI:** [pypi.org/project/qscope](https://pypi.org/project/qscope/) &nbsp;·&nbsp; **Install:** `pip install qscope`
+
 ## What's New in v1.3.0
 
 Theme: **Topological QEC & Scalable Decoders** — fault-tolerant topological codes and minimum-weight decoding:
