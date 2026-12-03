@@ -31,7 +31,7 @@ def steane_color_code() -> CSSCode:
 
 def _rowspace(M):
     R, piv = gf2_rref(M)
-    return R[:len(piv)], piv
+    return R[: len(piv)], piv
 
 
 def is_self_dual_css(code: CSSCode) -> bool:
@@ -44,8 +44,9 @@ def is_self_dual_css(code: CSSCode) -> bool:
     Rz, pz = _rowspace(code.Hz)
     if len(px) != len(pz):
         return False
-    return all(_in_rowspace(r, Rz, pz) for r in code.Hx) and \
-        all(_in_rowspace(r, Rx, px) for r in code.Hz)
+    return all(_in_rowspace(r, Rz, pz) for r in code.Hx) and all(
+        _in_rowspace(r, Rx, px) for r in code.Hz
+    )
 
 
 def transversal_hadamard_valid(code: CSSCode) -> bool:

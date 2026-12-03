@@ -9,19 +9,30 @@ import numpy as np
 import pytest
 
 from quantum_debugger.algorithms.css_code import (
-    CSSCode, gf2_rank, gf2_nullspace, css_from_classical, hypergraph_product)
+    CSSCode,
+    gf2_rank,
+    gf2_nullspace,
+    css_from_classical,
+    hypergraph_product,
+)
 from quantum_debugger.algorithms.surface_code import (
-    repetition_check_matrix, hamming_check_matrix, planar_surface_code,
-    surface_code_parameters, corrects_all_errors_up_to)
+    repetition_check_matrix,
+    hamming_check_matrix,
+    planar_surface_code,
+    surface_code_parameters,
+    corrects_all_errors_up_to,
+)
 from quantum_debugger.algorithms.color_code import (
-    steane_color_code, is_self_dual_css, transversal_hadamard_valid,
-    transversal_cnot_valid)
+    steane_color_code,
+    is_self_dual_css,
+    transversal_hadamard_valid,
+    transversal_cnot_valid,
+)
 from quantum_debugger.algorithms.toric_code import ToricCode
 
-
-_STEANE_H = np.array([[0, 0, 0, 1, 1, 1, 1],
-                      [0, 1, 1, 0, 0, 1, 1],
-                      [1, 0, 1, 0, 1, 0, 1]])
+_STEANE_H = np.array(
+    [[0, 0, 0, 1, 1, 1, 1], [0, 1, 1, 0, 0, 1, 1], [1, 0, 1, 0, 1, 0, 1]]
+)
 
 
 class TestCSSCode:
@@ -43,7 +54,8 @@ class TestCSSCode:
     def test_min_weight_decoder(self):
         code = CSSCode(_STEANE_H, _STEANE_H)
         for q in range(7):
-            e = np.zeros(7, dtype=np.int8); e[q] = 1
+            e = np.zeros(7, dtype=np.int8)
+            e[q] = 1
             assert np.array_equal(code.decode_min_weight(e, 1), e)
 
     def test_css_condition_enforced(self):
@@ -59,7 +71,9 @@ class TestCSSCode:
 
 class TestHypergraphProduct:
     def test_orthogonality_generic(self):
-        code = hypergraph_product(repetition_check_matrix(2), repetition_check_matrix(3))
+        code = hypergraph_product(
+            repetition_check_matrix(2), repetition_check_matrix(3)
+        )
         assert code.all_commute()
 
     def test_surface_from_repetition(self):
@@ -100,8 +114,8 @@ class TestColorCode:
 
     def test_surface_not_self_dual(self):
         sc = planar_surface_code(3)
-        assert not is_self_dual_css(sc)          # no transversal Hadamard
-        assert transversal_cnot_valid(sc)        # but CSS => transversal CNOT
+        assert not is_self_dual_css(sc)  # no transversal Hadamard
+        assert transversal_cnot_valid(sc)  # but CSS => transversal CNOT
 
 
 class TestToricExtensions:
@@ -115,20 +129,21 @@ class TestToricExtensions:
         tc = ToricCode(3)
         lo = tc.logical_operators()
         star_x, star_z = tc.stars[0]
-        assert tc.logical_class(star_x, star_z) == "I"       # stabilizer
-        assert tc.logical_class(*lo["Z"]) == "Z"             # Zbar is logical Z
-        assert tc.logical_class(*lo["X"]) == "X"             # Xbar is logical X
+        assert tc.logical_class(star_x, star_z) == "I"  # stabilizer
+        assert tc.logical_class(*lo["Z"]) == "Z"  # Zbar is logical Z
+        assert tc.logical_class(*lo["X"]) == "X"  # Xbar is logical X
 
     def test_decode_class_success(self):
         tc = ToricCode(4)
         for q in range(tc.n):
-            z = np.zeros(tc.n, dtype=int); z[q] = 1
-            assert tc.decode_z_class(z) == "I"   # every weight-1 Z error corrected
+            z = np.zeros(tc.n, dtype=int)
+            z[q] = 1
+            assert tc.decode_z_class(z) == "I"  # every weight-1 Z error corrected
 
     def test_pure_logical_detected(self):
         tc = ToricCode(3)
         zbar = tc.logical_operators()["Z"][1]
-        assert tc.decode_z_class(zbar) == "Z"    # syndrome-free logical survives
+        assert tc.decode_z_class(zbar) == "Z"  # syndrome-free logical survives
 
 
 if __name__ == "__main__":

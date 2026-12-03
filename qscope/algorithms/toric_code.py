@@ -38,7 +38,7 @@ class ToricCode:
 
     def _build(self):
         L, n = self.L, self.n
-        self.stars = []       # (x_bits, z_bits) with z=0
+        self.stars = []  # (x_bits, z_bits) with z=0
         self.plaquettes = []  # (x_bits, z_bits) with x=0
         for i in range(L):
             for j in range(L):
@@ -136,7 +136,7 @@ class ToricCode:
             for k in range(1, len(remaining)):
                 b = remaining[k]
                 d = self._torus_distance(self._star_pos(a), self._star_pos(b))
-                recurse(remaining[1:k] + remaining[k + 1:], acc + [(a, b)], weight + d)
+                recurse(remaining[1:k] + remaining[k + 1 :], acc + [(a, b)], weight + d)
 
         recurse(list(defects), [], 0)
         return best["pairs"] or []
@@ -185,7 +185,9 @@ class ToricCode:
         ``Z``-stabilizer anticommutes with the error. Dual to :meth:`z_syndrome`.
         """
         x = np.asarray(x_error, dtype=int)
-        return [idx for idx, (_, z) in enumerate(self.plaquettes) if int(np.dot(z, x)) % 2]
+        return [
+            idx for idx, (_, z) in enumerate(self.plaquettes) if int(np.dot(z, x)) % 2
+        ]
 
     def _plaq_pos(self, idx):
         return (idx // self.L, idx % self.L)
@@ -202,7 +204,7 @@ class ToricCode:
             for k in range(1, len(remaining)):
                 b = remaining[k]
                 d = self._torus_distance(posf(a), posf(b))
-                recurse(remaining[1:k] + remaining[k + 1:], acc + [(a, b)], weight + d)
+                recurse(remaining[1:k] + remaining[k + 1 :], acc + [(a, b)], weight + d)
 
         recurse(list(defects), [], 0)
         return best["pairs"] or []
@@ -312,7 +314,7 @@ class ToricCode:
         :meth:`decode_z`.
         """
         result = self.decode_z(z_error)
-        residual_z = (np.asarray(z_error, dtype=int) ^ result["correction"])
+        residual_z = np.asarray(z_error, dtype=int) ^ result["correction"]
         return self.logical_class(np.zeros(self.n, dtype=int), residual_z)
 
 

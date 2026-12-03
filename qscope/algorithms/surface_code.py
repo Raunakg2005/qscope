@@ -40,7 +40,7 @@ def hamming_check_matrix(r: int) -> np.ndarray:
     nonzero ``r``-bit strings. ``r = 3`` gives the ``[7, 4, 3]`` Hamming code that seeds
     the Steane / color code.
     """
-    n = 2 ** r - 1
+    n = 2**r - 1
     cols = []
     for c in range(1, n + 1):
         cols.append([(c >> b) & 1 for b in range(r)])
@@ -73,9 +73,11 @@ def corrects_all_errors_up_to(code: CSSCode, weight: int) -> bool:
     definition of "distance ``d`` corrects ``(d-1)//2`` errors".
     """
     import itertools
+
     n = code.n
     xl, _ = code.logical_operators()
     from .css_code import gf2_rref, _in_rowspace
+
     stab_rref, stab_piv = gf2_rref(code.Hx)
     for w in range(weight + 1):
         for support in itertools.combinations(range(n), w):

@@ -66,7 +66,6 @@ class TestValidation:
         assert code.check_matrix().shape == (2 * L * L, 2 * code.n)
 
 
-
 class TestDecoder:
     @pytest.mark.parametrize("L", [3, 4, 5])
     def test_corrects_all_weight_one_errors(self, L):
@@ -108,8 +107,9 @@ class TestDecoder:
         code = ToricCode(3)
         _, zlog = code.logical_z
         r = code.decode_z(zlog)
-        assert r["syndrome"] == []          # no defects to see
-        assert r["logical_error"]           # but it is a logical flip
+        assert r["syndrome"] == []  # no defects to see
+        assert r["logical_error"]  # but it is a logical flip
+
 
 class TestXDecoder:
     @pytest.mark.parametrize("L", [3, 4, 5])
@@ -140,6 +140,7 @@ class TestXDecoder:
         assert r["syndrome"] == []
         assert r["logical_error"]
 
+
 class TestCombinedDecoder:
     @pytest.mark.parametrize("L", [3, 4])
     def test_all_single_qubit_pauli_errors(self, L):
@@ -161,12 +162,13 @@ class TestCombinedDecoder:
 
     def test_y_error_triggers_both(self):
         code = ToricCode(3)
-        x = np.zeros(code.n, dtype=int); x[0] = 1
-        z = np.zeros(code.n, dtype=int); z[0] = 1  # Y = X and Z on qubit 0
+        x = np.zeros(code.n, dtype=int)
+        x[0] = 1
+        z = np.zeros(code.n, dtype=int)
+        z[0] = 1  # Y = X and Z on qubit 0
         r = code.decode_pauli(x, z)
         assert len(r["x"]["syndrome"]) == 2 and len(r["z"]["syndrome"]) == 2
         assert r["success"]
-
 
 
 if __name__ == "__main__":

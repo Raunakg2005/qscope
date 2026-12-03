@@ -22,8 +22,8 @@ import itertools
 
 import numpy as np
 
-
 # --- GF(2) linear algebra ---------------------------------------------------
+
 
 def gf2_rref(M):
     """Row-reduced echelon form over GF(2); returns (rref, pivot_columns)."""
@@ -213,7 +213,9 @@ def css_from_classical(H) -> CSSCode:
     """
     H = np.asarray(H, dtype=np.int8) % 2
     if np.any((H @ H.T) % 2):
-        raise ValueError("H is not weakly self-dual (H H^T != 0), no self-dual CSS code")
+        raise ValueError(
+            "H is not weakly self-dual (H H^T != 0), no self-dual CSS code"
+        )
     return CSSCode(H, H)
 
 
@@ -233,8 +235,22 @@ def hypergraph_product(H1, H2) -> CSSCode:
     H2 = np.asarray(H2, dtype=np.int8) % 2
     m1, n1 = H1.shape
     m2, n2 = H2.shape
-    Hx = np.hstack([np.kron(H1, np.eye(n2, dtype=np.int8)),
-                    np.kron(np.eye(m1, dtype=np.int8), H2.T)]) % 2
-    Hz = np.hstack([np.kron(np.eye(n1, dtype=np.int8), H2),
-                    np.kron(H1.T, np.eye(m2, dtype=np.int8))]) % 2
+    Hx = (
+        np.hstack(
+            [
+                np.kron(H1, np.eye(n2, dtype=np.int8)),
+                np.kron(np.eye(m1, dtype=np.int8), H2.T),
+            ]
+        )
+        % 2
+    )
+    Hz = (
+        np.hstack(
+            [
+                np.kron(np.eye(n1, dtype=np.int8), H2),
+                np.kron(H1.T, np.eye(m2, dtype=np.int8)),
+            ]
+        )
+        % 2
+    )
     return CSSCode(Hx, Hz)
