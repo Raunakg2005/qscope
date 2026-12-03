@@ -4,7 +4,7 @@
 
 *(Formerly quantum-debugger — existing import quantum_debugger code continues to work via a compatibility shim.)*
 
-[![Documentation Status](https://readthedocs.org/projects/quantum-debugger/badge/?version=latest)](https://quantum-debugger.readthedocs.io/en/latest/?badge=latest)
+[![Documentation Status](https://readthedocs.org/projects/qscope/badge/?version=latest)](https://qscope.readthedocs.io/en/latest/?badge=latest)
 [![PyPI version](https://badge.fury.io/py/qscope.svg)](https://pypi.org/project/qscope/)
 [![Tests](https://img.shields.io/badge/tests-2517%20passing-brightgreen)](tests/README.md)
 [![CI](https://github.com/Raunakg2005/qscope/workflows/Tests/badge.svg)](https://github.com/Raunakg2005/qscope/actions)
@@ -135,7 +135,7 @@ Theme: **Hardware Realism & Error Mitigation** — the NISQ capstone that comple
 - **Clifford Data Regression (CDR)** (`cdr_mitigate`, `fit_cdr_model`) — learn the noise correction from classically simulable near-Clifford training circuits.
 - **Dynamical Decoupling** (`cpmg_sequence`, `xy4_sequence`, `udd_sequence`, `switching_function_moments`, `dd_coherence`) — CPMG, XY4 and Uhrig pulse sequences with a filter-function coherence model.
 
-See [Error mitigation II](https://github.com/Raunakg2005/qscope/blob/main/docs/error_mitigation_advanced_guide.md), the [Quantum Algorithms Guide](https://github.com/Raunakg2005/qscope/blob/main/docs/quantum_algorithms_guide.md#readout-error-mitigation), the [Online Documentation](https://quantum-debugger.readthedocs.io/en/latest/), and the [CHANGELOG](https://github.com/Raunakg2005/qscope/blob/main/CHANGELOG.md).
+See [Error mitigation II](https://github.com/Raunakg2005/qscope/blob/main/docs/error_mitigation_advanced_guide.md), the [Quantum Algorithms Guide](https://github.com/Raunakg2005/qscope/blob/main/docs/quantum_algorithms_guide.md#readout-error-mitigation), the [Online Documentation](https://qscope.readthedocs.io/en/latest/), and the [CHANGELOG](https://github.com/Raunakg2005/qscope/blob/main/CHANGELOG.md).
 
 ## What's New in v1.1.0
 
@@ -151,7 +151,7 @@ Theme: **Quantum Singular Value Transformation (QSVT) & Modern Algorithm Primiti
 - **Kernel Polynomial Method (KPM) & Spectral Estimation** (`spectral_moments`, `density_of_states_kpm`, `eigenvalue_count_in_interval`, `trace_of_function`) — Jackson-damped Chebyshev moment estimation of density of states and eigenvalue counting without full diagonalization.
 - **Amplitude Amplification as QSVT** (`amplitude_amplification_qsvt`) — generalized Grover search unified under odd Chebyshev polynomials.
 
-See the [QSVT Guide](docs/qsvt_guide.md), [Online Documentation](https://quantum-debugger.readthedocs.io/en/latest/), and [CHANGELOG.md](CHANGELOG.md).
+See the [QSVT Guide](docs/qsvt_guide.md), [Online Documentation](https://qscope.readthedocs.io/en/latest/), and [CHANGELOG.md](CHANGELOG.md).
 
 ## What's New in v1.0.0
 
@@ -414,7 +414,7 @@ pip install qscope[dev]
 
 ## Documentation
 
-**Full Documentation & API Reference:** [https://quantum-debugger.readthedocs.io/en/latest/](https://quantum-debugger.readthedocs.io/en/latest/)
+**Full Documentation & API Reference:** [https://qscope.readthedocs.io/en/latest/](https://qscope.readthedocs.io/en/latest/)
 
 **Key Guides:**
 - [QSVT & Modern Primitives Guide](docs/qsvt_guide.md) - Quantum Signal Processing, block encoding, LCU, Hamiltonian simulation, and linear systems
@@ -489,7 +489,7 @@ If you use qscope in your research, please cite:
 
 ## Links
 
-**Documentation (ReadTheDocs):** https://quantum-debugger.readthedocs.io/en/latest/  
+**Documentation (ReadTheDocs):** https://qscope.readthedocs.io/en/latest/  
 **PyPI:** https://pypi.org/project/qscope/  
 **GitHub:** https://github.com/Raunakg2005/qscope  
 **Issues:** https://github.com/Raunakg2005/qscope/issues  

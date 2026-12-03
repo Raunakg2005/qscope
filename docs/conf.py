@@ -35,6 +35,13 @@ exclude_patterns = ['_build', 'Thumbs.db', '.DS_Store']
 html_theme = 'sphinx_rtd_theme'
 # No custom static assets yet; keep empty to avoid a missing-path warning.
 html_static_path = []
+html_context = {
+    'display_github': True,
+    'github_user': 'Raunakg2005',
+    'github_repo': 'qscope',
+    'github_version': 'main',
+    'conf_py_path': '/docs/',
+}
 
 # -- Extension configuration -------------------------------------------------
 intersphinx_mapping = {
