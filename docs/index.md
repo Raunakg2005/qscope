@@ -1,8 +1,16 @@
 # QScope Documentation
 
-**Version 1.2.0** - Interactive quantum circuit debugger with Error Mitigation, Quantum Singular Value Transformation (QSVT), Tensor Networks, and Quantum Machine Learning
+**Version 1.3.0** - Python quantum circuit debugger, multi-engine simulator, Topological QEC, NISQ Error Mitigation, QSVT, Tensor Networks, and Quantum Machine Learning
 
-Welcome to the documentation for QScope, a Python library for quantum circuit debugging, performance analysis, quantum machine learning, tensor-network simulation, and modern quantum algorithms.
+Welcome to the documentation for QScope, a Python library for quantum circuit debugging, performance analysis, topological quantum error correction, tensor-network simulation, quantum machine learning, and modern quantum algorithms.
+
+## What's New in v1.3.0
+
+Theme: **Topological QEC & Scalable Decoders** — fault-tolerant topological codes and minimum-weight decoding:
+
+- **Toric Code & MWPM Decoder** (`toric_code.py`) — 2 logical qubits on an `L × L` torus with syndrome extraction, X/Z decoders, and Minimum-Weight Perfect Matching (MWPM).
+- **Surface Code & Color Code** (`surface_code.py`, `color_code.py`) — planar surface codes and topological color codes with logical operators.
+- **CSS & Hypergraph Product Codes** (`css_code.py`) — general CSS code construction, hypergraph product codes, and combined CSS single-qubit Pauli decoder.
 
 ## What's New in v1.2.0
 
