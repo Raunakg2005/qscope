@@ -5,6 +5,102 @@ All notable changes to QuantumDebugger will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased] (1.3.0.dev)
+
+Theme: topological codes & scalable QEC — beyond the original roadmap. The surface /
+toric code family on the stabilizer engine: lattice stabilizers, logical operators,
+syndrome extraction, and decoding, verified against the code's known properties.
+
+### Added
+- **General CSS code constructor** (`algorithms.CSSCode`) — a code from any pair of
+  classical checks `Hx, Hz` with `Hx Hz^T = 0`; computes `all_commute`, the parameters
+  `k = n - rank(Hx) - rank(Hz)`, and validates the CSS condition. Verified on the Steane
+  `[[7,1,3]]` and `[[4,2,2]]` codes.
+- **GF(2) linear algebra** (`algorithms.gf2_rank`, `gf2_nullspace`, `gf2_rref`) — binary
+  row reduction, rank, and null-space bases — the engine under every stabilizer-code
+  computation; verified `M v = 0` for null-space vectors.
+- **CSS logical operators** (`CSSCode.logical_operators`) — representative `Xbar`/`Zbar`
+  from the GF(2) kernels modulo the stabilizer row space; verified to anticommute in
+  pairs and commute with all stabilizers.
+- **CSS code distance** (`CSSCode.distance`) — the minimum weight of a nontrivial logical
+  operator by exhaustive kernel search; verified `d = 3` for Steane, `d = 2` for
+  `[[4,2,2]]`.
+- **CSS syndromes** (`CSSCode.x_syndrome`, `z_syndrome`) — X errors detected by the
+  Z-checks and vice versa, splitting decoding into two classical problems.
+- **Minimum-weight CSS decoder** (`CSSCode.decode_min_weight`) — the lowest-weight error
+  matching a syndrome within a search radius (optimal within it); verified to correct
+  every error up to `(d-1)//2`.
+- **CSS syndrome lookup table** (`CSSCode.decode_lookup`) — the full minimum-weight
+  syndrome→correction table for small codes, the reference optimal decoder.
+- **Self-dual CSS from a classical code** (`algorithms.css_from_classical`) — builds
+  `Hx = Hz = H` from a weakly self-dual `H` (`H H^T = 0`); the family with a transversal
+  Hadamard (Steane / color codes), verified to reproduce Steane.
+- **Hypergraph-product codes** (`algorithms.hypergraph_product`) — the Tillich-Zemor
+  construction turning any two classical codes into a quantum LDPC code, CSS by
+  construction; verified `Hx Hz^T = 0` and used to build the surface code.
+- **Repetition & Hamming check matrices** (`algorithms.repetition_check_matrix`,
+  `hamming_check_matrix`) — the classical seeds of the surface (repetition) and color
+  (Hamming) codes.
+- **Planar surface code** (`algorithms.planar_surface_code`) — the distance-`d`
+  `[[d^2+(d-1)^2, 1, d]]` code as the hypergraph product of two repetition codes;
+  verified to have exactly the advertised parameters (`[[13,1,3]]`, `[[41,1,5]]`) and CSS
+  commutation.
+- **Surface-code parameters** (`algorithms.surface_code_parameters`) — the closed-form
+  `[[n, k, d]]` of the distance-`d` planar code.
+- **Weight-`t` correction proof** (`algorithms.corrects_all_errors_up_to`) — exhaustively
+  verifies a code's minimum-weight decoder returns every error up to a given weight to
+  the code space with no residual logical — the operational meaning of the distance.
+- **Steane color code** (`algorithms.steane_color_code`) — the `[[7,1,3]]` code as the
+  smallest 2D (triangular) color code, a self-dual CSS code.
+- **Self-duality test** (`algorithms.is_self_dual_css`) — checks `rowspace(Hx) =
+  rowspace(Hz)`, the exact condition for a transversal Hadamard; verified true for the
+  color code and false for the surface code.
+- **Transversal Hadamard verification** (`algorithms.transversal_hadamard_valid`) —
+  confirms `H^{⊗n}` preserves the stabilizer group and exchanges `Xbar <-> Zbar` on a
+  self-dual code — the color code's headline advantage.
+- **Transversal CNOT verification** (`algorithms.transversal_cnot_valid`) — confirms the
+  transversal CNOT between two blocks preserves the joint stabilizer group (true for
+  every CSS code), checked via GF(2) row-space membership.
+- **Toric code parameters** (`ToricCode.code_parameters`) — the `[[2L^2, 2, L]]`
+  parameters of the `L x L` toric code; verified for `L = 3, 4, 5`.
+- **Toric logical operators** (`ToricCode.logical_operators`) — the tracked
+  non-contractible `Xbar`/`Zbar` loop pair, commuting with the stabilizers and
+  anticommuting with each other.
+- **Logical-error classification** (`ToricCode.logical_class`) — classifies a syndrome-free
+  residual as `I / X / Y / Z` from its symplectic overlap with the logical operators;
+  verified that a stabilizer maps to `I` and each logical to its own class.
+- **Class-aware decoding** (`ToricCode.decode_z_class`) — decodes a `Z` error and reports
+  the logical class of the residual — the direct test of decoder *success* (`I`) versus a
+  logical fault; verified that every weight-1 error decodes to `I` and a pure logical
+  loop is detected as a fault.
+- **Combined CSS decoder** (`ToricCode.decode_pauli`) — decode a general Pauli error
+  (its `X` and `Z` parts, a `Y` setting both) by running the independent `X` and `Z`
+  decoders, as the CSS structure allows. Verified to correct every single-qubit
+  Pauli error (X, Y, Z on any qubit) for L = 3, 4 (54/54, 96/96), with a `Y` error
+  correctly triggering both the star and plaquette syndromes.
+- **Toric-code X-error decoder** (`ToricCode.x_syndrome`, `decode_x`) — the dual of
+  the Z decoder: `X` errors light up plaquette (face) defects, matched on the dual
+  lattice, with logical `X` flips detected against the logical `Z` loop. Verified to
+  correct every weight-1 `X` error for L = 3, 4, 5, with a whole star (X-stabilizer)
+  giving no syndrome and a logical loop correctly flagged — completing correction for
+  both error types.
+- **Toric-code decoder** (`ToricCode.z_syndrome`, `decode_z`) — the practical heart of
+  surface-code QEC: a `Z`-error lights up the star defects at its string endpoints
+  (always an even number); the decoder pairs them by exact minimum-weight perfect
+  matching on the torus and applies the shortest-path recovery, then checks whether
+  error + correction is a harmless stabilizer or a logical flip. Verified: **every**
+  weight-1 error is corrected for L = 3, 4, 5 (18/18, 32/32, 50/50), a stabilizer
+  (whole plaquette) triggers no syndrome, and a full logical loop is correctly flagged
+  as an uncorrectable logical error with a trivial syndrome.
+- **Toric code** (`algorithms.ToricCode`) — Kitaev's topological code on an `L x L`
+  periodic lattice (`2L^2` edge qubits): local star (`X`) and plaquette (`Z`)
+  stabilizers, built from the binary symplectic check matrix. Verified against the
+  code's defining properties for L = 2, 3, 4: every stabilizer commutes, the two
+  product constraints reduce the rank to `2L^2 - 2` so the code always encodes exactly
+  **2 logical qubits**, the logical operators (non-contractible loops) commute with all
+  stabilizers but anticommute with each other, and the code distance equals `L` — the
+  foundation of surface-code fault tolerance.
+
 ## [1.2.0]
 
 Theme: hardware realism & error mitigation — the NISQ capstone that completes the
@@ -283,7 +379,7 @@ Theme: documentation and metadata refresh.
 ## [1.0.0]
 
 Theme: scale & tensor networks — breaking the exponential state-vector wall. The
-headline is a full **matrix product state** engine (`quantum_debugger.mps.MPS`):
+headline is a full **matrix product state** engine (`qscope.mps.MPS`):
 construction from a state vector or a `QuantumCircuit`, exact single-qubit and
 SVD-truncated two-qubit gates (nearest-neighbour and long-range via SWAP networks),
 and a complete `O(n·chi^2)` readout toolkit — expectation values, arbitrary
@@ -335,7 +431,7 @@ tensor-network capability earns.)
   `MPS.entanglement_spectrum`) — a qubit's reduced density matrix from its Pauli
   expectations (scalable, matching the dense partial trace) and the full Schmidt
   spectrum across any bond (a Bell cut giving `[0.707, 0.707]`, squares summing to 1).
-- **Matrix Product Operators** (`quantum_debugger.mpo`: `tfim_mpo`, `mpo_expectation`,
+- **Matrix Product Operators** (`qscope.mpo`: `tfim_mpo`, `mpo_expectation`,
   `mpo_to_matrix`) — the operator analogue of an MPS: a Hamiltonian as a chain of
   rank-4 tensors (the TFIM needs only bond dimension 3), so `<psi|H|psi>` on a large
   MPS costs `O(n·chi^2·D^2)` with no dense operator. Verified: the MPO contracts to the
@@ -418,7 +514,7 @@ tensor-network capability earns.)
   quench beyond the dense simulator's reach, keeps the bond capped at `max_bond`, and
   reproduces the physics — a vanishing field freezes the magnetization (`|0...0>` is an
   eigenstate) while a transverse field tilts the spins.
-- **Matrix Product State simulator** (`quantum_debugger.mps.MPS`) — the 1.0 flagship:
+- **Matrix Product State simulator** (`qscope.mps.MPS`) — the 1.0 flagship:
   a tensor-network engine that breaks the exponential state-vector wall for
   low-entanglement states. Represents an n-qubit state as a chain of rank-3 tensors
   with bond dimension `chi` (`O(n·chi^2)` memory instead of `2^n`), applies
@@ -982,7 +1078,7 @@ verified against a closed form or an independent computation.
   H/S/CNOT Clifford circuit (default depth `10n`) and get back the sim; useful for
   randomized benchmarking, testing, and random stabilizer states. Scales to hundreds
   of qubits instantly.
-- **Density-matrix simulator** (`quantum_debugger.density_matrix.DensityMatrix`) — an
+- **Density-matrix simulator** (`qscope.density_matrix.DensityMatrix`) — an
   open-quantum-systems engine tracking the full `rho`: apply unitary gates and Kraus
   noise channels, take partial traces, and read out purity, populations, expectation
   values, and Uhlmann state fidelity. Ships standard channels (`bit_flip`,
@@ -1102,7 +1198,7 @@ against known outcomes; the `algorithms` package is at ~99% line coverage.
   fit. Recovers `p ≈ 1 - lambda` and average error `≈ lambda/2`; zero noise gives
   survival 1.0, confirming the Clifford-inverse logic. Enumerates the full
   24-element single-qubit Clifford group.
-- **Clifford / stabilizer simulator** (`quantum_debugger.stabilizer.StabilizerSimulator`)
+- **Clifford / stabilizer simulator** (`qscope.stabilizer.StabilizerSimulator`)
   — a second simulation engine using the Aaronson-Gottesman CHP tableau
   (`O(n)`/gate, `O(n^2)`/measurement) instead of a `2^n` state vector. Supports
   H/S/X/Y/Z/CNOT/CZ + computational-basis measurement with correct random and
@@ -1145,7 +1241,7 @@ against known outcomes; the `algorithms` package is at ~99% line coverage.
   a small Hermitian `A` via QPE + eigenvalue-inversion rotation + inverse QPE +
   post-selection; the solution state matches the classical `A^{-1} b` with
   fidelity ~1.0.
-- **Quantum State Tomography** (`quantum_debugger.tomography.state_tomography`) —
+- **Quantum State Tomography** (`qscope.tomography.state_tomography`) —
   reconstructs a <=3-qubit density matrix from simulated Pauli measurements
   (fidelity ~1.0 to the true state).
 - **Amplitude Amplification** (`algorithms.amplitude_amplification`) — generalizes
@@ -1172,7 +1268,7 @@ against known outcomes; the `algorithms` package is at ~99% line coverage.
   cycle; spreads ballistically (std ~ steps) vs a classical walk's sqrt(steps).
 - **Quantum counting** (`algorithms.quantum_counting`) — estimates the number of
   marked states via QPE on the Grover iterate.
-- **Quantum algorithms library** (`quantum_debugger.algorithms`) — textbook
+- **Quantum algorithms library** (`qscope.algorithms`) — textbook
   algorithms as first-class, tested functions: **QFT / inverse QFT** (matches the
   analytic DFT), **Grover search** (finds marked states at ~94% in the optimal
   number of iterations), **Quantum Phase Estimation** (exact phase readout),
@@ -1231,7 +1327,7 @@ breaking API changes.
 ### Fixed
 - **Import robustness**: a broken or version-incompatible optional dependency
   (e.g. PennyLane against a mismatched JAX) no longer crashes
-  `import quantum_debugger`. Optional-integration guards now degrade gracefully
+  `import qscope`. Optional-integration guards now degrade gracefully
   to `<FRAMEWORK>_AVAILABLE = False` instead of only catching `ImportError`.
 - **QNN training**: `QuantumNeuralNetwork.fit` now uses the compiled optimizer
   (Adam / SGD) instead of a hardcoded `params -= 0.01 * gradient` that ignored

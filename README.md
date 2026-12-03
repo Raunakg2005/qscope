@@ -19,7 +19,7 @@
 | **Simulation Engines** | State-vector (O(2^n), optional CuPy GPU), Matrix Product States (MPS for 100+ qubit area-law systems), Clifford/Stabilizer tableau, and DensityMatrix open systems (Kraus + Lindblad) |
 | **Circuit Debugging** | Gate-by-gate stepping, breakpoints, state/amplitude inspection, Bloch sphere & state-vector plots, circuit profiling |
 | **NISQ Error Mitigation** | Zero-Noise Extrapolation (ZNE), unitary folding, readout mitigation, Probabilistic Error Cancellation (PEC), Virtual Distillation, Pauli Twirling, CDR, Dynamical Decoupling |
-| **Quantum Algorithms** | QSVT, QSP, LCU, block encoding, QFT/Shor/Grover, VQE, QAOA, QEC codes, quantum chemistry & many-body dynamics |
+| **Quantum Algorithms** | QSVT, QSP, LCU, block encoding, QFT/Shor/Grover, VQE, QAOA, Topological QEC (Toric, Surface, Color, CSS + MWPM), QEC codes, quantum chemistry & many-body dynamics |
 | **QML & Integrations** | Hybrid PyTorch/TensorFlow layers, QSVM kernels, AutoML (uto_qnn), and bridges for Qiskit, PennyLane, Cirq, IBM Quantum, and AWS Braket |
 
 ## Quick Start
@@ -112,6 +112,14 @@ predictions = qnn.predict(X_test)
 - **Ansatz Library** - 8 pre-built quantum circuit templates
 - **Example Notebooks** - 5 comprehensive Jupyter tutorials
 
+
+## What's New in v1.3.0
+
+Theme: **Topological QEC & Scalable Decoders** — fault-tolerant topological codes and minimum-weight decoding:
+
+- **Toric Code & MWPM Decoder** (`toric_code.py`) — 2 logical qubits on an `L × L` torus with syndrome extraction, X/Z decoders, and Minimum-Weight Perfect Matching (MWPM).
+- **Surface Code & Color Code** (`surface_code.py`, `color_code.py`) — planar surface codes and topological color codes with logical operators.
+- **CSS & Hypergraph Product Codes** (`css_code.py`) — general CSS code construction, hypergraph product codes, and combined CSS single-qubit Pauli decoder.
 
 ## What's New in v1.2.0
 
@@ -488,5 +496,5 @@ If you use qscope in your research, please cite:
 
 ---
 
-**Version:** 1.2.0 (latest) · 1.1.0, 1.0.1, 1.0.0, 0.9.1 (previous)  
+**Version:** 1.3.0 (latest) · 1.2.0 · 1.1.0, 1.0.1, 1.0.0, 0.9.1 (previous)  
 **Last Updated:** November 2026

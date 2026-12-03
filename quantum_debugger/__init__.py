@@ -55,4 +55,13 @@ if not any(isinstance(f, _QScopeAliasFinder) for f in sys.meta_path):
     sys.meta_path.insert(0, _QScopeAliasFinder())
 
 _qscope = importlib.import_module("qscope")
-sys.modules[__name__] = _qscope
+__all__ = getattr(_qscope, "__all__", [])
+__version__ = _qscope.__version__
+
+
+def __getattr__(name: str):
+    return getattr(_qscope, name)
+
+
+def __dir__():
+    return dir(_qscope)
