@@ -50,7 +50,7 @@ setup(
     ],
     extras_require={
         # Framework integrations
-        "qiskit": ["qiskit>=1.0.0"],
+        "qiskit": ["qiskit>=2.0,<3"],
         "pennylane": ["pennylane>=0.30.0"],
         "cirq": ["cirq>=1.0.0"],
         "tensorflow": ["tensorflow>=2.10.0"],
@@ -62,7 +62,7 @@ setup(
         
         # All frameworks
         "all": [
-            "qiskit>=1.0.0",
+            "qiskit>=2.0,<3",
             "pennylane>=0.30.0",
             "cirq>=1.0.0",
             "tensorflow>=2.10.0",
