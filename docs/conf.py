@@ -16,7 +16,7 @@ author = 'Raunak Kumar Gupta'
 try:
     from qscope import __version__ as release
 except Exception:
-    release = '1.2.0'
+    release = '1.3.0'
 version = release
 
 # -- General configuration ---------------------------------------------------
@@ -26,13 +26,18 @@ extensions = [
     'sphinx.ext.viewcode',
     'sphinx.ext.intersphinx',
     'myst_parser',
+    'qiskit_sphinx_theme',
 ]
 
 templates_path = ['_templates']
 exclude_patterns = ['_build', 'Thumbs.db', '.DS_Store']
 
 # -- Options for HTML output -------------------------------------------------
-html_theme = 'sphinx_rtd_theme'
+html_theme = 'qiskit-ecosystem'
+html_title = f'{project} {release}'
+html_theme_options = {
+    'sidebar_qiskit_ecosystem_member': True,
+}
 # No custom static assets yet; keep empty to avoid a missing-path warning.
 html_static_path = []
 

@@ -4,6 +4,7 @@
 
 *(Formerly quantum-debugger — existing import quantum_debugger code continues to work via a compatibility shim.)*
 
+[![Qiskit Ecosystem](https://qisk.it/e-221fc4a6)](https://qisk.it/e)
 [![Documentation Status](https://readthedocs.org/projects/qscope/badge/?version=latest)](https://qscope.readthedocs.io/en/latest/?badge=latest)
 [![PyPI version](https://badge.fury.io/py/qscope.svg)](https://pypi.org/project/qscope/)
 [![Tests](https://img.shields.io/badge/tests-2517%20passing-brightgreen)](tests/README.md)
@@ -489,6 +490,7 @@ If you use qscope in your research, please cite:
 
 ## Links
 
+**Qiskit Ecosystem:** https://qiskit.github.io/ecosystem/p/221fc4a6/  
 **Documentation (ReadTheDocs):** https://qscope.readthedocs.io/en/latest/  
 **PyPI:** https://pypi.org/project/qscope/  
 **GitHub:** https://github.com/Raunakg2005/qscope  
