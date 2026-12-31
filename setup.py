@@ -81,7 +81,7 @@ setup(
             "mypy>=0.990",
         ],
     },
-    keywords="qscope quantum computing debugging profiling quantum-circuit visualization qml vqe qaoa machine-learning error-mitigation zne qsvt tensor-networks quantum-chemistry",
+    keywords="qscope quantum computing debugging profiling quantum-circuit visualization qml vqe qaoa machine-learning error-mitigation zne qsvt tensor-networks quantum-chemistry quantum-information",
     project_urls={
         "Bug Reports": "https://github.com/Raunakg2005/qscope/issues",
         "Source": "https://github.com/Raunakg2005/qscope",

@@ -114,6 +114,19 @@ predictions = qnn.predict(X_test)
 - **Example Notebooks** - 5 comprehensive Jupyter tutorials
 
 
+## What's New in v1.5.0
+
+Theme: **Quantum Information & Resource Theories** — quantitative state distinguishability, entropies, coherence, entanglement measures, majorization/LOCC convertibility, and entanglement witnesses:
+
+- **Quantum State Distances & Fidelity** (`quantum_distances.py`) — trace distance, Uhlmann fidelity, Bures distance & angle, Hilbert-Schmidt distance, Fuchs-van de Graaf bounds, and quantum relative entropy.
+- **Quantum Entropies & Correlations** (`quantum_entropies.py`) — von Neumann, Rényi, Tsallis, conditional entropy, quantum mutual information, and pure-state entanglement entropy.
+- **Resource Theory of Coherence** (`coherence.py`) — `l1_coherence`, relative entropy of coherence, robustness of coherence, dephasing, and incoherence test.
+- **Entanglement Measures** (`entanglement_measures.py`) — Wootters concurrence, entanglement of formation, tangle, and Schmidt coefficients & rank.
+- **Majorization & LOCC Convertibility** (`majorization.py`) — majorization partial order, Nielsen's theorem (`nielsen_convertible`), and Schur-concavity entropy bounds.
+- **Entanglement Witnesses & Realignment** (`entanglement_witness.py`) — witness expectation, Bell witness, and CCNR/realignment criterion.
+
+See the [Quantum Information & Resource Theories Guide](docs/quantum_information_theory_guide.md), the [Online Documentation](https://qscope.readthedocs.io/en/latest/), and [CHANGELOG.md](CHANGELOG.md).
+
 ## What's New in v1.4.0
 
 Theme: **Quantum Chemistry & Electronic Structure** — fermion-to-qubit mappings, second-quantized molecular Hamiltonians, particle-conserving ansätze, RDMs, Z2 qubit tapering, measurement grouping, and excited-state solvers:
@@ -512,5 +525,5 @@ If you use qscope in your research, please cite:
 
 ---
 
-**Version:** 1.4.0 (latest) · 1.3.0 · 1.2.0 · 1.1.0, 1.0.1, 1.0.0, 0.9.1 (previous)  
+**Version:** 1.5.0 (latest) · 1.4.0 · 1.3.0 · 1.2.0 · 1.1.0, 1.0.1, 1.0.0, 0.9.1 (previous)  
 **Last Updated:** December 2026

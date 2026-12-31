@@ -1,10 +1,23 @@
 # QScope Documentation
 
-**Version 1.4.0** - Python quantum circuit debugger, multi-engine simulator, Quantum Chemistry, Topological QEC, NISQ Error Mitigation, QSVT, Tensor Networks, and Quantum Machine Learning
+**Version 1.5.0** - Python quantum circuit debugger, multi-engine simulator, Quantum Information, Quantum Chemistry, Topological QEC, NISQ Error Mitigation, QSVT, Tensor Networks, and Quantum Machine Learning
 
 Welcome to the documentation for QScope, a Python library for quantum circuit debugging, performance analysis, topological quantum error correction, tensor-network simulation, quantum machine learning, and modern quantum algorithms.
 
 **GitHub:** [github.com/Raunakg2005/qscope](https://github.com/Raunakg2005/qscope) &nbsp;·&nbsp; **PyPI:** [pypi.org/project/qscope](https://pypi.org/project/qscope/) &nbsp;·&nbsp; **Qiskit Ecosystem:** [qiskit.github.io/ecosystem](https://qiskit.github.io/ecosystem/p/221fc4a6/) &nbsp;·&nbsp; **Install:** `pip install qscope`
+
+## What's New in v1.5.0
+
+Theme: **Quantum Information & Resource Theories** — quantitative state distinguishability, entropy families, coherence, entanglement measures, majorization/LOCC convertibility, and entanglement witnesses, each verified against closed forms and Bell/Werner/product reference states:
+
+- **Quantum State Distances & Fidelity** (`quantum_distances.py`) — trace distance, Uhlmann fidelity, Bures distance & angle, Hilbert-Schmidt distance, Fuchs-van de Graaf bounds, and quantum relative entropy.
+- **Quantum Entropies & Correlations** (`quantum_entropies.py`) — von Neumann, Rényi, Tsallis, conditional entropy, quantum mutual information, and pure-state entanglement entropy.
+- **Resource Theory of Coherence** (`coherence.py`) — `l1_coherence`, relative entropy of coherence, robustness of coherence, dephasing, and incoherence test.
+- **Entanglement Measures** (`entanglement_measures.py`) — Wootters concurrence, entanglement of formation, tangle, and Schmidt coefficients & rank.
+- **Majorization & LOCC Convertibility** (`majorization.py`) — majorization partial order, Nielsen's theorem (`nielsen_convertible`), and Schur-concavity entropy bounds.
+- **Entanglement Witnesses & Realignment** (`entanglement_witness.py`) — witness expectation, Bell witness, and CCNR/realignment criterion (`realign`, `realignment_norm`, `realignment_criterion`).
+
+See the [Quantum Information & Resource Theories Guide](quantum_information_theory_guide) and the [CHANGELOG](https://github.com/Raunakg2005/qscope/blob/main/CHANGELOG.md).
 
 ## What's New in v1.4.0
 
@@ -194,6 +207,7 @@ examples
 algorithms_overview
 quantum_algorithms_guide
 quantum_chemistry_guide
+quantum_information_theory_guide
 qsvt_guide
 advanced_qml_guide
 quantum_rl_guide

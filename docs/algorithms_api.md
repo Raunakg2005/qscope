@@ -547,6 +547,66 @@ Each function's docstring states what it computes and what it is verified agains
 
 ## Quantum information & resource theories
 
+### `quantum_distances`
+
+```{eval-rst}
+.. automodule:: qscope.algorithms.quantum_distances
+   :members:
+   :undoc-members:
+   :show-inheritance:
+   :no-index:
+```
+
+### `quantum_entropies`
+
+```{eval-rst}
+.. automodule:: qscope.algorithms.quantum_entropies
+   :members:
+   :undoc-members:
+   :show-inheritance:
+   :no-index:
+```
+
+### `coherence`
+
+```{eval-rst}
+.. automodule:: qscope.algorithms.coherence
+   :members:
+   :undoc-members:
+   :show-inheritance:
+   :no-index:
+```
+
+### `entanglement_measures`
+
+```{eval-rst}
+.. automodule:: qscope.algorithms.entanglement_measures
+   :members:
+   :undoc-members:
+   :show-inheritance:
+   :no-index:
+```
+
+### `majorization`
+
+```{eval-rst}
+.. automodule:: qscope.algorithms.majorization
+   :members:
+   :undoc-members:
+   :show-inheritance:
+   :no-index:
+```
+
+### `entanglement_witness`
+
+```{eval-rst}
+.. automodule:: qscope.algorithms.entanglement_witness
+   :members:
+   :undoc-members:
+   :show-inheritance:
+   :no-index:
+```
+
 ### `holevo`
 
 ```{eval-rst}
