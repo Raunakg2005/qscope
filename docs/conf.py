@@ -16,7 +16,7 @@ author = 'Raunak Kumar Gupta'
 try:
     from qscope import __version__ as release
 except Exception:
-    release = '1.3.0'
+    release = '1.4.0'
 version = release
 
 # -- General configuration ---------------------------------------------------

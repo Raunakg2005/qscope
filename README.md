@@ -114,6 +114,20 @@ predictions = qnn.predict(X_test)
 - **Example Notebooks** - 5 comprehensive Jupyter tutorials
 
 
+## What's New in v1.4.0
+
+Theme: **Quantum Chemistry & Electronic Structure** — fermion-to-qubit mappings, second-quantized molecular Hamiltonians, particle-conserving ansätze, RDMs, Z2 qubit tapering, measurement grouping, and excited-state solvers:
+
+- **Fermion-to-Qubit Mappings** (`fermion_mappings.py`) — Jordan-Wigner, Parity, and Bravyi-Kitaev encodings, general GF(2) encodings, CAR verification, and Pauli weight metrics.
+- **Molecular Hamiltonians, HF & FCI** (`molecular_hamiltonian.py`) — second-quantized molecular Hamiltonians, `fci_energy`, `hartree_fock_energy`, and `hubbard_dimer_hamiltonian`.
+- **Particle-Conserving Ansätze** (`chemistry_ansatze.py`) — Hartree-Fock reference state, Givens rotations, UCCSD, and unitarity/particle-number symmetry checks.
+- **Reduced Density Matrices** (`rdm.py`) — 1-RDM, 2-RDM, energy reconstruction from RDMs, and natural-orbital occupations.
+- **Z2 Qubit Tapering** (`qubit_tapering.py`) — GF(2) symmetry discovery, sector projection, and spectrum-preserving tapering.
+- **Measurement Grouping & Pauli Decomposition** (`measurement_grouping.py`, `pauli_hamiltonian.py`) — QWC and general commuting partitions with shot-reduction reporting.
+- **Excited-State Solvers** (`excited_states.py`) — folded-spectrum targeting, Rayleigh-Ritz subspace energies, SSVQE cost, and variational deflation.
+
+See the [Quantum Chemistry Guide](docs/quantum_chemistry_guide.md), the [Online Documentation](https://qscope.readthedocs.io/en/latest/), and [CHANGELOG.md](CHANGELOG.md).
+
 ## What's New in v1.3.0
 
 Theme: **Topological QEC & Scalable Decoders** — fault-tolerant topological codes and minimum-weight decoding:
@@ -498,5 +512,5 @@ If you use qscope in your research, please cite:
 
 ---
 
-**Version:** 1.3.0 (latest) · 1.2.0 · 1.1.0, 1.0.1, 1.0.0, 0.9.1 (previous)  
-**Last Updated:** November 2026
+**Version:** 1.4.0 (latest) · 1.3.0 · 1.2.0 · 1.1.0, 1.0.1, 1.0.0, 0.9.1 (previous)  
+**Last Updated:** December 2026

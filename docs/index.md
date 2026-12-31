@@ -1,10 +1,24 @@
 # QScope Documentation
 
-**Version 1.3.0** - Python quantum circuit debugger, multi-engine simulator, Topological QEC, NISQ Error Mitigation, QSVT, Tensor Networks, and Quantum Machine Learning
+**Version 1.4.0** - Python quantum circuit debugger, multi-engine simulator, Quantum Chemistry, Topological QEC, NISQ Error Mitigation, QSVT, Tensor Networks, and Quantum Machine Learning
 
 Welcome to the documentation for QScope, a Python library for quantum circuit debugging, performance analysis, topological quantum error correction, tensor-network simulation, quantum machine learning, and modern quantum algorithms.
 
 **GitHub:** [github.com/Raunakg2005/qscope](https://github.com/Raunakg2005/qscope) &nbsp;·&nbsp; **PyPI:** [pypi.org/project/qscope](https://pypi.org/project/qscope/) &nbsp;·&nbsp; **Qiskit Ecosystem:** [qiskit.github.io/ecosystem](https://qiskit.github.io/ecosystem/p/221fc4a6/) &nbsp;·&nbsp; **Install:** `pip install qscope`
+
+## What's New in v1.4.0
+
+Theme: **Quantum Chemistry & Electronic Structure** — fermion-to-qubit encodings, molecular Hamiltonians, particle-conserving ansätze, tapering, measurement grouping, RDMs, and excited-state solvers, each verified against exact diagonalization or closed forms:
+
+- **Fermion-to-Qubit Mappings** (`fermion_mappings.py`) — Jordan-Wigner, Parity, and Bravyi-Kitaev encodings, general GF(2) encodings, CAR verification, and Pauli weight metrics.
+- **Molecular Hamiltonians, HF & FCI** (`molecular_hamiltonian.py`) — second-quantized Hamiltonians, `fci_energy`, `hartree_fock_energy`, `number_operator`, and `hubbard_dimer_hamiltonian`.
+- **Particle-Conserving Ansätze** (`chemistry_ansatze.py`) — Hartree-Fock reference states, Givens rotations, UCCSD operators, and unitarity/particle-number symmetry checks.
+- **Reduced Density Matrices** (`rdm.py`) — 1-RDM, 2-RDM, energy reconstruction from RDMs, and natural-orbital occupations.
+- **Z2 Qubit Tapering** (`qubit_tapering.py`) — GF(2) symmetry discovery, sector projection, and spectrum-preserving qubit tapering.
+- **Measurement Grouping & Pauli Decomposition** (`measurement_grouping.py`, `pauli_hamiltonian.py`) — QWC and general commuting partitions with shot-reduction metrics.
+- **Excited-State Solvers** (`excited_states.py`) — folded-spectrum targeting, Rayleigh-Ritz subspace energies, SSVQE cost, and variational deflation.
+
+See the [Quantum Chemistry Guide](quantum_chemistry_guide) and the [CHANGELOG](https://github.com/Raunakg2005/qscope/blob/main/CHANGELOG.md).
 
 ## What's New in v1.3.0
 
@@ -179,6 +193,7 @@ examples
 
 algorithms_overview
 quantum_algorithms_guide
+quantum_chemistry_guide
 qsvt_guide
 advanced_qml_guide
 quantum_rl_guide

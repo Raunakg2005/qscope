@@ -333,6 +333,46 @@ Each function's docstring states what it computes and what it is verified agains
 
 ## Topological QEC & fault tolerance
 
+### `toric_code`
+
+```{eval-rst}
+.. automodule:: qscope.algorithms.toric_code
+   :members:
+   :undoc-members:
+   :show-inheritance:
+   :no-index:
+```
+
+### `surface_code`
+
+```{eval-rst}
+.. automodule:: qscope.algorithms.surface_code
+   :members:
+   :undoc-members:
+   :show-inheritance:
+   :no-index:
+```
+
+### `color_code`
+
+```{eval-rst}
+.. automodule:: qscope.algorithms.color_code
+   :members:
+   :undoc-members:
+   :show-inheritance:
+   :no-index:
+```
+
+### `css_code`
+
+```{eval-rst}
+.. automodule:: qscope.algorithms.css_code
+   :members:
+   :undoc-members:
+   :show-inheritance:
+   :no-index:
+```
+
 ### `steane_code`
 
 ```{eval-rst}
@@ -384,6 +424,86 @@ Each function's docstring states what it computes and what it is verified agains
 ```
 
 ## Quantum chemistry
+
+### `fermion_mappings`
+
+```{eval-rst}
+.. automodule:: qscope.algorithms.fermion_mappings
+   :members:
+   :undoc-members:
+   :show-inheritance:
+   :no-index:
+```
+
+### `molecular_hamiltonian`
+
+```{eval-rst}
+.. automodule:: qscope.algorithms.molecular_hamiltonian
+   :members:
+   :undoc-members:
+   :show-inheritance:
+   :no-index:
+```
+
+### `chemistry_ansatze`
+
+```{eval-rst}
+.. automodule:: qscope.algorithms.chemistry_ansatze
+   :members:
+   :undoc-members:
+   :show-inheritance:
+   :no-index:
+```
+
+### `rdm`
+
+```{eval-rst}
+.. automodule:: qscope.algorithms.rdm
+   :members:
+   :undoc-members:
+   :show-inheritance:
+   :no-index:
+```
+
+### `qubit_tapering`
+
+```{eval-rst}
+.. automodule:: qscope.algorithms.qubit_tapering
+   :members:
+   :undoc-members:
+   :show-inheritance:
+   :no-index:
+```
+
+### `measurement_grouping`
+
+```{eval-rst}
+.. automodule:: qscope.algorithms.measurement_grouping
+   :members:
+   :undoc-members:
+   :show-inheritance:
+   :no-index:
+```
+
+### `excited_states`
+
+```{eval-rst}
+.. automodule:: qscope.algorithms.excited_states
+   :members:
+   :undoc-members:
+   :show-inheritance:
+   :no-index:
+```
+
+### `pauli_hamiltonian`
+
+```{eval-rst}
+.. automodule:: qscope.algorithms.pauli_hamiltonian
+   :members:
+   :undoc-members:
+   :show-inheritance:
+   :no-index:
+```
 
 ### `jordan_wigner`
 
